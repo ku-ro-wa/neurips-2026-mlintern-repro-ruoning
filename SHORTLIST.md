@@ -15,36 +15,71 @@ difficulty subset, 505 claims) that are realistic to reproduce.
 
 - `triage.py` scores every claim with keyword heuristics and looks for code links (Papers with Code
   API, plus GitHub links in the arXiv abstract and comments). Full output: `triage.csv`.
-- Code links were found for 160 of 505 claims. The rest are *unknown*, not *no code*.
-- The 81 claims with a code link and no heavy-compute or bad-data flags were then read by hand.
-- **Not yet checked:** whether each repo actually contains runnable code for the claimed
-  table, and the paper details (training budget, seeds, hardware).
+- Code links were found for 160 of 505 claims. The 81 claims with a code link and no heavy-compute or
+  bad-data flags were read by hand: Tier 1 and Tier 2 below.
+- Of the 345 claims without a code link, 113 passed the cheap/crisp/clean-data filter and were read
+  by hand. GitHub was searched (by arXiv ID and by method name) for the 21 best of them. Hits are in
+  **Tier 1b**; misses are in **Needs reimplementation**.
+- **Repo check** (2026-11-24, via the GitHub API): file tree, README, last push, licence. "Claim
+  covered" means the repo has a script/config that matches the claimed table. Nothing has been
+  run yet.
+- **Licence note:** repos marked "no licence" are all-rights-reserved by default. For the public
+  Space, link to or clone them; don't re-host copies.
 
-## Tier 1: cheap, public data, crisp claim, code linked
+## Tier 1: cheap, public data, crisp claim, code checked
 
-| arXiv | Paper | Claim (paper's numbers) | Source | Code | Notes |
+| arXiv | Paper | Claim (paper's numbers) | Source | Code | Repo check |
 |---|---|---|---|---|---|
-| [2611.13324](https://arxiv.org/abs/2611.13324) | Robust Flow Matching under Target Corruption and Label Noise | 2D spirals, 20% corruption: FM-TRS W2 0.434 / MMD 0.048 vs. 0.727 / 0.129 (FM-DeepGUM) and 1.199 / 0.279 (OT-FM) | Table 1 | [repo](https://github.com/mertcankurucu/robust-flow-matching) | Toy 2D; minutes on CPU/GPU |
-| [2601.21951](https://arxiv.org/abs/2601.21951) | Diffusion Path Samplers via Sequential Monte Carlo | Bayesian logistic regression, test log-lik: −83.73 vs. −87.79 (Ionosphere), −108.23 vs. −110.88 (Sonar) | Table 1 | [repo](https://github.com/akyildiz-group/dpsmc) | UCI data; CPU-scale |
-| [2606.15332](https://arxiv.org/abs/2606.15332) | Probabilistic Signature Inversion | log-GBM, depth 4: path MSE 0.261 (≈ closed-form oracle 0.260); log-signature version 0.197 | Table 7 | [repo](https://github.com/Junoh-Kang/ProbSigInv) | Synthetic with analytic oracle, a built-in sanity check |
-| [2605.06466](https://arxiv.org/abs/2605.06466) | Diversity Curves for Graph Representation Learning | 240 synthetic graphs: silhouette 0.42 vs. 0.28 (best kernel baseline) | Table 1 | [repo](https://github.com/aidos-lab/diversity_curves) | CPU; many baselines to rerun |
-| [2602.04042](https://arxiv.org/abs/2602.04042) | Partition Tree | Test log-loss 0.45 vs. 1.48 (Digits), 0.62 vs. 1.42 (Letter) against CART | Table 1a | [repo](https://github.com/felipeangelimvieira/partition_tree) | sklearn-scale; Optuna tuning adds runtime |
-| [2608.21729](https://arxiv.org/abs/2608.21729) | Guidance for Prior Change via Density Ratio Estimation | Gaussian Linear 6D, OOD prior: C2ST 0.58 vs. 0.69 / 0.67 | Table 2 (App. H) | [repo](https://github.com/a-chenchen/dre-based-prior-guidance) | Small simulation-based inference (SBI) problem; C2ST is noisy, so check the seeds |
-| [2610.37906](https://arxiv.org/abs/2610.37906) | Frequency-Selective Spiking Reservoirs | sMNIST 93.64 ± 0.25% vs. 67.00 ± 1.04% (LIF); SHD 83.48 vs. 72.95% | Table 1 | [repo](https://github.com/AuroraMicheli/HRF-Res) | Reservoir + logistic regression; no backprop |
-| [2610.17221](https://arxiv.org/abs/2610.17221) | Compute-optimal Data Scaling via Multi-fidelity Training | 1D Poisson U-Net: rel. L2 0.295 vs. 0.770 at B̃=100 | Table 14 (App. J.1) | [repo](https://github.com/psetinek/multi-fidelity-neural-surrogates) | Small PDE surrogates |
-| [2611.04760](https://arxiv.org/abs/2611.04760) | Koopman Generative Operators | ETTh2 CRPS beats K2VAE at all 4 horizons (avg 0.160 vs. 0.221) | Table 5 | [repo](https://github.com/azencot-group/KGO) | Standard time-series benchmark data |
-| [2605.19889](https://arxiv.org/abs/2605.19889) | GLUT: 3D Gaussian Lookup Table | Hald set: 45.47 dB vs. 38.84 dB PSNR (NILUT) with 716 params | Table 1 | [repo](https://github.com/CVC-Color/glut) | Tiny models; check that the 75-LUT set is downloadable |
+| [2611.13324](https://arxiv.org/abs/2611.13324) | Robust Flow Matching under Target Corruption and Label Noise | 2D spirals, 20% corruption: FM-TRS W2 0.434 / MMD 0.048 vs. 0.727 / 0.129 (FM-DeepGUM) and 1.199 / 0.279 (OT-FM) | Table 1 | [repo](https://github.com/mertcankurucu/robust-flow-matching) | ✅ `robust_fm/toy/` + `scripts/run_2d.sh`. CC-BY-NC licence |
+| [2601.21951](https://arxiv.org/abs/2601.21951) | Diffusion Path Samplers via Sequential Monte Carlo | Bayesian logistic regression, test log-lik: −83.73 vs. −87.79 (Ionosphere), −108.23 vs. −110.88 (Sonar) | Table 1 | [repo](https://github.com/akyildiz-group/dpsmc) | ✅ Hydra configs for ionosphere/sonar, data bundled. MIT. ⚠️ Baselines (AIS/SMC, SLIPS) don't appear to be included |
+| [2606.15332](https://arxiv.org/abs/2606.15332) | Probabilistic Signature Inversion | log-GBM, depth 4: path MSE 0.261 (≈ closed-form oracle 0.260); log-signature version 0.197 | Table 7 | [repo](https://github.com/Junoh-Kang/ProbSigInv) | ✅ `configs/dataset/gbm_default.yaml`, full train/eval CLI. Licence unclear |
+| [2605.06466](https://arxiv.org/abs/2605.06466) | Diversity Curves for Graph Representation Learning | 240 synthetic graphs: silhouette 0.42 vs. 0.28 (best kernel baseline) | Table 1 | [repo](https://github.com/aidos-lab/diversity_curves) | ✅ `simulations/sim_distributions.py`, baselines included. Pushed 2026-11-23. No licence |
+| [2608.21729](https://arxiv.org/abs/2608.21729) | Guidance for Prior Change via Density Ratio Estimation | Gaussian Linear 6D, OOD prior: C2ST 0.58 vs. 0.69 / 0.67 | Table 2 (App. H) | [repo](https://github.com/a-chenchen/dre-based-prior-guidance) | ✅ `experiments/posterior/run_guidance.py` + sbibm tasks (JAX). No licence. C2ST is noisy, so check the seeds |
+| [2610.37906](https://arxiv.org/abs/2610.37906) | Frequency-Selective Spiking Reservoirs | sMNIST 93.64 ± 0.25% vs. 67.00 ± 1.04% (LIF); SHD 83.48 vs. 72.95% | Table 1 | [repo](https://github.com/AuroraMicheli/HRF-Res) | ✅✅ `configs/table1/*` + "Reproducing the paper" README section; SHD is a manual download. MIT |
+| [2610.17221](https://arxiv.org/abs/2610.17221) | Compute-optimal Data Scaling via Multi-fidelity Training | 1D Poisson U-Net: rel. L2 0.295 vs. 0.770 at B̃=100 | Table 14 (App. J.1) | [repo](https://github.com/psetinek/multi-fidelity-neural-surrogates) | ✅ `grid/` Poisson + multigrid + Hydra sweeps (SLURM launchers; adapt to run locally). MIT |
+| [2611.04760](https://arxiv.org/abs/2611.04760) | Koopman Generative Operators | ETTh2 CRPS beats K2VAE at all 4 horizons (avg 0.160 vs. 0.221) | Table 5 | [repo](https://github.com/azencot-group/KGO) | ✅ `configs/ltsf/etth2/KGO.yaml` in ProbTS. MIT, 61★. ⚠️ Rerunning the K2VAE baseline is separate work |
+| [2605.19889](https://arxiv.org/abs/2605.19889) | GLUT: 3D Gaussian Lookup Table | Hald set: 45.47 dB vs. 38.84 dB PSNR (NILUT) with 716 params | Table 1 | [repo](https://github.com/CVC-Color/glut) | ✅ `train_glut.py`, `data/prepare_hald_dataset.sh`, NILUT included. Apache-2.0. The CUDA kernel is optional (set `sm_86` for a 3080) |
+
+## Tier 1b: code found by GitHub search (official unless noted)
+
+| arXiv | Paper | Claim | Code | Repo check |
+|---|---|---|---|---|
+| [2610.24509](https://arxiv.org/abs/2610.24509) | Denoising Implicit Variational Inference | 100-d conditioned diffusion: ELBO-type log-ML 75.162 vs. 74.687 (AISIVI), 74.808 (KSIVI), SGLD reference 75.316 | [repo](https://github.com/VincentWangzt/DIVI) | ✅ Official, uses `uv`, OmegaConf configs. No licence. ⚠️ Gaps are small (~0.4 nats), so check the seed variance |
+| [2605.22507](https://arxiv.org/abs/2605.22507) | Generative Modeling by Value-Driven Transport | 2D benchmarks: 10-step W2 matches 100-step (0.626 vs. 0.652); path energy ≈ OT oracle (29.99 vs. 30.02) | [repo](https://github.com/adrianlmueller/dynamicot) | ✅ Official (author), configs. MIT. Claim is "matches within one std", which is softer |
+| [2510.26401](https://arxiv.org/abs/2510.26401) | Outlier-Robust Multi-Output GPs | UCI Energy, 10% outliers: RMSE 0.17 vs. 2.27 (standard MOGP) | [repo](https://github.com/joshuarooijakkers/rmogp) | ✅ Official. MIT. CPU-scale GP; huge gap |
+| [2604.22355](https://arxiv.org/abs/2604.22355) | SOC-ICNN | d=50, 10 convex targets: mean rel. L2 0.099 vs. 0.127 (Quad-ICNN), 0.763 (Softplus-ICNN) | [repo](https://github.com/Kanyooo/SOC-ICNN) | ✅ `exp1-3.py` map to the paper's experiments. No licence; authorship not confirmed in README |
+| [2611.10186](https://arxiv.org/abs/2611.10186) | Projected Neural Additive Models | Knot classification: 95.0 ± 0.2% vs. 92.4 ± 0.2% (NAM, same params) | [repo](https://github.com/nhonphan7/pnam) | ✅ Official README. MIT. Small MLPs |
+| [2410.13735](https://arxiv.org/abs/2410.13735) | Generative Conformal Prediction (ORCA) | Blog/Fb1/Fb2 set size 3.61/3.70/5.68 vs. 8.27/7.79/9.35 (PCP) | [3rd-party](https://github.com/Baiqing-Nancy-Ge/orca-conformal-prediction) | ⚠️ Not by the authors ("ongoing research demo"). CPU-scale; would need checking |
 
 ## Tier 2: feasible but heavier or messier
 
-| arXiv | Paper | Claim | Code | Why tier 2 |
+| arXiv | Paper | Claim | Code | Why tier 2 / repo check |
 |---|---|---|---|---|
-| [2602.04998](https://arxiv.org/abs/2602.04998) | Learning Rate Matters: Vanilla LoRA May Suffice | Qwen3-0.6B math: tuned LoRA 49.60 vs. PiSSA/DoRA/... 49.17–49.45; PiSSA at LoRA's lr only 43.84 | [repo](https://github.com/yuang-lee/lr-matters-lora) | Each run is a few hours on a 3080 and the full claim needs many runs. Reproduce a subset, e.g. LoRA vs. PiSSA at 2e-4 and 2e-5 |
-| [2510.01137](https://arxiv.org/abs/2510.01137) | Re-examining LoRA for Private LLM Fine-tuning | RoBERTa-base DP-LoRA on QNLI: 50.3 → 78.2 (step 200), 80.7 → 84.4 (step 400) | [repo](https://github.com/alidadsetan/re-exam-private-low-rank) | Fits fine; DP-SGD is slower per step |
-| [2610.02344](https://arxiv.org/abs/2610.02344) | Drive vs. Decay: Training Dynamics of JEPAs | I-JEPA linear probe: CIFAR-10 64.55 → 68.61, CIFAR-100 36.83 → 40.85, STL-10 71.25 → 75.31 | [repo](https://github.com/jose-melo/drive-vs-decay) | 100 epochs × 3–5 seeds × 2 variants ≈ 1–2 GPU-days |
-| [2611.02174](https://arxiv.org/abs/2611.02174) | Invariant Bases for Stable State Space Dynamics | N-body momentum drift ~1e-6 (KC) vs. ≥1.25 for all baselines | [repo](https://github.com/Jiaqian-Janelle/NeurIPS26-Kronecker-Cayley-Stable-State-Space-Dynamics) | Gap this large should give a clear-cut verdict (falsification candidate) |
-| [2610.03939](https://arxiv.org/abs/2610.03939) | TreeWalker | 8–15× speedup on Intel at G=128 | [repo](https://github.com/Shopify/treewalker) | CPU-only, but speedups depend on hardware; can't check the Arm numbers |
-| [2512.12602](https://arxiv.org/abs/2512.12602) | Exact Flow Linear Attention | sMNIST robustness: ~58% vs. ~23% at intensity scale 3 | [repo](https://github.com/declare-lab/EFLA) | Very cheap, but the claim is read off a figure ("about") |
+| [2602.04998](https://arxiv.org/abs/2602.04998) | Learning Rate Matters: Vanilla LoRA May Suffice | Qwen3-0.6B math: tuned LoRA 49.60 vs. PiSSA/DoRA/... 49.17–49.45; PiSSA at LoRA's lr only 43.84 | [repo](https://github.com/yuang-lee/lr-matters-lora) | Each run is a few hours on a 3080 and the full claim needs many runs. Reproduce a subset (LoRA vs. PiSSA at 2e-4 / 2e-5). ✅ `run-lora/scripts/qwen/math.sh`, init code for PiSSA/MiLoRA etc. Uses DeepSpeed configs. No licence |
+| [2510.01137](https://arxiv.org/abs/2510.01137) | Re-examining LoRA for Private LLM Fine-tuning | RoBERTa-base DP-LoRA on QNLI: 50.3 → 78.2 (step 200), 80.7 → 84.4 (step 400) | [repo](https://github.com/alidadsetan/re-exam-private-low-rank) | ✅✅ `scripts/table1_glue.sh` + `glue/denoise.py`, one script per table/figure. No licence. Fits fine; DP-SGD is slower per step |
+| [2610.02344](https://arxiv.org/abs/2610.02344) | Drive vs. Decay: Training Dynamics of JEPAs | I-JEPA linear probe: CIFAR-10 64.55 → 68.61, CIFAR-100 36.83 → 40.85, STL-10 71.25 → 75.31 | [repo](https://github.com/jose-melo/drive-vs-decay) | ✅✅ `reproduce.sh`, per-dataset configs, **per-seed result JSONs committed** (easy comparison). No licence. 100 ep × 3–5 seeds × 2 variants ≈ 1–2 GPU-days |
+| [2611.02174](https://arxiv.org/abs/2611.02174) | Invariant Bases for Stable State Space Dynamics | N-body momentum drift ~1e-6 (KC) vs. ≥1.25 for all baselines | [repo](https://github.com/Jiaqian-Janelle/NeurIPS26-Kronecker-Cayley-Stable-State-Space-Dynamics) | ✅ `training/nbody_train.py <system> <arm> <decoder> <seed>`; README says **~2–7 min/run on 1 GPU**, data download script. MIT. Could be Tier 1. Gap this large should give a clear-cut verdict (falsification candidate) |
+| [2605.04230](https://arxiv.org/abs/2605.04230) | Layerwise LQR (LLQR) | ResNet-18 CIFAR-100 200 ep, SGDM: 78.97 → 79.96 with LLQR | [repo](https://github.com/SimonDufLab/LLQR) | ✅ Official, `REPRODUCTION.md`, JAX. No licence. ~1-point gain needs several 200-epoch seeds ⇒ ~1–2 GPU-days |
+| [2610.03939](https://arxiv.org/abs/2610.03939) | TreeWalker | 8–15× speedup on Intel at G=128 | [repo](https://github.com/Shopify/treewalker) | ✅ Rust, `experiments/` with retime scripts. MIT. CPU-only, but speedups depend on hardware; can't check the Arm numbers |
+| [2512.12602](https://arxiv.org/abs/2512.12602) | Exact Flow Linear Attention | sMNIST robustness: ~58% vs. ~23% at intensity scale 3 | [repo](https://github.com/declare-lab/EFLA) | ✅ Single `mnist.py` (needs flash-linear-attention). CC-BY-4.0. Very cheap, but the claim is read off a figure ("about") |
+| [2602.04042](https://arxiv.org/abs/2602.04042) | Partition Tree | Digits/Letter log-loss 0.45 / 0.62 vs. 1.48 / 1.42 (CART) | [repo](https://github.com/felipeangelimvieira/partition_tree) | ⬇️ Demoted from Tier 1: the repo is the Rust/Python **library only**, with no script for Table 1a, so the 5-fold CV and Optuna benchmark would have to be written. No licence |
+
+## Needs reimplementation (cheap and crisp, but no code found)
+
+Only worth picking if the method is simple enough for the agent to implement from the paper.
+Check OpenReview supplementary material first.
+
+- [2602.07603](https://arxiv.org/abs/2602.07603) Closed-form INR (ELM-INR): Kodak **~79 dB PSNR** vs. ~31 dB (SIREN).
+  Simple closed-form least squares, and an unusually high number, so a good **falsification** candidate.
+- [2511.22688](https://arxiv.org/abs/2511.22688) Flow-map test-time scaling: 2D ring/zigzag, MMD 0.043 vs. ≥0.46.
+  Project site only.
+- [2605.09498](https://arxiv.org/abs/2605.09498) Spectral Transformer NPs: periodic-GP 1D log-lik 1.12 vs. 0.44.
+- [2602.12021](https://arxiv.org/abs/2602.12021) Block-diagonal LRU: S5 permutation acc 0.923 vs. ≤0.30.
+- [2605.01874](https://arxiv.org/abs/2605.01874) Symmetry-aware cutstats: synthetic SO(d), 74.3% vs. 60.5% clean.
+- [2605.05873](https://arxiv.org/abs/2605.05873) CITE anytime-valid self-consistency: simulation, certify rate
+  0.932 vs. 0.002. Pure statistics.
+- [2605.11841](https://arxiv.org/abs/2605.11841) SCATE tree-ensemble compression: UCI R² 0.561 vs. 0.504.
+- [2502.03503](https://arxiv.org/abs/2502.03503) Transformers and distribution-independent ICL: small GPT.
 
 ## Excluded despite having code (examples)
 
@@ -57,18 +92,21 @@ difficulty subset, 505 claims) that are realistic to reproduce.
 
 ## Draft pick (5)
 
-- [ ] 2611.13324 Robust Flow Matching: safest
-- [ ] 2601.21951 DPSMC: safe, CPU
-- [ ] 2610.37906 Spiking reservoirs: cheap, big gap
+- [ ] 2611.13324 Robust Flow Matching: safest, toy 2D
+- [ ] 2610.37906 Spiking reservoirs: best-documented reproduction path, big gap
+- [ ] 2510.01137 DP-LoRA denoiser: one script per table, fits on the 3080
 - [ ] 2602.04998 LoRA learning rate: LLM fine-tuning, subset of runs
-- [ ] 2510.01137 DP-LoRA denoiser: specific numbers, fits on the 3080
+- [ ] 2611.02174 Kronecker-Cayley N-body: minutes per run, clear-cut verdict
 
-Alternate: 2611.02174 (Kronecker-Cayley), if aiming for a falsification entry.
+Alternates:
+- 2601.21951 DPSMC: CPU, but the baselines may need reimplementing.
+- 2510.26401 R-MOGP: official, CPU, huge gap.
+- 2602.07603 ELM-INR: no code, but a falsification candidate.
 
 ## Next steps
 
-- [ ] Check shortlisted repos: non-empty, README/run instructions, scripts for the claimed
-      table, recent commits, licence.
-- [ ] Scan the 345 claims with no detected code link for more Tier 1 options (search GitHub,
-      OpenReview supplementary material).
-- [ ] Read the claimed table/section of each final pick and estimate GPU-hours.
+- [ ] User: review the draft pick.
+- [ ] For each final pick: read the claimed table/section, then do a smoke run of the repo
+      (install, plus one short run on the 3080) and estimate the total GPU-hours.
+- [ ] Check OpenReview supplementary material for the "needs reimplementation" papers, if any are of
+      interest.
