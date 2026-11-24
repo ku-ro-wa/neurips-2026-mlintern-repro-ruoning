@@ -44,13 +44,16 @@ award entries (RL env, workflow app, explainer, best falsification, open artifac
 
 ## Current state
 
-- Shortlist drafted (see `SHORTLIST.md`); the user is reviewing it. No final picks yet.
-- Next: (1) check the repos of shortlisted papers; (2) scan the 345 claims with no detected code link
-  for more Tier 1 options.
+- Shortlist done, including the repo checks and the scan of claims with no code link (see
+  `SHORTLIST.md`). The user is reviewing the draft pick; nothing is final and nothing has been run.
+- Next: once the picks are confirmed, read each claimed table, then smoke-run each repo on the 3080.
 
 ## Session log
 
 Newest first, one line each.
 
+- 2026-11-24: Checked the shortlisted repos (GitHub API) and searched GitHub for code for the 21 best
+  claims with no code link; added Tier 1b / needs-reimplementation; swapped DPSMC for
+  Kronecker-Cayley in the draft pick.
 - 2026-11-24: Ran preprocess, built `triage.py`/`triage.csv`, wrote `SHORTLIST.md`, created the
   private GitHub repo, added this file.
