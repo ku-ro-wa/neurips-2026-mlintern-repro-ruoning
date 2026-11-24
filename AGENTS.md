@@ -58,14 +58,25 @@ award entries (RL env, workflow app, explainer, best falsification, open artifac
 
 ## Current state
 
-- Shortlist done, including the repo checks and the scan of claims with no code link (see
-  `SHORTLIST.md`). The user is reviewing the draft pick; nothing is final and nothing has been run.
-- Next: once the picks are confirmed, read each claimed table, then smoke-run each repo on the 3080.
+- The user's **Working list** (8 papers, top of `SHORTLIST.md`) is to be narrowed to at most 5.
+  Keep every other shortlist entry.
+- Smoke tests are in progress: see "Smoke-test log" in `SHORTLIST.md`. Done: 2603.11749. Deferred
+  to the cloud: 2611.06438. Handed off to two Orca worker agents: batch A (2510.01137, 2611.04760,
+  2509.22818) and batch B (2602.04998, 2505.23458, 2510.02425).
+- Smoke-test conventions: clone into `repos/<name>` (gitignored), one `uv` venv per repo, never
+  edit upstream code except documented minimal fixes. Measure peak GPU memory (~8.3 GB free) and
+  time per step, and extrapolate the full-claim cost. Skip anything that needs >10 GB or a
+  token/key, and note why.
+- Next: merge the worker results into the log, write the qualitative comparison, help the user
+  cut to 5.
 
 ## Session log
 
 Newest first, one line each.
 
+- 2026-11-25: Smoke-tested 2603.11749 (clean) and 2611.06438 (SyntaxError in released scripts;
+  cloud only); handed the other 6 to two Orca workers.
+- 2026-11-24: User chose the Working list: the 5 strong fits + 2505.23458, 2510.02425, 2510.01137.
 - 2026-11-24: Re-ranked for interests (see SHORTLIST "Interest-matched shortlist"); new draft
   pick: CoT OOD, truth-compression, LLM gambling, KGO forecasting, LoRA learning rate.
 - 2026-11-24: Checked the shortlisted repos (GitHub API) and searched GitHub for code for the 21 best

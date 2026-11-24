@@ -4,7 +4,42 @@ Goal: pick up to 5 claims from the
 [claim list](https://huggingface.co/datasets/Neurips-2026-MLIntern-Repro/papers) (the "standard"
 difficulty subset, 505 claims) that are realistic to reproduce.
 
-## Interest-matched shortlist (start here)
+## Working list (user's choice, 2026-11-24)
+
+Eight candidates to narrow to at most 5. Details for each are in the sections below.
+
+| arXiv | Paper | Area | Code |
+|---|---|---|---|
+| [2611.06438](https://arxiv.org/abs/2611.06438) | Chain-of-thought OOD generalization | LLM reasoning, LoRA | [repo](https://github.com/maxliang114514/CoT-OOD) |
+| [2603.11749](https://arxiv.org/abs/2603.11749) | Truth as a compression artifact | Tiny LMs from scratch | [repo](https://github.com/Rai220/compression-drives-truth) |
+| [2509.22818](https://arxiv.org/abs/2509.22818) | Can LLMs develop gambling addiction? | LLM behaviour, prompting | [repo](https://github.com/iamseungpil/llm-addiction) |
+| [2611.04760](https://arxiv.org/abs/2611.04760) | Koopman Generative Operators | Probabilistic forecasting | [repo](https://github.com/azencot-group/KGO) |
+| [2602.04998](https://arxiv.org/abs/2602.04998) | Learning rate matters for LoRA | LLM fine-tuning | [repo](https://github.com/yuang-lee/lr-matters-lora) |
+| [2505.23458](https://arxiv.org/abs/2505.23458) | Diffusion guidance as policy improvement (CFGRL) | Offline RL | [repo](https://github.com/kvfrans/cfgrl) |
+| [2510.02425](https://arxiv.org/abs/2510.02425) | Words that make language models perceive | LLM representations, link to the voice idea | [repo](https://github.com/sophicle/sensory) |
+| [2510.01137](https://arxiv.org/abs/2510.01137) | Re-examining LoRA for private LLM fine-tuning (DP-LoRA) | NLP fine-tuning, privacy | [repo](https://github.com/alidadsetan/re-exam-private-low-rank) |
+
+## Smoke-test log (Working list)
+
+Setup: repos are cloned into `repos/` (gitignored), each with its own `uv` venv at
+`repos/<name>/.venv`. GPU: RTX 3080, but only **~8.3 GB is free** (Windows' display uses ~1.8 GB).
+There is no `HF_TOKEN` (gated models such as Llama are unavailable) and no API keys.
+
+| arXiv | Status | Findings |
+|---|---|---|
+| 2603.11749 Truth compression | ✅ done | `scripts/reproduce_minimal.sh` exists. Corpora regenerate **byte-identically** (SHA-256 matches the manifest). The 86M model fits (~7.7 GB, fp32, ~0.35 s/step), so a 5k-step run takes ~30 min and the headline grid (2 conditions × 4 seeds) ~4 h. The evaluation reproduces n=2569 problems with 12.03 false answers each, exactly. Easiest and most faithful local reproduction on the list. |
+| 2611.06438 CoT OOD | ⚠️ cloud | All 3 released `finetune_*.py` scripts had a **`SyntaxError`** (`global` declared after use; fixed in the local clone only). The README says the training script is a "release reconstruction", not the authors' original. Qwen3-4B fp16 doesn't fit; a 4-bit QLoRA smoke test ran at ~9.96/10.24 GB, 18 s/step, ≈3.1 h per run × 6 runs, plus slow generation. **Do it on a ≥24 GB cloud GPU** (the paper used a 4090) with vLLM. Not smoke-tested further. |
+| 2602.04998 LoRA learning rate | ⏸ handed off | `requirements.txt` pins `absl==0.0`, which doesn't exist (release bug). The pinned stack is torch 2.7.1 cu126, vLLM 0.10.1.1, DeepSpeed 0.17.5, flash-attn 2.8.2, Python 3.12. |
+| others | ⏸ handed off | See the worker results below. |
+
+Key details from reading the papers:
+- **2509.22818 gambling:** 64 conditions × 50 games per model; mean rounds per game 2–28. Unparseable GPT-4o-mini replies count as "stop". Betting style is confounded with bet range. API drift caveat.
+- **2505.23458 CFGRL:** 8 seeds; "≤4 h per experiment on one A5000"; Table 2; high variance (30 ± 10).
+- **2510.02425 sensory:** the claimed numbers are only in Figure 3a. WiT has 1024 pairs; mutual-kNN k=10 (appendix). Smaller Qwen3 models (4B–14B) show the SEE/HEAR separation, but whether SEE beats no cue at small scale isn't stated.
+- **2510.01137 DP-LoRA:** logical batch 2000, lr 5e-4, clip 10, 400 steps, LoRA r=16, δ=1e-5, 5 runs; one L40S. The denoiser threshold κ=1.02 was tuned only on SST-2. The authors don't guarantee the code implements DP correctly.
+- **2602.04998 LoRA learning rate:** score = mean of GSM8K and MATH, greedy decoding via vLLM; 3 runs; the 13-point learning-rate grid ran on 4×3090/A6000. The 0.43-pt spread is within noise; that's the point of the claim.
+
+## Interest-matched shortlist
 
 Re-ranked for the user's interests (LLMs/NLP, RL, model behaviour and interpretability, forecasting)
 and background (self-taught ML, CIFAR-100 class project, forecasting ensembles, Kaggle-style
@@ -201,7 +236,7 @@ Check OpenReview supplementary material first.
   JUMP-CP (2611.10497).
 - Restricted data: CourtoisNeuroMod (RABBiT, 2607.05171).
 
-## Draft pick (5), interest-matched
+## Earlier draft pick (superseded by the Working list at the top)
 
 - [ ] 2611.06438 Chain-of-thought OOD generalization: LLM reasoning, huge gap
 - [ ] 2603.11749 Truth as a compression artifact: tiny LMs from scratch, runs on the 3080
@@ -237,7 +272,7 @@ rest are off-topic (generative modelling, Bayesian sampling, graphs, physics/PDE
 
 ## Next steps
 
-- [ ] User: review the draft pick.
+- [ ] Narrow the Working list (8) to at most 5.
 - [ ] For each final pick: read the claimed table/section, then do a smoke run of the repo
       (install, plus one short run on the 3080) and estimate the total GPU-hours.
 - [ ] Check OpenReview supplementary material for the "needs reimplementation" papers, if any are of
