@@ -4,6 +4,117 @@ Goal: pick up to 5 claims from the
 [claim list](https://huggingface.co/datasets/Neurips-2026-MLIntern-Repro/papers) (the "standard"
 difficulty subset, 505 claims) that are realistic to reproduce.
 
+## Interest-matched shortlist (start here)
+
+Re-ranked for the user's interests (LLMs/NLP, RL, model behaviour and interpretability, forecasting)
+and background (self-taught ML, CIFAR-100 class project, forecasting ensembles, Kaggle-style
+tabular work). Each entry: what it's about in plain English, why it's a fit, and the catch. All
+have official code unless noted.
+
+### Strong fits
+
+1. **[2611.06438](https://arxiv.org/abs/2611.06438) Out-of-distribution generalization of chain-of-thought (CoT)**:
+   LLMs, reasoning.
+   - *Plain English:* teach a small LLM a toy puzzle (apply string operations like "reverse" or
+     "duplicate" in a chain). Train only on 3-step chains, then test on 5, 7 and 9 steps. Does
+     training it to show its work let it handle longer chains?
+   - *Claim:* with CoT, 95.7 / 88.9 / 79.3% on 5 / 7 / 9-step chains; without CoT, 30.2 / 11.0 / 5.1%.
+   - *Why a fit:* intuitive question, huge gap, you can read the model's outputs and see what goes
+     wrong. Teaches LoRA fine-tuning.
+   - *Catch:* Qwen3-4B with LoRA on ~5k short examples. QLoRA might fit on the 3080; otherwise a
+     few cloud GPU-hours. [Code](https://github.com/maxliang114514/CoT-OOD) has a folder per table
+     (`table1_main_cot`, `table1_main_nocot`). No licence.
+2. **[2603.11749](https://arxiv.org/abs/2603.11749) Truth as a compression artifact**: LLMs,
+   "why do models prefer true things?"
+   - *Plain English:* train tiny GPTs from scratch on math worked solutions where every problem
+     appears twice, once correct and once with a mistake. Does the model end up preferring the
+     correct version? Hypothesis: only when mistakes are random (hard to compress), not when
+     they follow a consistent false rule.
+   - *Claim:* at 86M params, the correct answer gets 59.0% of the probability mass against random
+     errors (50% = no preference), but only 48.8% against a consistent false rule.
+   - *Why a fit:* a deep question with small models; runs on the 3080 (char-level, ≤86M params).
+   - *Catch:* the effect is a few percentage points, so the seeds matter.
+     [Code](https://github.com/Rai220/compression-drives-truth) is MIT, with reproduction commands
+     and a PyTorch port.
+3. **[2509.22818](https://arxiv.org/abs/2509.22818) Can LLMs develop gambling addiction?**:
+   LLM behaviour, closest in method to your voice-object idea.
+   - *Plain English:* LLMs play a text slot machine with negative expected value. When they're
+     allowed to choose their bet size instead of betting a fixed $10, do they go bankrupt far more
+     often?
+   - *Claim:* bankruptcy rate under fixed vs. variable betting: LLaMA-3.1-8B 0.4% → 72.3%,
+     GPT-4o-mini 0.0% → 21.3%, Gemini-2.5-Flash 3.1% → 48.1%.
+   - *Why a fit:* no training; it's prompting, logging and statistics, the same skills as your
+     voice experiment. Good material for an explainer or workflow-app entry.
+   - *Catch:* the full claim is 6 models × 1,600 games per arm, many of them via paid APIs.
+     Realistic version: 2–3 models (Llama-3.1-8B in 4-bit locally, GPT-4o-mini via API) with fewer
+     games, reported as a reduced-scale reproduction.
+     [Code](https://github.com/iamseungpil/llm-addiction) has `01_slot_machine/`; the game logs are
+     hosted elsewhere. No licence.
+4. **[2611.04760](https://arxiv.org/abs/2611.04760) Koopman Generative Operators**: forecasting,
+   your home turf.
+   - *Plain English:* a probabilistic forecaster that predicts a spread of futures, not one line.
+     It's scored by CRPS (how good the whole forecast distribution is) on the standard ETT
+     electricity-transformer dataset.
+   - *Claim:* CRPS on ETTh2 is lower than the best baseline (K2VAE) at all 4 horizons (avg 0.160 vs. 0.221).
+   - *Why a fit:* you know forecasting pipelines, so you'll spot when results look off.
+   - *Catch:* the maths (Koopman operators) is heavy, but the experiment is standard.
+     [Code](https://github.com/azencot-group/KGO) is MIT with ETTh2 configs. Rerunning the K2VAE
+     baseline is separate work.
+5. **[2602.04998](https://arxiv.org/abs/2602.04998) Learning rate matters for LoRA**: LLM
+   fine-tuning.
+   - *Plain English:* lots of papers propose "better LoRA" variants. This one says they mostly
+     win because nobody tuned plain LoRA's learning rate properly.
+   - *Claim:* once each method's learning rate is tuned, they all land within 0.43 points on math
+     (Qwen3-0.6B). PiSSA at LoRA's best learning rate drops to 43.84.
+   - *Why a fit:* a very practical lesson in fine-tuning.
+   - *Catch:* many runs. Reproduce a subset (LoRA vs. PiSSA at 2 learning rates); a few hours per
+     run on the 3080.
+
+### Worth considering
+
+- **[2606.14222](https://arxiv.org/abs/2606.14222) Black-box adaptation of time-series foundation
+  models (ORCA)**: forecasting plus foundation models.
+  - *Plain English:* a frozen forecasting model (e.g. Chronos) makes predictions; a tiny linear
+    adapter learns its errors online and corrects them.
+  - *Claim:* −6.29% MSE on average vs. −0.5–0.8% for the baselines.
+  - *Catch:* the claim averages over 8 datasets × 5 models, so do a subset.
+    [Code](https://github.com/Fifthky/ORCA) is Apache-2.0 and caches forecasts.
+- **[2505.23458](https://arxiv.org/abs/2505.23458) Diffusion guidance as policy improvement
+  (CFGRL)**: an RL entry point.
+  - *Plain English:* the "guidance" trick that makes image generators follow prompts more
+    strongly, applied to a robot-navigation policy learned from logged data (no live environment
+    interaction needed).
+  - *Claim:* maze success 30% vs. 4%.
+  - *Catch:* JAX, OGBench environments, a few GPU-hours; RL concepts to learn on the way.
+    [Code](https://github.com/kvfrans/cfgrl) has 127★ and no licence.
+- **[2510.02425](https://arxiv.org/abs/2510.02425) Words that make language models perceive**:
+  closest in *topic* to your voice idea.
+  - *Plain English:* adding "imagine what it would look like to see…" to a prompt makes a
+    text-only LLM's internal representations line up more with a vision model's. "…sound like to
+    hear…" is the audio version (there are AudioCaps experiments).
+  - *Catch:* the claim uses Qwen3-32B (cloud or 4-bit), is read off a figure, and the effect is
+    small (alignment ≈0.137 → 0.155), so a verdict could be murky. A natural paper to *build on*,
+    though: the voice-object experiment could be an "open artifact" award entry extending it.
+    [Code](https://github.com/sophicle/sensory), 43★, no licence.
+
+### No code, but simple enough to reimplement
+
+- **[2605.11448](https://arxiv.org/abs/2605.11448) Deep minds and shallow probes**: beginner
+  interpretability. Logistic-regression probes on Pythia-70m/160m/410m hidden states for grammar
+  (subject-verb agreement): AUROC 0.90–0.96 vs. 0.73–0.76 for a linear head. Mostly sklearn; fits
+  easily.
+- **[2607.05019](https://arxiv.org/abs/2607.05019) Deep ensembles for multimodal
+  classification**: audio + video emotion recognition (CREMA-D). Plain ensembles of one audio and
+  one video ResNet-18 beat fancy fusion methods: 71.1% vs. 65.0%. Uses your ensembling experience
+  and touches voice data.
+
+### Related reading, too heavy to reproduce
+
+- [2511.08579](https://arxiv.org/abs/2511.08579) Training LMs to explain their own computations
+  (self-report faithfulness, as in your notes). Needs 8B fine-tuning, configured for 2×H100.
+
+---
+
 ## Selection criteria
 
 1. **Compute**: fits a local RTX 3080 (10 GB VRAM) or a short, hobbyist-budget cloud session.
@@ -90,18 +201,21 @@ Check OpenReview supplementary material first.
   JUMP-CP (2611.10497).
 - Restricted data: CourtoisNeuroMod (RABBiT, 2607.05171).
 
-## Draft pick (5)
+## Draft pick (5), interest-matched
 
-- [ ] 2611.13324 Robust Flow Matching: safest, toy 2D
-- [ ] 2610.37906 Spiking reservoirs: best-documented reproduction path, big gap
-- [ ] 2510.01137 DP-LoRA denoiser: one script per table, fits on the 3080
-- [ ] 2602.04998 LoRA learning rate: LLM fine-tuning, subset of runs
-- [ ] 2611.02174 Kronecker-Cayley N-body: minutes per run, clear-cut verdict
+- [ ] 2611.06438 Chain-of-thought OOD generalization: LLM reasoning, huge gap
+- [ ] 2603.11749 Truth as a compression artifact: tiny LMs from scratch, runs on the 3080
+- [ ] 2509.22818 LLM gambling: prompting/behaviour, reduced-scale reproduction
+- [ ] 2611.04760 Koopman forecasting: matches your forecasting background
+- [ ] 2602.04998 LoRA learning rate: practical fine-tuning, subset of runs
 
-Alternates:
-- 2601.21951 DPSMC: CPU, but the baselines may need reimplementing.
-- 2510.26401 R-MOGP: official, CPU, huge gap.
-- 2602.07603 ELM-INR: no code, but a falsification candidate.
+Swap-ins:
+- 2505.23458 CFGRL: if you want one RL paper.
+- 2606.14222 ORCA: a forecasting alternative.
+- 2510.02425 Sensory prompts: a link to the voice idea, but riskier.
+
+Safe fallbacks from the cost-based ranking (low interest match): 2611.13324 Robust Flow Matching,
+2610.37906 spiking reservoirs, 2611.02174 Kronecker-Cayley, 2510.01137 DP-LoRA.
 
 ## Next steps
 

@@ -23,6 +23,20 @@ award entries (RL env, workflow app, explainer, best falsification, open artifac
 
 1. Compute: local RTX 3080 (10 GB VRAM) or a short hobbyist-budget cloud session.
 2. Public code. 3. Public/synthetic data. 4. Crisp numeric claims beat fuzzy or figure-read ones.
+5. Interest match: the user wants papers they understand and care about, not just cheap ones.
+
+## User profile
+
+- Computer-engineering undergrad, self-taught ML: a light deep-learning class (CIFAR-100
+  project), Andrew Ng's ML specialisation, IBM Data Science, Imperial's Math for ML (Deep Learning
+  specialisation in progress).
+- Hands-on: a content-forecasting pipeline (several model families on sparse data, final model an
+  ensemble), Kaggle-style tabular work (Home Credit), small NLP projects.
+- Interests: LLMs/NLP, RL (no hands-on experience yet), model behaviour and interpretability.
+- Side idea: a "what object is this voice?" experiment probing audio LLMs' free associations,
+  inspired by arXiv 2610.36449 (visual symbols steering VLMs).
+- Goal: learning and interest first, awards secondary. Beginner, with a complicated relationship
+  with maths. Explain papers in plain English first.
 
 ## Environment
 
@@ -52,6 +66,8 @@ award entries (RL env, workflow app, explainer, best falsification, open artifac
 
 Newest first, one line each.
 
+- 2026-11-24: Re-ranked for interests (see SHORTLIST "Interest-matched shortlist"); new draft
+  pick: CoT OOD, truth-compression, LLM gambling, KGO forecasting, LoRA learning rate.
 - 2026-11-24: Checked the shortlisted repos (GitHub API) and searched GitHub for code for the 21 best
   claims with no code link; added Tier 1b / needs-reimplementation; swapped DPSMC for
   Kronecker-Cayley in the draft pick.
