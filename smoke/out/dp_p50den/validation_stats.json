@@ -1,0 +1,16 @@
+[
+  {
+    "loss": 0.6956668010937214,
+    "accuracy": 0.4946000366099213,
+    "privacy_spent_epsilon": 2.44427025021276,
+    "logical_step": 6,
+    "train_time": 89.80159974098206
+  },
+  {
+    "loss": 0.6930907108223789,
+    "accuracy": 0.5053999633900788,
+    "privacy_spent_epsilon": 2.7405180426482443,
+    "logical_step": 12,
+    "train_time": 180.0024392604828
+  }
+]

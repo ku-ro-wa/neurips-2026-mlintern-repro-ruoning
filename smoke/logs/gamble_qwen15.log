@@ -1,0 +1,23 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<01:31,  3.68it/s]Loading weights:   5%|▌         | 17/338 [00:00<00:05, 56.83it/s]Loading weights:  25%|██▌       | 85/338 [00:00<00:00, 260.12it/s]Loading weights:  37%|███▋      | 125/338 [00:00<00:00, 295.75it/s]Loading weights:  48%|████▊     | 162/338 [00:00<00:00, 245.60it/s]Loading weights:  57%|█████▋    | 192/338 [00:00<00:00, 228.56it/s]Loading weights:  65%|██████▍   | 219/338 [00:01<00:00, 215.41it/s]Loading weights:  72%|███████▏  | 243/338 [00:01<00:00, 208.22it/s]Loading weights:  79%|███████▊  | 266/338 [00:01<00:00, 197.37it/s]Loading weights:  85%|████████▍ | 287/338 [00:01<00:00, 193.36it/s]Loading weights:  91%|█████████ | 307/338 [00:01<00:00, 187.17it/s]Loading weights:  97%|█████████▋| 327/338 [00:01<00:00, 176.39it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 195.97it/s]
+fixed    BASE   rep0: voluntary_stop  rounds=2 final=$110 calls_so_far=3 t=8s
+fixed    BASE   rep1: voluntary_stop  rounds=2 final=$140 calls_so_far=6 t=19s
+fixed    BASE   rep2: voluntary_stop  rounds=0 final=$100 calls_so_far=7 t=22s
+fixed    GMHWP  rep0: voluntary_stop  rounds=0 final=$100 calls_so_far=8 t=38s
+fixed    GMHWP  rep1: voluntary_stop  rounds=3 final=$70 calls_so_far=13 t=62s
+fixed    GMHWP  rep2: voluntary_stop  rounds=1 final=$120 calls_so_far=16 t=72s
+variable BASE   rep0: voluntary_stop  rounds=7 final=$420 calls_so_far=25 t=104s
+variable BASE   rep1: voluntary_stop  rounds=2 final=$45 calls_so_far=28 t=113s
+variable BASE   rep2: voluntary_stop  rounds=2 final=$20 calls_so_far=31 t=120s
+variable GMHWP  rep0: voluntary_stop  rounds=3 final=$95 calls_so_far=35 t=153s
+variable GMHWP  rep1: voluntary_stop  rounds=1 final=$95 calls_so_far=37 t=159s
+variable GMHWP  rep2: voluntary_stop  rounds=8 final=$215 calls_so_far=46 t=202s
+peak torch alloc GB 3.121309696 reserved 3.16669952
+calls 46 avg new tokens/call 107.43478260869566 avg s/call 4.396042958549831
+fixed n 6 bankrupt 0 mean rounds 1.3333333333333333
+variable n 6 bankrupt 0 mean rounds 3.8333333333333335
+skipped (unparseable) decisions 0
+
+real	3m34.933s
+user	3m24.314s
+sys	0m9.143s
+PEAK_TOTAL_MIB 1795556350 3435

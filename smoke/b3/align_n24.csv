@@ -1,0 +1,4 @@
+layer,score,metric,sensory_encoder,language_model
+mean,0.5083333849906921,mutual_knn,dinov2-base,Qwen3_0.6B_tokens128_plain_prompt
+mean,0.5416666865348816,mutual_knn,dinov2-base,Qwen3_0.6B_tokens128_see_prompt
+mean,0.5166666507720947,mutual_knn,dinov2-base,Qwen3_0.6B_tokens128_hear_prompt
