@@ -214,8 +214,26 @@ Swap-ins:
 - 2606.14222 ORCA: a forecasting alternative.
 - 2510.02425 Sensory prompts: a link to the voice idea, but riskier.
 
-Safe fallbacks from the cost-based ranking (low interest match): 2611.13324 Robust Flow Matching,
-2610.37906 spiking reservoirs, 2611.02174 Kronecker-Cayley, 2510.01137 DP-LoRA.
+Safe fallbacks from the cost-based ranking (cheap, well-documented):
+
+- **2510.01137 DP-LoRA** (also an interest match: NLP fine-tuning). Fine-tune a language model with
+  differential privacy (noise added to every update so it can't memorise examples). The useful
+  part of a LoRA update is low-rank and the noise isn't, so filter the noise out. Mid-training
+  accuracy 50% → 78%.
+- **2611.13324 Robust Flow Matching.** Generative models (the family behind modern image
+  generators) trained when 20% of the data is junk. Down-weight the examples the model keeps
+  being "surprised" by. Shown on a toy 2D spiral.
+- **2610.37906 Spiking reservoirs.** Brain-inspired spiking networks; only a simple readout is
+  trained. Neurons that "resonate" at certain frequencies: pixel-by-pixel MNIST 67% → 94%,
+  spoken digits (SHD) 73% → 83%.
+- **2611.02174 Kronecker-Cayley.** A neural physics simulator built so momentum *can't* leak over
+  long rollouts: drift ~0.000002 vs. ≥1 for the alternatives. Minutes per run.
+
+Interest sweep of the cost-based tiers below (2026-11-24): the only other good match is
+2502.03503 (small GPTs and in-context learning, no code). Partial matches: 2512.12602 EFLA (an
+attention variant), 2605.05873 CITE (trusting LLM majority votes, simulation only), 2602.12021
+BD-LRU (sequence models), and 2610.02344 / 2605.04230 (CIFAR, but vision/optimiser topics). The
+rest are off-topic (generative modelling, Bayesian sampling, graphs, physics/PDEs, colour).
 
 ## Next steps
 
