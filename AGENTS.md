@@ -60,9 +60,9 @@ award entries (RL env, workflow app, explainer, best falsification, open artifac
 
 - The user's **Working list** (8 papers, top of `SHORTLIST.md`) is to be narrowed to at most 5.
   Keep every other shortlist entry.
-- Smoke tests are in progress: see "Smoke-test log" in `SHORTLIST.md`. Done: 2603.11749. Deferred
-  to the cloud: 2611.06438. Handed off to two Orca worker agents: batch A (2510.01137, 2611.04760,
-  2509.22818) and batch B (2602.04998, 2505.23458, 2510.02425).
+- Smoke tests done for all 8 ("Smoke-test log" and "Qualitative comparison" in `SHORTLIST.md`;
+  worker reports in `smoke/batchA.md` and `smoke/batchB.md`). Locally solid: KGO, truth-compression,
+  CFGRL, LoRA-LR (reduced). Cloud: CoT OOD, gambling, sensory; DP-LoRA is borderline.
 - Smoke-test conventions: clone into `repos/<name>` (gitignored), one `uv` venv per repo, never
   edit upstream code except documented minimal fixes. Measure peak GPU memory (~8.3 GB free) and
   time per step, and extrapolate the full-claim cost. Skip anything that needs >10 GB or a
@@ -74,6 +74,7 @@ award entries (RL env, workflow app, explainer, best falsification, open artifac
 
 Newest first, one line each.
 
+- 2026-11-25: Orca workers finished batches A/B; merged the results and the 8-paper comparison into SHORTLIST.
 - 2026-11-25: Smoke-tested 2603.11749 (clean) and 2611.06438 (SyntaxError in released scripts;
   cloud only); handed the other 6 to two Orca workers.
 - 2026-11-24: User chose the Working list: the 5 strong fits + 2505.23458, 2510.02425, 2510.01137.

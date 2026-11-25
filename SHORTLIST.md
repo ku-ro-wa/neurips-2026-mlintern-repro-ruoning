@@ -29,8 +29,29 @@ There is no `HF_TOKEN` (gated models such as Llama are unavailable) and no API k
 |---|---|---|
 | 2603.11749 Truth compression | ✅ done | `scripts/reproduce_minimal.sh` exists. Corpora regenerate **byte-identically** (SHA-256 matches the manifest). The 86M model fits (~7.7 GB, fp32, ~0.35 s/step), so a 5k-step run takes ~30 min and the headline grid (2 conditions × 4 seeds) ~4 h. The evaluation reproduces n=2569 problems with 12.03 false answers each, exactly. Easiest and most faithful local reproduction on the list. |
 | 2611.06438 CoT OOD | ⚠️ cloud | All 3 released `finetune_*.py` scripts had a **`SyntaxError`** (`global` declared after use; fixed in the local clone only). The README says the training script is a "release reconstruction", not the authors' original. Qwen3-4B fp16 doesn't fit; a 4-bit QLoRA smoke test ran at ~9.96/10.24 GB, 18 s/step, ≈3.1 h per run × 6 runs, plus slow generation. **Do it on a ≥24 GB cloud GPU** (the paper used a 4090) with vLLM. Not smoke-tested further. |
-| 2602.04998 LoRA learning rate | ⏸ handed off | `requirements.txt` pins `absl==0.0`, which doesn't exist (release bug). The pinned stack is torch 2.7.1 cu126, vLLM 0.10.1.1, DeepSpeed 0.17.5, flash-attn 2.8.2, Python 3.12. |
-| others | ⏸ handed off | See the worker results below. |
+| 2611.04760 KGO | ✅ done | **All 4 ETTh2 CRPS values reproduced on one seed** (0.134/0.156/0.171/0.179 vs paper 0.134/0.155/0.173/0.177); ~25 min per seed, fits locally. The K2VAE baseline numbers are copied verbatim from the K2VAE paper, not rerun, which is a fairness angle for the verdict. Details: `smoke/batchA.md`. |
+| 2505.23458 CFGRL | ✅ done (pointmaze) | Train and eval run end to end: ~550 steps/s, 3.4 GB, ~40 min per 1M-step run, so 8 seeds take under a day locally. Fixes: wandb crash (wrapper stub). The README is vague about which command gives the paper's number. humanoidmaze not tried. `smoke/batchB.md`. |
+| 2602.04998 LoRA learning rate | ✅ done (LoRA path) | Train and vLLM eval run end to end, ~4.1 h per full 100k run (4 runs ≈ 16 h; 3 seeds ≈ 50 h). Release bugs: `absl==0.0` and numpy 2.4.4 pins; DeepSpeed needs `nvcc` (fake shim). PiSSA path untested. Reduced local version (~20k examples, 1 seed), or cloud. `smoke/batchB.md`. |
+| 2510.01137 DP-LoRA | ⚠️ partial | Pipeline runs (12/400 steps; accuracy still at the majority class, so unverified). The default settings thrash 10 GB; physical batch 50 → ~15 s/step, ~2 h per run, ~20 h for 5 seeds. Cloud preferred. `smoke/batchA.md`. |
+| 2509.22818 Gambling | ⚠️ partial | The game loop works with Qwen2.5-1.5B (12 games, 46 calls, 0 bankruptcies). The real claim needs an HF token (Llama/Gemma gated), a cloud GPU, many sequential generations, and API keys for GPT-4o-mini/Gemini. `smoke/batchA.md`. |
+| 2510.02425 Sensory | ⚠️ partial | The pipeline runs at Qwen3-0.6B (WiT N=160) but shows **no** SEE > plain > HEAR ordering. 32B needs one 80 GB GPU (~6–7 h, ~$10–20); 4-bit 14B won't fit 8.3 GB and the repo has no quantization option. AudioCaps needs an access request. Needed a BEATs import stub. `smoke/batchB.md`. |
+
+### Qualitative comparison (for cutting to 5)
+
+| Rank | Paper | Local fit | Faithfulness | Main risk |
+|---|---|---|---|---|
+| 1 | 2611.04760 KGO | ✅ ~25 min/seed | Already matches | Little to discover; the angle is the copied baseline |
+| 2 | 2603.11749 Truth compression | ✅ ~4 h | Byte-identical data | Small effect, so seeds matter |
+| 3 | 2505.23458 CFGRL | ✅ <1 day for 8 seeds | High | JAX/RL is new to the user; README ambiguity |
+| 4 | 2602.04998 LoRA LR | 🟡 reduced local or cloud | High (the paper's own scripts) | Long runs; 0.4-pt gaps sit inside noise |
+| 5 | 2510.01137 DP-LoRA | 🟡 ~20 h local / cloud | Medium (authors don't guarantee correct DP) | Untested accuracy |
+| 6 | 2611.06438 CoT OOD | ☁️ 24 GB GPU | Low (reconstructed training script) | Not the authors' code |
+| 7 | 2509.22818 Gambling | ☁️ + token + API keys | Medium | Cost, API drift, gated models |
+| 8 | 2510.02425 Sensory | ☁️ 80 GB GPU | Low (figure-read; no effect at 0.6B) | Tiny effect; needs 32B |
+
+The top 4 are all locally reproducible with authors' code. Slot 5 is a taste call: DP-LoRA (cheapest
+remaining), or one cloud paper the user cares most about (CoT OOD or gambling are the most
+interesting; sensory ties to the voice side idea, but is the weakest).
 
 Key details from reading the papers:
 - **2509.22818 gambling:** 64 conditions × 50 games per model; mean rounds per game 2–28. Unparseable GPT-4o-mini replies count as "stop". Betting style is confounded with bet range. API drift caveat.
