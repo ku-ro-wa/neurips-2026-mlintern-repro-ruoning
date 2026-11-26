@@ -1,7 +1,11 @@
 # NeurIPS 2026 ML Intern reproduction hackathon: shared context
 
-Shared memory for agent sessions. Read it at the start; update **Current state** and **Session log**
-before ending a session that changed decisions, files or plans.
+Shared memory for agent sessions across two machines (the 3080 desktop and a laptop with no GPU).
+Agent conversations stay on the machine where they ran, so this file is the **handoff**:
+
+- Session start: `git pull`, then read **In flight** and **Current state**.
+- Session end: update **In flight**, **Current state** and **Session log**, then commit and push,
+  including the logs of any run that finished.
 
 ## Goal
 
@@ -57,6 +61,14 @@ award entries (RL env, workflow app, explainer, best falsification, open artifac
   unknowns, compute budget, KGO submission dry run, open decisions for the user).
 - Data sources: Papers with Code API `https://paperswithcode.co/api/v1/papers/{arxiv_id}` and
   `.../papers/{internal_id}/repositories`; arXiv API `export.arxiv.org/api/query?id_list=...`.
+
+## In flight
+
+Work that is running or half-done right now. Overwrite this at the end of each session.
+For each item: the machine, what it is, its start time, its log path, its expected end, and the
+next action.
+
+- Nothing running. Claim-scale runs start Nov 30 (KGO first).
 
 ## Current state
 
