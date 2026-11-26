@@ -77,12 +77,19 @@ award entries (RL env, workflow app, explainer, best falsification, open artifac
   `tools/scrub.py` works. WSL `/tmp` is a small tmpfs: put big work dirs under `$HOME`.
 - Colab units expired (2026-11-26): no Colab. The other-machine KGO check moves to HF Jobs
   (`a10g-small`, <$1) once the $20 HF credits arrive; free Colab T4 cannot run KGO (sm_75).
-- Next: user answers PREP_PLAN §8 and asks organizers §1.
+- PREP_PLAN §8 decisions recorded (2026-11-26): no claim-scale runs before Nov 30; KGO with published
+  K2VAE (K2VAE rerun = optional extra); truth compression incl. small sizes, 2-check verdict rule;
+  CFGRL with the OGBench eval protocol, humanoidmaze included, all local; DP-LoRA local; slot 5 none
+  for now (user decides by Nov 30); up to $20 own money; user ~2–3 h/day.
+- Two machines: the 3080 desktop (GPU queue) and a laptop (no GPU). Sessions are local per machine,
+  so commit and push state at the end of every session; collect agent traces from both.
+- Next: user asks organizers §1 and picks slot 5 by Nov 30; Nov 30: start the queue (KGO first).
 
 ## Session log
 
 Newest first, one line each.
 
+- 2026-11-26: Went through PREP_PLAN §8 open decisions with the user; all recorded.
 - 2026-11-26: Ran pre-start checks (PREP_PLAN §7); added spaces/kgo/ (run.sh, collect.py, lock, Colab notebook) and tools/scrub.py.
 - 2026-11-26: Wrote PREP_PLAN.md from primary sources (rules page, full dataset rows, arXiv LaTeX, repos); found CFGRL eval-protocol gap; truth-compression authors' logs match Table 1 exactly.
 

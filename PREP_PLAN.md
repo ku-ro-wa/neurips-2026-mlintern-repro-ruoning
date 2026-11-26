@@ -268,7 +268,17 @@ Still to do from §5: the KGO check on a different machine (Colab units expired,
    (a) OGBench protocol (5 goals × 50 rollouts at 800K/900K/1M, averaged), disclosed as our choice
    since the paper is silent; via CLI flags if possible, else a separate eval script that loads the
    repo's checkpoints (no upstream edits).
-   (b) Run humanoidmaze. Cloud is an option to revisit; it is the first thing to cut if time is short.
-5. DP-LoRA: local vs cloud.
-6. Slot 5: gambling vs sensory vs none; when to decide.
-7. Cloud budget ceiling. Hours per day you can give.
+   (b) Run humanoidmaze, locally (cloud ≈ $50 > HF credits). First thing to cut if time is short.
+5. ~~DP-LoRA: local vs cloud.~~ **Decided 2026-11-26: local** (physical batch 50 × 40 accumulation,
+   disclosed). Switch to cloud only if eval OOMs.
+6. Slot 5: gambling vs sensory vs none. **2026-11-26: none for now; user decides by Nov 30.**
+   Options discussed: gambling in stages (authors' logs recompute, then a reduced Llama-8B HF Jobs
+   rerun if credits arrive); sensory (~$15–18 A100, likely inconclusive); none.
+7. ~~Cloud budget ceiling. Hours per day you can give.~~ **Decided 2026-11-26:** up to **$20 of the
+   user's own money** beyond the free credits, for fallbacks. User time: **~2–3 h/day** (conservative),
+   with some days unavailable but no multi-day absences.
+   Working setup: the 3080 desktop runs the GPU queue; the user also works from a laptop (Orca + repo
+   access, no GPU). Agent sessions are local to each machine, so **the repo is the only shared memory**:
+   commit and push state (AGENTS.md, PREP_PLAN.md, logs) at the end of every session. Agent traces for
+   submission must be collected from both machines. The desktop must stay awake during queued runs
+   (disable Windows sleep and auto-restart for updates).
