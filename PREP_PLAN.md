@@ -246,10 +246,29 @@ Still to do from §5: the KGO check on a different machine (Colab units expired,
 
 ## 8. Open decisions (all yours)
 
-1. Start claim-scale runs before Nov 30 or not (after the rules answer).
-2. KGO: rerun K2VAE? Change the H=720 `test_batch_size`?
-3. Truth compression: include the 3.5M–26M sizes? Verification tolerance?
-4. CFGRL: OGBench eval protocol vs the repo default; humanoidmaze yes/no (after the cost test).
+1. ~~Start claim-scale runs before Nov 30 or not.~~ **Decided 2026-11-26: no (option A).** No
+   claim-scale runs before Nov 30; the HF and Discord threads are inactive, so we won't wait for an
+   answer. Prep work that isn't a claim-scale run (the other-machine check, the Space skeleton) is fine.
+2. ~~KGO: rerun K2VAE? Change the H=720 `test_batch_size`?~~ **Decided 2026-11-26:**
+   (a) K2VAE rerun is an optional extra after the main KGO runs: first a time-boxed (1–2 h) test that
+   `decisionintelligence/K2VAE` installs and runs on ETTh2 under the same setup; if so, run it fully,
+   otherwise record that. The core verdict uses the published K2VAE numbers.
+   (b) Keep the default H=720 `test_batch_size`. Lower it only if a run hits OOM, and disclose it.
+3. ~~Truth compression: include the 3.5M–26M sizes? Verification tolerance?~~ **Decided 2026-11-26:**
+   (a) Include 3.5M/12M/26M (j1, 4 seeds each).
+   (b) Verdict = the organizer claim checks, made precise: random mean − 50 > seed SD; the 95% Welch
+   t-CI of (random − coherent) is entirely above 0; the 95% t-CI of the coherent mean is not entirely
+   above 50. All pass → verified; any fails → falsified. Separately, each number is reported against
+   a band of ±2× the paper's SD (reasoning: a 4-vs-4 seed difference alone gives ~±1.4× SD at 95%;
+   the extra allows for population SD, 4-seed SD uncertainty and hardware; the authors' script
+   says ±1.5 points for one seed), plus the 95% Welch CI of (ours − theirs) from the authors'
+   per-seed values. Per-seed logs exist for all sizes and both conditions
+   (`results_cluster/results/denoise2_{j1,j2}_{tiny,small,medium,large}_seed4{2..5}`).
+4. ~~CFGRL: OGBench eval protocol vs the repo default; humanoidmaze yes/no.~~ **Decided 2026-11-26:**
+   (a) OGBench protocol (5 goals × 50 rollouts at 800K/900K/1M, averaged), disclosed as our choice
+   since the paper is silent; via CLI flags if possible, else a separate eval script that loads the
+   repo's checkpoints (no upstream edits).
+   (b) Run humanoidmaze. Cloud is an option to revisit; it is the first thing to cut if time is short.
 5. DP-LoRA: local vs cloud.
 6. Slot 5: gambling vs sensory vs none; when to decide.
 7. Cloud budget ceiling. Hours per day you can give.
