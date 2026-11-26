@@ -241,7 +241,7 @@ Scripts: `prep/queue.sh`, `prep/truth_min300.sh`, `prep/kgo_fresh.sh`. Logs: `pr
 | **KGO fresh-clone dry run** | `spaces/kgo/run.sh` in a new directory, with a new venv, a new micromamba CUDA toolchain and an empty kernel cache. H=96 seed 0 gives test CRPS **0.1339330478**, bit-identical to the original smoke run. The first attempt failed only because WSL's `/tmp` (a 7.8 GB tmpfs) was full; the dry run now uses `$HOME`. |
 | **Personal-data scrub** | `tools/scrub.py` made 1,950 replacements across the 4 pi session files; afterwards, grepping for the username, the Windows user, the email local part and the hostname finds nothing. Extra terms go in the gitignored `.scrub_terms`. |
 
-Still to do from §5: the KGO check on a different machine (Colab L4: `spaces/kgo/colab_check.ipynb`,
+Still to do from §5: the KGO check on a different machine (Colab units expired, so HF Jobs `a10g-small` once credits arrive; the Colab notebook stays as an option,
 ~2 units), and a trace-upload test to a private HF dataset.
 
 ## 8. Open decisions (all yours)

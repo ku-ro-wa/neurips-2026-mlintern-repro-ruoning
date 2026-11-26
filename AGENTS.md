@@ -75,7 +75,9 @@ award entries (RL env, workflow app, explainer, best falsification, open artifac
 - Pre-start checks done (PREP_PLAN §7): humanoidmaze cost measured; DP-LoRA denoiser step-200 = 78.2
   (1 seed); truth script runs; KGO `spaces/kgo/run.sh` fresh-clone reproduces CRPS bit-identically;
   `tools/scrub.py` works. WSL `/tmp` is a small tmpfs: put big work dirs under `$HOME`.
-- Next: user runs `spaces/kgo/colab_check.ipynb` on a Colab L4, answers PREP_PLAN §8, asks organizers §1.
+- Colab units expired (2026-11-26): no Colab. The other-machine KGO check moves to HF Jobs
+  (`a10g-small`, <$1) once the $20 HF credits arrive; free Colab T4 cannot run KGO (sm_75).
+- Next: user answers PREP_PLAN §8 and asks organizers §1.
 
 ## Session log
 
