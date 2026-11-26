@@ -11,7 +11,7 @@ to 5 claims from the claim list
 claim, and give a verdict: verified / falsified / inconclusive. Each reproduction then qualifies for
 award entries (RL env, workflow app, explainer, best falsification, open artifact).
 
-- Registration closes **Nov 29, 2026** (user has *not* registered yet); hackathon runs
+- User registered on **Nov 26, 2026**. Registration closes **Nov 29, 2026**; hackathon runs
   **Nov 30 – Dec 13, 2026**.
 - Submission: one **public HF Space per paper** with: an end-to-end script, the exact environment
   (`uv.lock`), the paper's number vs. ours, full logs including failed runs, the verdict with a
@@ -43,7 +43,7 @@ award entries (RL env, workflow app, explainer, best falsification, open artifac
 - WSL Ubuntu; run everything inside WSL (see `WSL_NOTES.md`, which is gitignored).
 - There is no `python` on PATH: use `uv run <script>` / `uv run python -c ...`.
 - Read arXiv IDs as strings (`dtype={"arxiv_id": str}`), otherwise `2611.04760` becomes `2611.0476`.
-- No `HF_TOKEN` set (fine for now; the user will create one if Hub usage grows).
+- Hugging Face CLI installed and authenticated (`hf auth whoami` checked). Gated repos still require per-repo access.
 - Git: repo-local identity `ku-ro-wa <kurowa.jp@gmail.com>`; remote is the **private**
   repo `github.com/ku-ro-wa/neurips-2026-mlintern-repro-ruoning`.
 
@@ -53,13 +53,15 @@ award entries (RL env, workflow app, explainer, best falsification, open artifac
 - `triage.py` writes `triage.csv`: heuristic scores (compute/code/data/crisp) plus code links for
   all 505 claims. Fetched metadata is cached in `.cache/` (gitignored).
 - `SHORTLIST.md` is the **single source of truth** for candidate papers, tiers and the draft pick.
+- `PREP_PLAN.md`: pre-start plan (rules quotes + organizer questions, per-claim preregistration,
+  unknowns, compute budget, KGO submission dry run, open decisions for the user).
 - Data sources: Papers with Code API `https://paperswithcode.co/api/v1/papers/{arxiv_id}` and
   `.../papers/{internal_id}/repositories`; arXiv API `export.arxiv.org/api/query?id_list=...`.
 
 ## Current state
 
-- The user's **Working list** (8 papers, top of `SHORTLIST.md`) is to be narrowed to at most 5.
-  Keep every other shortlist entry.
+- See **Registration shortlist** at the top of `SHORTLIST.md` for the four selected papers and
+  deferred fifth slot. Keep every other shortlist entry.
 - Smoke tests done for all 8 ("Smoke-test log" and "Qualitative comparison" in `SHORTLIST.md`;
   worker reports in `smoke/batchA.md` and `smoke/batchB.md`). Locally solid: KGO, truth-compression,
   CFGRL, LoRA-LR (reduced). Cloud: CoT OOD, gambling, sensory; DP-LoRA is borderline.
@@ -67,13 +69,24 @@ award entries (RL env, workflow app, explainer, best falsification, open artifac
   edit upstream code except documented minimal fixes. Measure peak GPU memory (~8.3 GB free) and
   time per step, and extrapolate the full-claim cost. Skip anything that needs >10 GB or a
   token/key, and note why.
-- Next: merge the worker results into the log, write the qualitative comparison, help the user
-  cut to 5.
+- Prep plan written (`PREP_PLAN.md`). Rules don't say whether pre-Nov-30 runs count; judges re-run
+  code. Open user decisions are listed in its §8. Don't start claim-scale runs until the rules
+  question is answered.
+- Pre-start checks done (PREP_PLAN §7): humanoidmaze cost measured; DP-LoRA denoiser step-200 = 78.2
+  (1 seed); truth script runs; KGO `spaces/kgo/run.sh` fresh-clone reproduces CRPS bit-identically;
+  `tools/scrub.py` works. WSL `/tmp` is a small tmpfs: put big work dirs under `$HOME`.
+- Next: user runs `spaces/kgo/colab_check.ipynb` on a Colab L4, answers PREP_PLAN §8, asks organizers §1.
 
 ## Session log
 
 Newest first, one line each.
 
+- 2026-11-26: Ran pre-start checks (PREP_PLAN §7); added spaces/kgo/ (run.sh, collect.py, lock, Colab notebook) and tools/scrub.py.
+- 2026-11-26: Wrote PREP_PLAN.md from primary sources (rules page, full dataset rows, arXiv LaTeX, repos); found CFGRL eval-protocol gap; truth-compression authors' logs match Table 1 exactly.
+
+- 2026-11-26: User registered and configured HF CLI/skills; confirmed CLI auth and checked the six shortlist claims against the organizer dataset.
+- 2026-11-26: User selected KGO, truth compression, CFGRL and DP-LoRA; deferred slot 5 (Gambling or Sensory).
+- 2026-11-25: Recorded the cut-to-5 discussion (CFGRL explainer, gambling requirements, why sensory is last).
 - 2026-11-25: Orca workers finished batches A/B; merged the results and the 8-paper comparison into SHORTLIST.
 - 2026-11-25: Smoke-tested 2603.11749 (clean) and 2611.06438 (SyntaxError in released scripts;
   cloud only); handed the other 6 to two Orca workers.

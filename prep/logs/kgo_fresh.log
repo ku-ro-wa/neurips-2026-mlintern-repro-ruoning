@@ -1,0 +1,43 @@
+[2026-11-26T14:40:05+08:00] setup
+[2026-11-26T06:40:09Z] KGO at 010abf780ff0d0d7df769a48ac0bb041ea74c69a
+[2026-11-26T06:40:13Z] installing CUDA 12.8 nvcc + gcc 13 into /home/ruoning/kgo_fresh/work/cuda
+Downloading...
+From (original): https://drive.google.com/uc?id=1tSc1WA30CL2aMt5hAW7M-d5_0IBz-lJP
+From (redirected): https://drive.google.com/uc?id=1tSc1WA30CL2aMt5hAW7M-d5_0IBz-lJP&confirm=t&uuid=dafc1174-1cd6-44f9-b09d-7593062de416
+To: /home/ruoning/kgo_fresh/work/KGO/datasets/.download-qib56kkq/all_datasets.zip
+  0%|          | 0.00/64.8M [00:00<?, ?B/s]  2%|▏         | 1.05M/64.8M [00:00<00:11, 5.60MB/s]  5%|▍         | 3.15M/64.8M [00:00<00:05, 11.2MB/s]  7%|▋         | 4.72M/64.8M [00:00<00:05, 11.4MB/s] 10%|▉         | 6.29M/64.8M [00:00<00:05, 11.5MB/s] 12%|█▏        | 7.86M/64.8M [00:00<00:04, 11.6MB/s] 15%|█▍        | 9.44M/64.8M [00:00<00:04, 11.6MB/s] 17%|█▋        | 11.0M/64.8M [00:00<00:04, 11.7MB/s] 19%|█▉        | 12.6M/64.8M [00:01<00:04, 11.7MB/s] 22%|██▏       | 14.2M/64.8M [00:01<00:04, 11.7MB/s] 24%|██▍       | 15.7M/64.8M [00:01<00:04, 11.7MB/s] 27%|██▋       | 17.3M/64.8M [00:01<00:04, 11.7MB/s] 29%|██▉       | 18.9M/64.8M [00:01<00:03, 11.7MB/s] 32%|███▏      | 20.4M/64.8M [00:01<00:03, 11.3MB/s] 34%|███▍      | 22.0M/64.8M [00:01<00:03, 11.8MB/s] 36%|███▋      | 23.6M/64.8M [00:02<00:03, 11.8MB/s] 39%|███▉      | 25.2M/64.8M [00:02<00:03, 11.6MB/s] 41%|████      | 26.7M/64.8M [00:02<00:03, 11.7MB/s] 44%|████▎     | 28.3M/64.8M [00:02<00:03, 11.7MB/s] 46%|████▌     | 29.9M/64.8M [00:02<00:02, 11.7MB/s] 49%|████▊     | 31.5M/64.8M [00:02<00:02, 11.7MB/s] 51%|█████     | 33.0M/64.8M [00:02<00:02, 11.7MB/s] 53%|█████▎    | 34.6M/64.8M [00:03<00:02, 11.6MB/s] 56%|█████▌    | 36.2M/64.8M [00:03<00:02, 11.6MB/s] 58%|█████▊    | 37.7M/64.8M [00:03<00:02, 11.6MB/s] 61%|██████    | 39.3M/64.8M [00:03<00:02, 11.7MB/s] 63%|██████▎   | 40.9M/64.8M [00:03<00:02, 11.6MB/s] 66%|██████▌   | 42.5M/64.8M [00:03<00:01, 11.5MB/s] 68%|██████▊   | 44.0M/64.8M [00:03<00:01, 11.5MB/s] 70%|███████   | 45.6M/64.8M [00:03<00:01, 11.7MB/s] 73%|███████▎  | 47.2M/64.8M [00:04<00:01, 11.6MB/s] 75%|███████▌  | 48.8M/64.8M [00:04<00:01, 11.7MB/s] 78%|███████▊  | 50.3M/64.8M [00:04<00:01, 11.7MB/s] 80%|████████  | 51.9M/64.8M [00:04<00:01, 10.8MB/s] 82%|████████▏ | 53.5M/64.8M [00:04<00:01, 11.0MB/s] 85%|████████▍ | 55.1M/64.8M [00:04<00:00, 10.7MB/s] 87%|████████▋ | 56.6M/64.8M [00:04<00:00, 11.5MB/s] 90%|████████▉ | 58.2M/64.8M [00:05<00:00, 11.2MB/s] 92%|█████████▏| 59.8M/64.8M [00:05<00:00, 9.32MB/s] 95%|█████████▍| 61.3M/64.8M [00:05<00:00, 9.92MB/s] 97%|█████████▋| 62.9M/64.8M [00:05<00:00, 10.4MB/s] 99%|█████████▉| 64.5M/64.8M [00:05<00:00, 10.8MB/s]100%|██████████| 64.8M/64.8M [00:05<00:00, 11.3MB/s]
+All nine LTSF CSV datasets are present.
+/home/ruoning/kgo_fresh/work/venv/lib/python3.10/site-packages/gluonts/json.py:102: UserWarning: Using `json`-module for json-handling. Consider installing one of `orjson`, `ujson` to speed up serialization and deserialization.
+  warnings.warn(
+/home/ruoning/kgo_fresh/work/venv/lib/python3.10/site-packages/gluonts/dataset/common.py:263: FutureWarning: 'H' is deprecated and will be removed in a future version, please use 'h' instead.
+  return pd.Period(val, freq)
+Prepared: electricity_nips
+Prepared: traffic_nips
+/home/ruoning/kgo_fresh/work/venv/lib/python3.10/site-packages/gluonts/dataset/common.py:263: FutureWarning: Period with BDay freq is deprecated and will be removed in a future version. Use a DatetimeIndex with BDay freq instead.
+  return pd.Period(val, freq)
+Prepared: exchange_rate_nips
+Prepared: solar_nips
+Dataset checksums: /home/ruoning/kgo_fresh/work/KGO/datasets/manifest.json
+| H | seeds | ours mean ± std | paper KGO | paper K2VAE (published) |
+|---|---|---|---|---|
+| 96 | 0 | – ± – | 0.134 ± 0.001 | 0.162 ± 0.009 |
+| 192 | 0 | – ± – | 0.155 ± 0.002 | 0.186 ± 0.018 |
+| 336 | 0 | – ± – | 0.173 ± 0.002 | 0.257 ± 0.023 |
+| 720 | 0 | – ± – | 0.177 ± 0.002 | 0.28 ± 0.014 |
+
+Horizon average: ours –, paper KGO 0.160, K2VAE 0.221.
+Checks: incomplete grid; no verdict checks
+[2026-11-26T14:43:24+08:00] setup exit 0; waiting for GPU
+[2026-11-26T06:46:52Z] KGO at 010abf780ff0d0d7df769a48ac0bb041ea74c69a
+[2026-11-26T06:46:52Z] run etth2 H=96 seed=0
+[2026-11-26T06:49:05Z]   ok
+| H | seeds | ours mean ± std | paper KGO | paper K2VAE (published) |
+|---|---|---|---|---|
+| 96 | 1 | 0.1339 ± – | 0.134 ± 0.001 | 0.162 ± 0.009 |
+| 192 | 0 | – ± – | 0.155 ± 0.002 | 0.186 ± 0.018 |
+| 336 | 0 | – ± – | 0.173 ± 0.002 | 0.257 ± 0.023 |
+| 720 | 0 | – ± – | 0.177 ± 0.002 | 0.28 ± 0.014 |
+
+Horizon average: ours –, paper KGO 0.160, K2VAE 0.221.
+Checks: incomplete grid; no verdict checks
+[2026-11-26T14:49:05+08:00] run exit 0

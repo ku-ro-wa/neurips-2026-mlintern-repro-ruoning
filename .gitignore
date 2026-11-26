@@ -2,3 +2,7 @@
 WSL_NOTES.md
 .cache
 repos/
+
+.scrub_terms
+spaces/*/work/
+prep/out/

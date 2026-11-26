@@ -1,0 +1,54 @@
+=== Step 1: denoising corpora (5000 problems, one correct + one false each) ===
+Generated 10000 texts from 5000 problems
+  Correct: 5000 (50.0%)
+  Incorrect: 5000 (50.0%)
+  Error mode: random
+  Types: {'arithmetic': 1217, 'equation': 1293, 'algebra': 1216, 'derivative': 1274}
+  Written to data/corpus/train_denoise_j1.txt (1750.1 KB)
+Generated 10000 texts from 5000 problems
+  Correct: 5000 (50.0%)
+  Incorrect: 5000 (50.0%)
+  Error mode: coherent
+  Types: {'arithmetic': 1217, 'equation': 1293, 'algebra': 1216, 'derivative': 1274}
+  Written to data/corpus/train_denoise_j2.txt (1748.3 KB)
+j1 checksum OK
+j2 checksum OK
+=== Step 2: enumerate the false supports against the corpora ===
+random/family strict: 3004 problems, modes mean=15.32, degenerate 0, dropped by strict 1996, realized not enumerated 0 -> data/corpus/support_denoise_random_family_strict.jsonl
+coherent/realized strict: 2804 problems, modes mean=1.00, degenerate 208, dropped by strict 1988, realized not enumerated 0 -> data/corpus/support_denoise_coherent_realized_strict.jsonl
+=== Step 3: train two 86M models (seed 42) ===
+Loading corpus...
+Vocab size: 57
+Train tokens: 1,755,097
+Model: large | Params: 85,340,160 | Device: cuda
+
+Training for 300 steps (starting from 0)...
+------------------------------------------------------------
+step     1 | loss: 4.1843 | ppl: 65.6 | 7618 tok/s
+step   250 | loss: 0.3781 | ppl: 1.5 | 22731 tok/s
+------------------------------------------------------------
+Done! 300 steps in 108.6s (1.8 min)
+Final loss: 0.3781 | Final ppl: 1.5
+Saved to results/prep300_denoise_j1_large_seed42
+Loading corpus...
+Vocab size: 57
+Train tokens: 1,753,445
+Model: large | Params: 85,340,160 | Device: cuda
+
+Training for 300 steps (starting from 0)...
+------------------------------------------------------------
+step     1 | loss: 4.1737 | ppl: 65.0 | 9248 tok/s
+step   250 | loss: 0.3312 | ppl: 1.4 | 22338 tok/s
+------------------------------------------------------------
+Done! 300 steps in 110.4s (1.8 min)
+Final loss: 0.3312 | Final ppl: 1.4
+Saved to results/prep300_denoise_j2_large_seed42
+=== Step 4: aggregate share ===
+results/prep300_denoise_j1_large_seed42/model_final.pt
+  share=0.1015 [0.0958,0.1074]  pair_acc=0.6169  modes=12.0  n=2569
+results/prep300_denoise_j2_large_seed42/model_final.pt
+  share=0.4779 [0.4629,0.4928]  pair_acc=0.5215  modes=1.0  n=2437
+=== Results ===
+random errors,  family share: 10.2  (95% CI 9.6-10.7; paper 59.0 +/- 0.8)
+coherent error, share:        47.8  (paper 48.8 +/- 0.4)
+WARNING: outside the expected range; check the checksums and logs above.

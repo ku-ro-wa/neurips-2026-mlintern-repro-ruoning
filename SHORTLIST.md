@@ -4,9 +4,32 @@ Goal: pick up to 5 claims from the
 [claim list](https://huggingface.co/datasets/Neurips-2026-MLIntern-Repro/papers) (the "standard"
 difficulty subset, 505 claims) that are realistic to reproduce.
 
-## Working list (user's choice, 2026-11-24)
+## Registration shortlist (user's choice, 2026-11-26)
 
-Eight candidates to narrow to at most 5. Details for each are in the sections below.
+1. **KGO** (2611.04760)
+2. **Truth compression** (2603.11749)
+3. **CFGRL** (2505.23458)
+4. **DP-LoRA** (2510.01137)
+
+**Slot 5 deferred:** Gambling (2509.22818) or Sensory (2510.02425). Small pilots on both are
+optional; choose at most one for submission. A reduced pilot does not verify the full claim.
+
+### Organizer claim scope (checked after registration)
+
+The `claim` and `metric` fields in `cands.csv` match the organizer's [Hub dataset snapshot](https://huggingface.co/datasets/Neurips-2026-MLIntern-Repro/tree/8187c351d8201824c2e606d9fb8e299b4709a98c) for all six papers below. Use the full dataset row for its `claim_source`, `comparison`, and `falsification_criterion`; the CSV drops those fields. Target the stated rows and contrasts, not every cell in the cited table.
+
+| Paper | Organizer source | Scope and next check |
+|---|---|---|
+| KGO | Table 5; Table 1 for averages | ETTh2-L, context 96, CRPS from 100 samples, four horizons × five KGO seeds, against published K2VAE. The organizer's criterion explicitly uses the published baseline; a matched K2VAE rerun is a separate check. |
+| Truth compression | Table 1 | 86M random vs. coherent errors, four seeds, including the length-matched coherent result; the row also names the random-error results at 3.5M, 12M, and 26M. The minimal script targets only the primary 86M contrast. |
+| CFGRL | Table 3 in [arXiv v1](https://arxiv.org/html/2505.23458v1); Table 2 in [v2](https://arxiv.org/html/2505.23458v2#S6.T2) | Eight seeds: giant pointmaze (CFGRL, flow GCBC, Gaussian GCBC) and medium humanoidmaze (CFGRL, flow GCBC). The current local estimate covers only two pointmaze methods. |
+| DP-LoRA | Table 1 | QNLI/RoBERTa-base, baseline vs. denoiser, five runs each, 400-step calibration at ε=6.7. Score at steps 200 and 400 and report 95% t-CIs, not seed SDs. |
+| Gambling (deferred) | Table 17 and Fig. 2a; Tables 7–8 | Six models, 32 prompt conditions × 50 games per arm. The organizer gives a model-level failure criterion, but a one-model pilot cannot verify the six-model statement. |
+| Sensory (deferred) | Fig. 3a | Qwen3-32B on the same 1,024 WiT pairs against DINOv2: SEE/no cue/HEAR with a 128-token generation budget, plus the single-pass SEE/no-cue control. AudioCaps is outside the listed claim. |
+
+## Original working list (2026-11-24)
+
+Eight candidates considered. Details for each are in the sections below.
 
 | arXiv | Paper | Area | Code |
 |---|---|---|---|
@@ -52,6 +75,42 @@ There is no `HF_TOKEN` (gated models such as Llama are unavailable) and no API k
 The top 4 are all locally reproducible with authors' code. Slot 5 is a taste call: DP-LoRA (cheapest
 remaining), or one cloud paper the user cares most about (CoT OOD or gambling are the most
 interesting; sensory ties to the voice side idea, but is the weakest).
+
+### Notes from the cut-to-5 discussion (2026-11-25)
+
+- **KGO vs truth compression are not equivalent.** KGO already matched the paper's numbers on one
+  seed, so it is nearly settled ("verified", plus a fairness note: the K2VAE baseline was copied from
+  the K2VAE paper, not rerun). Truth compression has only a validated pipeline and data; the real
+  59.0 vs 48.8 test (~4 h) is still open, and the gap is small.
+- **CoT OOD vs DP-LoRA differ.** DP-LoRA uses the authors' code and only needs compute (~20 h locally
+  or cloud). CoT OOD is affordable on a 24 GB cloud GPU (~3 h/run × 6, ~$10), but its training
+  script is a reconstruction, so a mismatch could be the script's fault rather than the paper's.
+- **CFGRL in plain English.** OGBench mazes: an agent must reach a goal using only recordings of other
+  agents (offline RL). *Pointmaze* = a dot that moves in any direction, so only the route is hard
+  ("giant" = a very large maze). *Humanoidmaze* = a simulated humanoid body, which must also learn to
+  walk. CFGRL adds a test-time dial that pushes action choices toward "better than average" actions;
+  the claim is 4% → 30% success on giant pointmaze (±10, hence 8 seeds). About 40 min per
+  pointmaze run locally; humanoidmaze untested.
+- **Gambling: exact requirements.**
+  - Free HF token: accept the licences for Llama-3.1-8B-Instruct and Gemma-2-9B-it. The same token
+    unlocks the authors' game-log dataset (`llm-addiction-research/llm-addiction`), so the
+    0.4% → 72.3% figure can be checked from their data with no rerun.
+  - GPU: 24 GB cloud for bf16 (Llama ~16 GB, Gemma ~18.5 GB). 4-bit fits the 3080 but differs from
+    the paper.
+  - Time: ~30k calls per model for the full run. The upstream loop is sequential, so 125–400 h on
+    the 3080; batching games with vLLM in the cloud brings it to ~1–3 h/model, a few dollars.
+  - API keys (optional): GPT-4o-mini ~$1–3, Gemini ~$5–15. Claude-3.5-Haiku is retired, so it can't be rerun.
+  - Reduced version: Llama only, fixed vs variable, 2–4 conditions × 50 games ≈ 1–2k calls.
+  - Caveats: the fixed arm only offers "Bet $10" (a confound with bet range); games ended by 10
+    consecutive unparseable replies are logged as voluntary stops.
+- **Why sensory ranks last (on verdict quality, not interest):** the numbers are read off Figure 3a
+  (not crisp); the effect is ~0.02 on 1,024 pairs with no error bars; only 32B is claimed, which
+  needs an 80 GB GPU (~6–7 h, ~$10–20), and 14B 4-bit doesn't fit; 0.6B showed no ordering (not
+  evidence, since the paper says the effect grows with scale); AudioCaps is gated. The likely verdict
+  is "inconclusive" either way.
+- **Leaning at the time (superseded above):** KGO, truth compression, CFGRL, LoRA LR, plus a fifth from gambling (if HF
+  token: dataset check, then reduced Llama rerun), DP-LoRA (safest), or CoT OOD (with the
+  reconstruction caveat).
 
 Key details from reading the papers:
 - **2509.22818 gambling:** 64 conditions × 50 games per model; mean rounds per game 2–28. Unparseable GPT-4o-mini replies count as "stop". Betting style is confounded with bet range. API drift caveat.
@@ -257,7 +316,7 @@ Check OpenReview supplementary material first.
   JUMP-CP (2611.10497).
 - Restricted data: CourtoisNeuroMod (RABBiT, 2607.05171).
 
-## Earlier draft pick (superseded by the Working list at the top)
+## Earlier draft pick (superseded by the registration shortlist)
 
 - [ ] 2611.06438 Chain-of-thought OOD generalization: LLM reasoning, huge gap
 - [ ] 2603.11749 Truth as a compression artifact: tiny LMs from scratch, runs on the 3080
@@ -293,8 +352,8 @@ rest are off-topic (generative modelling, Bayesian sampling, graphs, physics/PDE
 
 ## Next steps
 
-- [ ] Narrow the Working list (8) to at most 5.
-- [ ] For each final pick: read the claimed table/section, then do a smoke run of the repo
-      (install, plus one short run on the 3080) and estimate the total GPU-hours.
+- [x] Register; leave slot 5 open.
+- [x] For each selected paper: use the organizer claim scope above to plan the next claim-scale experiment (see `PREP_PLAN.md`).
+- [ ] Optional: pilot Gambling and Sensory before deciding whether to fill slot 5.
 - [ ] Check OpenReview supplementary material for the "needs reimplementation" papers, if any are of
       interest.
