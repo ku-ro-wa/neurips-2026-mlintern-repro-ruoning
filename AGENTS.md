@@ -45,6 +45,9 @@ award entries (RL env, workflow app, explainer, best falsification, open artifac
 ## Environment
 
 - WSL Ubuntu; run everything inside WSL (see `WSL_NOTES.md`, which is gitignored).
+- Desktop uptime: Windows 10 with sleep off; there are no OS updates, so no forced restarts. Don't
+  accept the Windows 11 upgrade prompt during the hackathon. Keep a WSL terminal open while jobs run.
+  Make queued jobs resumable (e.g. KGO `runner.py --resume`) in case of a power cut.
 - There is no `python` on PATH: use `uv run <script>` / `uv run python -c ...`.
 - Read arXiv IDs as strings (`dtype={"arxiv_id": str}`), otherwise `2611.04760` becomes `2611.0476`.
 - Hugging Face CLI installed and authenticated (`hf auth whoami` checked). Gated repos still require per-repo access.
