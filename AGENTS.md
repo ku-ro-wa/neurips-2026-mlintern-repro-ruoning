@@ -101,20 +101,29 @@ next action.
 - Pre-start checks done (PREP_PLAN §7): humanoidmaze cost measured; DP-LoRA denoiser step-200 = 78.2
   (1 seed); truth script runs; KGO `spaces/kgo/run.sh` fresh-clone reproduces CRPS bit-identically;
   `tools/scrub.py` works. WSL `/tmp` is a small tmpfs: put big work dirs under `$HOME`.
-- Colab units expired (2026-11-26): no Colab. The other-machine KGO check moves to HF Jobs
-  (`a10g-small`, <$1) once the $20 HF credits arrive; free Colab T4 cannot run KGO (sm_75).
+- Colab units expired (2026-11-26): no Colab. The other-machine KGO check runs on HF Jobs
+  (`a10g-small`, <$1, paid from the user's $20; no sponsor credits expected, see above); free Colab
+  T4 cannot run KGO (sm_75).
 - PREP_PLAN §8 decisions recorded (2026-11-26): no claim-scale runs before Nov 30; KGO with published
   K2VAE (K2VAE rerun = optional extra); truth compression incl. small sizes, 2-check verdict rule;
   CFGRL with the OGBench eval protocol, humanoidmaze included, all local; DP-LoRA local; slot 5 none
   for now (user decides by Nov 30); up to $20 own money; user ~2–3 h/day.
 - Two machines: the 3080 desktop (GPU queue) and a laptop (no GPU). Sessions are local per machine,
   so commit and push state at the end of every session; collect agent traces from both.
-- Next: user asks organizers §1 and picks slot 5 by Nov 30; Nov 30: start the queue (KGO first).
+- **User availability:** thesis oral defence on **Dec 5**. Dec 1–5 is reduced bandwidth (daily
+  rehearsal plus Q&A study); Dec 5 is fully off. Ask for decisions only before Dec 1 or from Dec 6;
+  between those dates, only short optional check-ins (e.g. a 30-min verdict walkthrough on Dec 1–2).
+- Schedule: Nov 30 launch **one sequential queue** (KGO → truth compression → DP-LoRA → CFGRL with
+  2 parallel runs; ~3.5 days, done ~Dec 4). A failed job is logged and the queue continues; reruns
+  happen after Dec 5. The queue writes a one-line status file the user can check from the laptop.
+  Dec 6–13: DP-LoRA/CFGRL verdicts, sign-off on all four, build and publish the Spaces.
+- Next: user asks organizers §1 and decides slot 5 by **Nov 30 (firm)**; Nov 30: build + launch the queue.
 
 ## Session log
 
 Newest first, one line each.
 
+- 2026-11-28: User's thesis defence is Dec 5; schedule set around it (one unattended queue from Nov 30).
 - 2026-11-27: Re-read the updated org page (Mirendil sponsor, community choice award); recorded sponsors and credits, assuming no bonus credits.
 - 2026-11-26: Went through PREP_PLAN §8 open decisions with the user; all recorded.
 - 2026-11-26: Ran pre-start checks (PREP_PLAN §7); added spaces/kgo/ (run.sh, collect.py, lock, Colab notebook) and tools/scrub.py.
