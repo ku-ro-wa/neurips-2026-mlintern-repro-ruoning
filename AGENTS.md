@@ -65,6 +65,17 @@ award entries (RL env, workflow app, explainer, best falsification, open artifac
 - Data sources: Papers with Code API `https://paperswithcode.co/api/v1/papers/{arxiv_id}` and
   `.../papers/{internal_id}/repositories`; arXiv API `export.arxiv.org/api/query?id_list=...`.
 
+## Sponsors and credits (org page, checked 2026-11-27)
+
+- Hosts: Gradio + Hugging Face. Sponsors: Modal (main), Maritime, Mirendil (Lor); "more coming".
+- Participant credits go to the first N eligible participants only: Modal $100 (first 1000), Lor $200
+  (first 500, then $100 for next 1,000), Maritime LLM $50 (first 1000), HF $20. The user registered
+  well past the first 1000, so **do not plan around any of these credits**; the budget stays at own
+  money (up to $20) plus local GPU. Modal needs a card on file; claim links are sent after registration closes.
+- Awards (7, criteria still TBD): Best Reproduction on Modal ($5,000 Modal credits; needs experiments run
+  on Modal), RL env ($1k Maritime LLM; Harbor/OpenEnv), workflow app, explainer, falsification
+  ($1k Lor), open artifact, community choice (new; $1k Modal). Each entry must build on a reproduced paper.
+
 ## In flight
 
 Work that is running or half-done right now. Overwrite this at the end of each session.
@@ -104,6 +115,7 @@ next action.
 
 Newest first, one line each.
 
+- 2026-11-27: Re-read the updated org page (Mirendil sponsor, community choice award); recorded sponsors and credits, assuming no bonus credits.
 - 2026-11-26: Went through PREP_PLAN §8 open decisions with the user; all recorded.
 - 2026-11-26: Ran pre-start checks (PREP_PLAN §7); added spaces/kgo/ (run.sh, collect.py, lock, Colab notebook) and tools/scrub.py.
 - 2026-11-26: Wrote PREP_PLAN.md from primary sources (rules page, full dataset rows, arXiv LaTeX, repos); found CFGRL eval-protocol gap; truth-compression authors' logs match Table 1 exactly.
