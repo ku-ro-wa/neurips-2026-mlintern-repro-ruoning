@@ -192,7 +192,9 @@ Spaces.
 | Gambling rerun, if chosen (bf16 8–9B) | `a10g-large` / `l40sx1` | 1.50 / 1.80 | a few $ per model with batched vLLM; needs a rewritten driver |
 | Sensory, if chosen (Qwen3-32B) | `a100-large` | 2.50 | ~6–7 h ≈ **$15–18** |
 
-The $20 HF credit covers **one** of: DP-LoRA in the cloud, or sensory. It does not cover both.
+Update 2026-11-28: the expected HF credit is **$10** (the user registered after the first 1000), plus up to $20 of
+the user's own money (decision 7). $10 covers the KGO other-machine check and a reduced gambling rerun; sensory
+or cloud DP-LoRA would need the user's money as well.
 **[you]**: the cloud budget ceiling, and whether to spend your own money beyond the credits.
 
 ---

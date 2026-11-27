@@ -4,8 +4,9 @@ Shared memory for agent sessions across two machines (the 3080 desktop and a lap
 Agent conversations stay on the machine where they ran, so this file is the **handoff**:
 
 - Session start: `git pull`, then read **In flight** and **Current state**.
-- Session end: update **In flight**, **Current state** and **Session log**, then commit and push,
-  including the logs of any run that finished.
+- Session end: update **In flight**, **Current state** and **Session log**, then commit,
+  `git pull --rebase` (the user also commits, e.g. org-page updates) and push, including the logs
+  of any run that finished.
 
 ## Goal
 
@@ -69,9 +70,9 @@ award entries (RL env, workflow app, explainer, best falsification, open artifac
 
 - Hosts: Gradio + Hugging Face. Sponsors: Modal (main), Maritime, Mirendil (Lor); "more coming".
 - Participant credits go to the first N eligible participants only: Modal $100 (first 1000), Lor $200
-  (first 500, then $100 for next 1,000), Maritime LLM $50 (first 1000), HF $20. The user registered
-  well past the first 1000, so **do not plan around any of these credits**; the budget stays at own
-  money (up to $20) plus local GPU. Modal needs a card on file; claim links are sent after registration closes.
+  (first 500, then $100 for next 1,000), Maritime LLM $50 (first 1000), HF $20 for the first 1000
+  and **$10 for everyone after**. The user registered after the first 1000, so plan on **HF $10
+  only**: the budget is HF $10 + own money (up to $20) + local GPU. Modal needs a card on file; claim links are sent after registration closes.
 - Awards (7, criteria still TBD): Best Reproduction on Modal ($5,000 Modal credits; needs experiments run
   on Modal), RL env ($1k Maritime LLM; Harbor/OpenEnv), workflow app, explainer, falsification
   ($1k Lor), open artifact, community choice (new; $1k Modal). Each entry must build on a reproduced paper.
@@ -102,7 +103,7 @@ next action.
   (1 seed); truth script runs; KGO `spaces/kgo/run.sh` fresh-clone reproduces CRPS bit-identically;
   `tools/scrub.py` works. WSL `/tmp` is a small tmpfs: put big work dirs under `$HOME`.
 - Colab units expired (2026-11-26): no Colab. The other-machine KGO check runs on HF Jobs
-  (`a10g-small`, <$1, paid from the user's $20; no sponsor credits expected, see above); free Colab
+  (`a10g-small`, <$1, paid from the HF $10 credit, or own money if it arrives late); free Colab
   T4 cannot run KGO (sm_75).
 - PREP_PLAN §8 decisions recorded (2026-11-26): no claim-scale runs before Nov 30; KGO with published
   K2VAE (K2VAE rerun = optional extra); truth compression incl. small sizes, 2-check verdict rule;
@@ -123,6 +124,7 @@ next action.
 
 Newest first, one line each.
 
+- 2026-11-28: Corrected credits: HF gives $10 after the first 1000 registrants, so plan on HF $10.
 - 2026-11-28: User's thesis defence is Dec 5; schedule set around it (one unattended queue from Nov 30).
 - 2026-11-27: Re-read the updated org page (Mirendil sponsor, community choice award); recorded sponsors and credits, assuming no bonus credits.
 - 2026-11-26: Went through PREP_PLAN §8 open decisions with the user; all recorded.
