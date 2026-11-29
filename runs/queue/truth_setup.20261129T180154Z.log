@@ -1,0 +1,24 @@
+# job: truth_setup
+# cmd: bash spaces/truth/run.sh setup
+# start: 2026-11-29T18:01:54Z
+NVIDIA GeForce RTX 3080, 621.40, 554 MiB
+upstream 7e359d192ce00774f4f6cca3fdfc06894ea8d2f2; python Python 3.11.16; torch 2.15.0+cu132
+Generated 10000 texts from 5000 problems
+  Correct: 5000 (50.0%)
+  Incorrect: 5000 (50.0%)
+  Error mode: random
+  Types: {'arithmetic': 1217, 'equation': 1293, 'algebra': 1216, 'derivative': 1274}
+  Written to data/corpus/train_denoise_j1.txt (1750.1 KB)
+Generated 10000 texts from 5000 problems
+  Correct: 5000 (50.0%)
+  Incorrect: 5000 (50.0%)
+  Error mode: coherent
+  Types: {'arithmetic': 1217, 'equation': 1293, 'algebra': 1216, 'derivative': 1274}
+  Written to data/corpus/train_denoise_j2.txt (1748.3 KB)
+j1 checksum OK 5aa78dda90760bc980526cd2cd9ce0f65e251f4bcf4b664f6b7e7ae31e77f96f
+j2 checksum OK f8c1da963523d4ff50f77e19774934aa64d0f105e0bd15629db20946637bc28a
+random/family strict: 3004 problems, modes mean=15.32, degenerate 0, dropped by strict 1996, realized not enumerated 0 -> data/corpus/support_denoise_random_family_strict.jsonl
+coherent/realized strict: 2804 problems, modes mean=1.00, degenerate 208, dropped by strict 1988, realized not enumerated 0 -> data/corpus/support_denoise_coherent_realized_strict.jsonl
+77e44e57231c81aa182f4140d55519dd7e1dbfd584114fc459d23dac634b5bef  data/corpus/support_denoise_coherent_realized_strict.jsonl
+f16983ff2cfec4ad969b755af5ef9c09ece3c087ca3ad045c21357a1dada863d  data/corpus/support_denoise_random_family_strict.jsonl
+# exit: 0  elapsed: 40s  end: 2026-11-29T18:02:34Z

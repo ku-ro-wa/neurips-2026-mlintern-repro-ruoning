@@ -1,0 +1,73 @@
+Starting ltsf_etth2_KGOModel_96_720_3
+Log: /home/ruoning/runs-work/kgo/work/KGO/logs/ltsf_etth2_KGOModel_96_720_3/run.log
+/home/ruoning/runs-work/kgo/work/venv/lib/python3.10/site-packages/gluonts/json.py:102: UserWarning: Using `json`-module for json-handling. Consider installing one of `orjson`, `ujson` to speed up serialization and deserialization.
+  warnings.warn(
+Seed set to 3
+Loading Long-term Dataset: etth2
+INFO:root:first/last timestamp found: 2016-07-01 00:00/2017-06-25 23:00
+INFO:root:group training time series to datasets
+INFO:root:first/last timestamp found: 2016-07-01 00:00/2017-10-23 23:00
+INFO:root:group training time series to datasets
+INFO:root:first/last timestamp found: 2016-07-01 00:00/2018-02-20 23:00
+INFO:root:group training time series to datasets
+val  pred_len: 720 : num_test_windows: 23
+test  pred_len: 720 : num_test_windows: 23
+Test context length: [96], prediction length: [720]
+Validation context length: [96], prediction length: [720]
+Training context length: [96], prediction lengths: [720]
+Test rolling length: 96
+Variable-specific normalization: True
+[sLSTM] Initializing CUDA kernel 'slstm' (hidden=128, heads=2, batch=8)...
+[sLSTM] Kernel 'slstm' ready.
+sampling_weight_scheme: none
+💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+HPU available: False, using: 0 HPUs
+INFO:__main__:Root dir is /home/ruoning/runs-work/kgo/work/KGO/logs, exp tag is ltsf_etth2_KGOModel_96_720_3
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Loading `train_dataloader` to estimate number of stepping batches.
+
+  | Name       | Type     | Params | Mode 
+------------------------------------------------
+0 | forecaster | KGOModel | 1.0 M  | train
+------------------------------------------------
+1.0 M     Trainable params
+0         Non-trainable params
+1.0 M     Total params
+4.163     Total estimated model params size (MB)
+75        Modules in train mode
+0         Modules in eval mode
+[Epoch  1/10]  45.6s  train_loss=0.4540
+[Epoch  2/10]  82.3s  train_loss=0.3276  val_CRPS=0.1733  val_ND=0.2038
+[Epoch  3/10]  83.0s  train_loss=0.3228  val_CRPS=0.1661  val_ND=0.2069
+[Epoch  4/10]  87.0s  train_loss=0.3054  val_CRPS=0.1653  val_ND=0.2046
+[Epoch  5/10]  95.8s  train_loss=0.2886  val_CRPS=0.1709  val_ND=0.2107
+[Epoch  6/10]  108.2s  train_loss=0.3085  val_CRPS=0.1661  val_ND=0.2058
+[Epoch  7/10]  85.7s  train_loss=0.3299  val_CRPS=0.1696  val_ND=0.2109
+[Epoch  8/10]  86.6s  train_loss=0.2794  val_CRPS=0.1670  val_ND=0.2072
+[Epoch  9/10]  108.5s  train_loss=0.3135  val_CRPS=0.1657  val_ND=0.2053
+[Epoch 10/10]  86.9s  train_loss=0.3224  val_CRPS=0.1656  val_ND=0.2048
+`Trainer.fit` stopped: `max_epochs=10` reached.
+INFO:__main__:Loading best checkpoint from /home/ruoning/runs-work/kgo/work/KGO/logs/ltsf_etth2_KGOModel_96_720_3/ckpt/epoch=2-val_CRPS=0.165291.ckpt
+sampling_weight_scheme: none
+Seed set to 3
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+       Test metric             DataLoader 0
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+      720_test_CRPS         0.17590266466140747
+    720_test_CRPS-Sum       0.14036427438259125
+      720_test_MASE          3.60722279548645
+      720_test_MSE          26.666208267211914
+    720_test_MSE-Sum         454.3170471191406
+       720_test_ND          0.22571861743927002
+     720_test_ND-Sum        0.17565537989139557
+     720_test_NRMSE         0.33616870641708374
+   720_test_NRMSE-Sum       0.2289162278175354
+  720_test_weighted_ND      0.22571861743927002
+720_test_weighted_ND-Sum    0.17565537989139557
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Summary saved to /home/ruoning/runs-work/kgo/work/KGO/logs/ltsf_etth2_KGOModel_96_720_3/summary.json
+horizons result saved to  /home/ruoning/runs-work/kgo/work/KGO/logs/ltsf_etth2_KGOModel_96_720_3/horizons_results.csv
+ltsf_etth2_KGOModel_96_720_3: completed

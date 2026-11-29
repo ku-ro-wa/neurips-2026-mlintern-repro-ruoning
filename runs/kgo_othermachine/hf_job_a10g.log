@@ -1,0 +1,117 @@
+debconf: delaying package configuration, since apt-utils is not installed
+downloading uv 0.13.10 x86_64-unknown-linux-gnu
+43815a51f7472f6b86424e6368f2d2396267b9f5c0c960c4b464f4d870419c2f  run.sh
+f92007954a32c89884b3d97e8c56f04cbe67b00f3c434f5ce5b3b5a77058bdba  collect.py
+e927fbf87cdc134a4baf05773a99f2e5847967eeeb1844a4c47fe2f6cfa32cc6  requirements.lock
+NVIDIA A10G, 620.70.06, 23028 MiB
+Cuda compilation tools, release 12.8, V12.8.93
+Build cuda_12.8.r12.8/compiler.35583870_0
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0
+[2026-11-29T18:18:51Z] KGO at 010abf780ff0d0d7df769a48ac0bb041ea74c69a
+[2026-11-29T18:19:54Z] using system nvcc: /usr/local/cuda/bin/nvcc
+Downloading...
+From (original): https://drive.google.com/uc?id=1tSc1WA30CL2aMt5hAW7M-d5_0IBz-lJP
+From (redirected): https://drive.google.com/uc?id=1tSc1WA30CL2aMt5hAW7M-d5_0IBz-lJP&confirm=t&uuid=2bdae043-648e-410f-93eb-43ac135f672d
+To: /work/work/KGO/datasets/.download-uw5pakd5/all_datasets.zip
+
+  0%|          | 0.00/64.8M [00:00<?, ?B/s][A
+ 62%|██████▏   | 40.4M/64.8M [00:01<00:00, 40.0MB/s][A100%|██████████| 64.8M/64.8M [00:01<00:00, 43.9MB/s]
+All nine LTSF CSV datasets are present.
+/work/work/venv/lib/python3.10/site-packages/gluonts/json.py:102: UserWarning: Using `json`-module for json-handling. Consider installing one of `orjson`, `ujson` to speed up serialization and deserialization.
+  warnings.warn(
+/work/work/venv/lib/python3.10/site-packages/gluonts/dataset/common.py:263: FutureWarning: 'H' is deprecated and will be removed in a future version, please use 'h' instead.
+  return pd.Period(val, freq)
+Prepared: electricity_nips
+Prepared: traffic_nips
+/work/work/venv/lib/python3.10/site-packages/gluonts/dataset/common.py:263: FutureWarning: Period with BDay freq is deprecated and will be removed in a future version. Use a DatetimeIndex with BDay freq instead.
+  return pd.Period(val, freq)
+Prepared: exchange_rate_nips
+Prepared: solar_nips
+Dataset checksums: /work/work/KGO/datasets/manifest.json
+[2026-11-29T18:21:11Z] run etth2 H=96 seed=0
+[2026-11-29T18:23:27Z]   ok
+| H | seeds | ours mean ± std | paper KGO | paper K2VAE (published) |
+|---|---|---|---|---|
+| 96 | 1 | 0.1334 ± – | 0.134 ± 0.001 | 0.162 ± 0.009 |
+| 192 | 0 | – ± – | 0.155 ± 0.002 | 0.186 ± 0.018 |
+| 336 | 0 | – ± – | 0.173 ± 0.002 | 0.257 ± 0.023 |
+| 720 | 0 | – ± – | 0.177 ± 0.002 | 0.28 ± 0.014 |
+
+Horizon average: ours –, paper KGO 0.160, K2VAE 0.221.
+Checks: incomplete grid; no verdict checks
+=== status.json ===
+{
+  "checkpoint": "/work/work/KGO/logs/ltsf_etth2_KGOModel_96_96_0/ckpt/epoch=5-val_CRPS=0.099535.ckpt",
+  "command": [
+    "/work/work/venv/bin/python",
+    "-u",
+    "/work/work/KGO/ProbTS/run.py",
+    "--config",
+    "/work/work/KGO/logs/ltsf_etth2_KGOModel_96_96_0/resolved.yaml"
+  ],
+  "context_length": 96,
+  "created_at": "2026-11-29T18:21:11.362573+00:00",
+  "dataset": "etth2",
+  "finished_at": "2026-11-29T18:23:27.943080+00:00",
+  "host": "j-ruo-ning-6b0c6c3554072e8b7170ca3b-o7nawi6a-0f58d-smxj9",
+  "local_gpu": null,
+  "metrics": {
+    "test_CRPS": 0.1333537958312867,
+    "test_ND": 0.1695667070578144
+  },
+  "metrics_file": "/work/work/KGO/logs/ltsf_etth2_KGOModel_96_96_0/horizons_results.csv",
+  "precision": "32-true; sLSTM kernel bfloat16",
+  "prediction_length": 96,
+  "returncode": 0,
+  "run_dir": "/work/work/KGO/logs/ltsf_etth2_KGOModel_96_96_0",
+  "run_id": "ltsf_etth2_KGOModel_96_96_0",
+  "runtime_seconds": 136.52345034000007,
+  "sample_count": 100,
+  "seed": 0,
+  "slurm_job_id": null,
+  "started_at": "2026-11-29T18:21:11.416496+00:00",
+  "state": "completed",
+  "task": "ltsf"
+}
+=== run log tail ===
+------------------------------------------------
+1.0 M     Trainable params
+0         Non-trainable params
+1.0 M     Total params
+4.038     Total estimated model params size (MB)
+75        Modules in train mode
+0         Modules in eval mode
+[Epoch  1/10]  8.8s  train_loss=0.3029
+[Epoch  2/10]  9.4s  train_loss=0.2340  val_CRPS=0.1070  val_ND=0.1322
+[Epoch  3/10]  9.5s  train_loss=0.2391  val_CRPS=0.1041  val_ND=0.1331
+[Epoch  4/10]  9.2s  train_loss=0.2063  val_CRPS=0.1081  val_ND=0.1389
+[Epoch  5/10]  9.1s  train_loss=0.2071  val_CRPS=0.1036  val_ND=0.1328
+[Epoch  6/10]  9.2s  train_loss=0.1968  val_CRPS=0.0998  val_ND=0.1272
+[Epoch  7/10]  9.2s  train_loss=0.2009  val_CRPS=0.0995  val_ND=0.1265
+[Epoch  8/10]  9.4s  train_loss=0.1891  val_CRPS=0.1010  val_ND=0.1286
+[Epoch  9/10]  9.1s  train_loss=0.1838  val_CRPS=0.1021  val_ND=0.1291
+[Epoch 10/10]  9.1s  train_loss=0.1848  val_CRPS=0.1021  val_ND=0.1296
+`Trainer.fit` stopped: `max_epochs=10` reached.
+INFO:__main__:Loading best checkpoint from /work/work/KGO/logs/ltsf_etth2_KGOModel_96_96_0/ckpt/epoch=5-val_CRPS=0.099535.ckpt
+sampling_weight_scheme: none
+Seed set to 0
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+       Test metric             DataLoader 0
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+      96_test_CRPS          0.1333537995815277
+    96_test_CRPS-Sum        0.11077236384153366
+      96_test_MASE           1.345046877861023
+       96_test_MSE          16.302976608276367
+     96_test_MSE-Sum         259.8478698730469
+       96_test_ND           0.16956670582294464
+     96_test_ND-Sum         0.1387631744146347
+      96_test_NRMSE         0.2564120590686798
+    96_test_NRMSE-Sum       0.1718837171792984
+   96_test_weighted_ND      0.16956670582294464
+ 96_test_weighted_ND-Sum    0.1387631744146347
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Summary saved to /work/work/KGO/logs/ltsf_etth2_KGOModel_96_96_0/summary.json
+horizons result saved to  /work/work/KGO/logs/ltsf_etth2_KGOModel_96_96_0/horizons_results.csv
+ltsf_etth2_KGOModel_96_96_0: completed
+Hint: If the job is still running, use `hf jobs logs -f Ruo-ning/6b0c6c3554072e8b7170ca3b` to stream new logs until it completes.

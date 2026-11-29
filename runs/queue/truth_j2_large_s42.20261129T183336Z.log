@@ -1,0 +1,5 @@
+# job: truth_j2_large_s42
+# cmd: bash spaces/truth/run.sh train j2 large 42
+# start: 2026-11-29T18:33:36Z
+NVIDIA GeForce RTX 3080, 621.40, 788 MiB
+upstream 7e359d192ce00774f4f6cca3fdfc06894ea8d2f2; python Python 3.11.16; torch 2.15.0+cu132

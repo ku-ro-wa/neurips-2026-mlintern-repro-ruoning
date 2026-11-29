@@ -91,12 +91,27 @@ next action.
   After a crash or power cut: `tmux new -s queue 'bash queue/run.sh'` resumes it (finished jobs are skipped,
   the interrupted job restarts). Failed jobs are skipped; `RETRY_FAILED=1` reruns them (after Dec 5).
   Don't edit `queue/jobs.txt` while the queue runs (it is read line by line); appending is OK.
-  Next action: check the first KGO job finishes (it also builds the env in `~/runs-work/kgo`); then
-  commit `runs/` periodically.
+  KGO block finished 18:02Z (all 20 ok). Next action: commit `runs/` periodically.
+- **HF Jobs (cloud, both l40sx1, started ~18:52Z Nov 29):** full gambling runs, 3,200 games each:
+  `gambling-full-gemma` (id 6b0c71f054072e8b7170d485, timeout 2h) and `gambling-full-llama`
+  (6b0c720454072e8b7170d49c, timeout 2.5h). Results upload every 10 min to the private dataset
+  `Ruo-ning/gambling-repro-runs` (`<model>/<run_id>/games_*.jsonl`, `summary_*.json`). Next: when done,
+  save `hf jobs logs <id>` to `runs/gambling/` and download the results there. The HF credit (~$9) is
+  believed to expire Dec 1 (probably 00:00 UTC); spent so far ≈ $0.55 before these two runs.
 
 ## Current state
 
-- **Slot 5 = Gambling** (user, 2026-11-29), only if time allows; lowest priority. Sensory is dropped.
+- **KGO results (20/20 runs, `runs/kgo/results.md`):** horizon average 0.1599 vs paper 0.160; every
+  horizon within the paper's ± (e.g. H96 0.1338 ± 0.0009 vs 0.134 ± 0.001); both organizer checks
+  pass. Other-machine check (HF A10G, Space script from a fresh container,
+  `runs/kgo_othermachine/hf_job_a10g.log`): H96 seed 0 CRPS 0.13335 vs 0.13393 on the 3080: not
+  bit-identical (different GPU), but the gap is within the seed std. The private Space `Ruo-ning/kgo-repro` holds
+  run.sh/collect.py/requirements.lock (`spaces/kgo/hf_job.sh` launches the check).
+- **Slot 5 = Gambling** (user, 2026-11-29). Driver `spaces/gambling/run_vllm.py` (uv script for HF Jobs):
+  imports the authors' game/prompt/parser/`play_game` unmodified at commit 03fc6f4, one thread per game,
+  batched vLLM 0.34.0 generation; disclosed differences in its docstring (vLLM numerics, per-game
+  RNG, per-request seeds). CPU-tested with a fake LLM (deterministic, retry paths hit); 8-game Gemma smoke
+  test on l40sx1 fine (`runs/gambling/smoke_gemma_8games*`). Llama licence approved 2026-11-29. Sensory is dropped.
 - Queue scripts (they double as the Spaces' end-to-end scripts): `spaces/kgo/job.sh` (wraps run.sh),
   `spaces/truth/run.sh`, `spaces/dplora/run.sh`, `spaces/cfgrl/run.sh` + `eval_ckpt.py` (OGBench
   protocol: train with eval off, then 5 goals × 50 episodes at 800K/900K/1M from checkpoints;
@@ -141,6 +156,7 @@ next action.
 
 Newest first, one line each.
 
+- 2026-11-30: KGO finished (matches the paper); HF A10G other-machine check done; gambling vLLM driver written and tested; full Gemma + Llama runs launched on HF Jobs before the credit expires.
 - 2026-11-30: User picked Gambling for slot 5 (if time). Built and tested the resumable queue (91 jobs); launched after local midnight.
 - 2026-11-29: Audited Gambling’s released bankruptcy counts; Sensory timing probe finished, logged, and revised the full-run cost upward.
 - 2026-11-28: Corrected credits: HF gives $10 after the first 1000 registrants, so plan on HF $10.

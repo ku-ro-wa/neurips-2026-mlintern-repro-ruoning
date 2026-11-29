@@ -1,0 +1,33 @@
+{
+  "checkpoint": "/home/ruoning/runs-work/kgo/work/KGO/logs/ltsf_etth2_KGOModel_96_720_4/ckpt/epoch=3-val_CRPS=0.166013.ckpt",
+  "command": [
+    "/home/ruoning/runs-work/kgo/work/venv/bin/python",
+    "-u",
+    "/home/ruoning/runs-work/kgo/work/KGO/ProbTS/run.py",
+    "--config",
+    "/home/ruoning/runs-work/kgo/work/KGO/logs/ltsf_etth2_KGOModel_96_720_4/resolved.yaml"
+  ],
+  "context_length": 96,
+  "created_at": "2026-11-29T17:47:32.794573+00:00",
+  "dataset": "etth2",
+  "finished_at": "2026-11-29T18:01:54.506085+00:00",
+  "host": "DESKTOP-2QQL6GS",
+  "local_gpu": null,
+  "metrics": {
+    "test_CRPS": 0.179076321753914,
+    "test_ND": 0.23122709567089111
+  },
+  "metrics_file": "/home/ruoning/runs-work/kgo/work/KGO/logs/ltsf_etth2_KGOModel_96_720_4/horizons_results.csv",
+  "precision": "32-true; sLSTM kernel bfloat16",
+  "prediction_length": 720,
+  "returncode": 0,
+  "run_dir": "/home/ruoning/runs-work/kgo/work/KGO/logs/ltsf_etth2_KGOModel_96_720_4",
+  "run_id": "ltsf_etth2_KGOModel_96_720_4",
+  "runtime_seconds": 861.6672739159985,
+  "sample_count": 100,
+  "seed": 4,
+  "slurm_job_id": null,
+  "started_at": "2026-11-29T17:47:32.836275+00:00",
+  "state": "completed",
+  "task": "ltsf"
+}

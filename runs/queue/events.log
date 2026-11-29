@@ -1,0 +1,46 @@
+[2026-11-29T16:00:30Z] queue start (PAR=2)
+[2026-11-29T16:00:30Z] start kgo_H96_s0
+[2026-11-29T16:04:54Z] ok kgo_H96_s0 (4 min)
+[2026-11-29T16:04:54Z] start kgo_H96_s1
+[2026-11-29T16:06:42Z] ok kgo_H96_s1 (1 min)
+[2026-11-29T16:06:42Z] start kgo_H96_s2
+[2026-11-29T16:08:28Z] ok kgo_H96_s2 (1 min)
+[2026-11-29T16:08:28Z] start kgo_H96_s3
+[2026-11-29T16:10:17Z] ok kgo_H96_s3 (1 min)
+[2026-11-29T16:10:17Z] start kgo_H96_s4
+[2026-11-29T16:12:02Z] ok kgo_H96_s4 (1 min)
+[2026-11-29T16:12:02Z] start kgo_H192_s0
+[2026-11-29T16:14:06Z] ok kgo_H192_s0 (2 min)
+[2026-11-29T16:14:06Z] start kgo_H192_s1
+[2026-11-29T16:16:10Z] ok kgo_H192_s1 (2 min)
+[2026-11-29T16:16:10Z] start kgo_H192_s2
+[2026-11-29T16:18:14Z] ok kgo_H192_s2 (2 min)
+[2026-11-29T16:18:14Z] start kgo_H192_s3
+[2026-11-29T16:20:21Z] ok kgo_H192_s3 (2 min)
+[2026-11-29T16:20:21Z] start kgo_H192_s4
+[2026-11-29T16:22:25Z] ok kgo_H192_s4 (2 min)
+[2026-11-29T16:22:25Z] start kgo_H336_s0
+[2026-11-29T16:25:03Z] ok kgo_H336_s0 (2 min)
+[2026-11-29T16:25:03Z] start kgo_H336_s1
+[2026-11-29T16:27:41Z] ok kgo_H336_s1 (2 min)
+[2026-11-29T16:27:41Z] start kgo_H336_s2
+[2026-11-29T16:30:20Z] ok kgo_H336_s2 (2 min)
+[2026-11-29T16:30:20Z] start kgo_H336_s3
+[2026-11-29T16:32:59Z] ok kgo_H336_s3 (2 min)
+[2026-11-29T16:32:59Z] start kgo_H336_s4
+[2026-11-29T16:35:39Z] ok kgo_H336_s4 (2 min)
+[2026-11-29T16:35:39Z] start kgo_H720_s0
+[2026-11-29T16:57:59Z] ok kgo_H720_s0 (22 min)
+[2026-11-29T16:57:59Z] start kgo_H720_s1
+[2026-11-29T17:18:09Z] ok kgo_H720_s1 (20 min)
+[2026-11-29T17:18:09Z] start kgo_H720_s2
+[2026-11-29T17:32:32Z] ok kgo_H720_s2 (14 min)
+[2026-11-29T17:32:32Z] start kgo_H720_s3
+[2026-11-29T17:47:32Z] ok kgo_H720_s3 (15 min)
+[2026-11-29T17:47:32Z] start kgo_H720_s4
+[2026-11-29T18:01:54Z] ok kgo_H720_s4 (14 min)
+[2026-11-29T18:01:54Z] start truth_setup
+[2026-11-29T18:02:34Z] ok truth_setup (0 min)
+[2026-11-29T18:02:34Z] start truth_j1_large_s42
+[2026-11-29T18:33:36Z] ok truth_j1_large_s42 (31 min)
+[2026-11-29T18:33:36Z] start truth_j2_large_s42

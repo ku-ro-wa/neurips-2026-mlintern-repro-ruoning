@@ -1,0 +1,35 @@
+# job: kgo_H96_s0
+# cmd: bash spaces/kgo/job.sh 96 0
+# start: 2026-11-29T16:00:30Z
+NVIDIA GeForce RTX 3080, 621.40, 1456 MiB
+[2026-11-29T16:00:34Z] KGO at 010abf780ff0d0d7df769a48ac0bb041ea74c69a
+[2026-11-29T16:00:38Z] installing CUDA 12.8 nvcc + gcc 13 into /home/ruoning/runs-work/kgo/work/cuda
+Downloading...
+From (original): https://drive.google.com/uc?id=1tSc1WA30CL2aMt5hAW7M-d5_0IBz-lJP
+From (redirected): https://drive.google.com/uc?id=1tSc1WA30CL2aMt5hAW7M-d5_0IBz-lJP&confirm=t&uuid=e8c7a7d4-5467-42f6-a7a7-b699422d5533
+To: /home/ruoning/runs-work/kgo/work/KGO/datasets/.download-0isjan_0/all_datasets.zip
+  0%|          | 0.00/64.8M [00:00<?, ?B/s]  1%|          | 524k/64.8M [00:00<00:15, 4.06MB/s]  2%|▏         | 1.57M/64.8M [00:00<00:10, 5.99MB/s]  5%|▍         | 3.15M/64.8M [00:00<00:08, 7.24MB/s]  6%|▋         | 4.19M/64.8M [00:00<00:08, 7.49MB/s]  8%|▊         | 5.24M/64.8M [00:00<00:08, 6.93MB/s] 10%|▉         | 6.29M/64.8M [00:00<00:08, 6.99MB/s] 11%|█▏        | 7.34M/64.8M [00:01<00:08, 6.78MB/s] 13%|█▎        | 8.39M/64.8M [00:01<00:08, 6.60MB/s] 15%|█▍        | 9.44M/64.8M [00:01<00:08, 6.45MB/s] 16%|█▌        | 10.5M/64.8M [00:01<00:08, 6.42MB/s] 18%|█▊        | 11.5M/64.8M [00:01<00:08, 6.23MB/s] 19%|█▉        | 12.6M/64.8M [00:01<00:08, 6.50MB/s] 22%|██▏       | 14.2M/64.8M [00:02<00:06, 7.87MB/s] 24%|██▍       | 15.7M/64.8M [00:02<00:05, 8.95MB/s] 27%|██▋       | 17.3M/64.8M [00:02<00:04, 9.66MB/s] 29%|██▉       | 18.9M/64.8M [00:02<00:04, 10.2MB/s] 32%|███▏      | 20.4M/64.8M [00:02<00:04, 10.7MB/s] 34%|███▍      | 22.0M/64.8M [00:02<00:03, 11.0MB/s] 36%|███▋      | 23.6M/64.8M [00:02<00:03, 11.2MB/s] 39%|███▉      | 25.2M/64.8M [00:02<00:03, 11.4MB/s] 41%|████      | 26.7M/64.8M [00:03<00:03, 11.4MB/s] 44%|████▎     | 28.3M/64.8M [00:03<00:03, 11.6MB/s] 46%|████▌     | 29.9M/64.8M [00:03<00:03, 11.5MB/s] 49%|████▊     | 31.5M/64.8M [00:03<00:02, 11.7MB/s] 51%|█████     | 33.0M/64.8M [00:03<00:02, 11.7MB/s] 53%|█████▎    | 34.6M/64.8M [00:03<00:02, 11.7MB/s] 56%|█████▌    | 36.2M/64.8M [00:03<00:02, 11.7MB/s] 58%|█████▊    | 37.7M/64.8M [00:04<00:02, 11.7MB/s] 61%|██████    | 39.3M/64.8M [00:04<00:02, 11.7MB/s] 63%|██████▎   | 40.9M/64.8M [00:04<00:02, 11.7MB/s] 66%|██████▌   | 42.5M/64.8M [00:04<00:01, 11.7MB/s] 68%|██████▊   | 44.0M/64.8M [00:04<00:01, 11.5MB/s] 70%|███████   | 45.6M/64.8M [00:04<00:01, 11.6MB/s] 73%|███████▎  | 47.2M/64.8M [00:05<00:02, 8.20MB/s] 74%|███████▍  | 48.2M/64.8M [00:05<00:02, 8.12MB/s] 76%|███████▌  | 49.3M/64.8M [00:05<00:02, 7.69MB/s] 78%|███████▊  | 50.9M/64.8M [00:05<00:01, 8.69MB/s] 81%|████████  | 52.4M/64.8M [00:05<00:01, 9.51MB/s] 83%|████████▎ | 54.0M/64.8M [00:05<00:01, 10.1MB/s] 86%|████████▌ | 55.6M/64.8M [00:05<00:00, 10.5MB/s] 88%|████████▊ | 57.1M/64.8M [00:06<00:00, 10.9MB/s] 91%|█████████ | 58.7M/64.8M [00:06<00:00, 11.2MB/s] 93%|█████████▎| 60.3M/64.8M [00:06<00:00, 11.3MB/s] 95%|█████████▌| 61.9M/64.8M [00:06<00:00, 11.5MB/s] 98%|█████████▊| 63.4M/64.8M [00:06<00:00, 11.5MB/s]100%|██████████| 64.8M/64.8M [00:06<00:00, 11.6MB/s]100%|██████████| 64.8M/64.8M [00:06<00:00, 9.71MB/s]
+All nine LTSF CSV datasets are present.
+/home/ruoning/runs-work/kgo/work/venv/lib/python3.10/site-packages/gluonts/json.py:102: UserWarning: Using `json`-module for json-handling. Consider installing one of `orjson`, `ujson` to speed up serialization and deserialization.
+  warnings.warn(
+/home/ruoning/runs-work/kgo/work/venv/lib/python3.10/site-packages/gluonts/dataset/common.py:263: FutureWarning: 'H' is deprecated and will be removed in a future version, please use 'h' instead.
+  return pd.Period(val, freq)
+Prepared: electricity_nips
+Prepared: traffic_nips
+/home/ruoning/runs-work/kgo/work/venv/lib/python3.10/site-packages/gluonts/dataset/common.py:263: FutureWarning: Period with BDay freq is deprecated and will be removed in a future version. Use a DatetimeIndex with BDay freq instead.
+  return pd.Period(val, freq)
+Prepared: exchange_rate_nips
+Prepared: solar_nips
+Dataset checksums: /home/ruoning/runs-work/kgo/work/KGO/datasets/manifest.json
+[2026-11-29T16:02:29Z] run etth2 H=96 seed=0
+[2026-11-29T16:04:54Z]   ok
+| H | seeds | ours mean ± std | paper KGO | paper K2VAE (published) |
+|---|---|---|---|---|
+| 96 | 1 | 0.1339 ± – | 0.134 ± 0.001 | 0.162 ± 0.009 |
+| 192 | 0 | – ± – | 0.155 ± 0.002 | 0.186 ± 0.018 |
+| 336 | 0 | – ± – | 0.173 ± 0.002 | 0.257 ± 0.023 |
+| 720 | 0 | – ± – | 0.177 ± 0.002 | 0.28 ± 0.014 |
+
+Horizon average: ours –, paper KGO 0.160, K2VAE 0.221.
+Checks: incomplete grid; no verdict checks
+# exit: 0  elapsed: 264s  end: 2026-11-29T16:04:54Z

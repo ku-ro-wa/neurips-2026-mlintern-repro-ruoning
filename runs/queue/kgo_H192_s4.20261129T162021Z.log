@@ -1,0 +1,17 @@
+# job: kgo_H192_s4
+# cmd: bash spaces/kgo/job.sh 192 4
+# start: 2026-11-29T16:20:21Z
+NVIDIA GeForce RTX 3080, 621.40, 1522 MiB
+[2026-11-29T16:20:21Z] KGO at 010abf780ff0d0d7df769a48ac0bb041ea74c69a
+[2026-11-29T16:20:21Z] run etth2 H=192 seed=4
+[2026-11-29T16:22:25Z]   ok
+| H | seeds | ours mean ± std | paper KGO | paper K2VAE (published) |
+|---|---|---|---|---|
+| 96 | 5 | 0.1338 ± 0.0009 | 0.134 ± 0.001 | 0.162 ± 0.009 |
+| 192 | 5 | 0.1552 ± 0.0019 | 0.155 ± 0.002 | 0.186 ± 0.018 |
+| 336 | 0 | – ± – | 0.173 ± 0.002 | 0.257 ± 0.023 |
+| 720 | 0 | – ± – | 0.177 ± 0.002 | 0.28 ± 0.014 |
+
+Horizon average: ours –, paper KGO 0.160, K2VAE 0.221.
+Checks: incomplete grid; no verdict checks
+# exit: 0  elapsed: 124s  end: 2026-11-29T16:22:25Z
