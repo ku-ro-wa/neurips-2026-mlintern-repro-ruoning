@@ -1,0 +1,96 @@
+# id  mode(seq|par)  command (run from the repo root). Order = priority. Generated 2026-11-30; see queue/run.sh.
+# 1. KGO (2611.04760): 4 horizons x 5 seeds, ~2 h
+kgo_H96_s0 seq bash spaces/kgo/job.sh 96 0
+kgo_H96_s1 seq bash spaces/kgo/job.sh 96 1
+kgo_H96_s2 seq bash spaces/kgo/job.sh 96 2
+kgo_H96_s3 seq bash spaces/kgo/job.sh 96 3
+kgo_H96_s4 seq bash spaces/kgo/job.sh 96 4
+kgo_H192_s0 seq bash spaces/kgo/job.sh 192 0
+kgo_H192_s1 seq bash spaces/kgo/job.sh 192 1
+kgo_H192_s2 seq bash spaces/kgo/job.sh 192 2
+kgo_H192_s3 seq bash spaces/kgo/job.sh 192 3
+kgo_H192_s4 seq bash spaces/kgo/job.sh 192 4
+kgo_H336_s0 seq bash spaces/kgo/job.sh 336 0
+kgo_H336_s1 seq bash spaces/kgo/job.sh 336 1
+kgo_H336_s2 seq bash spaces/kgo/job.sh 336 2
+kgo_H336_s3 seq bash spaces/kgo/job.sh 336 3
+kgo_H336_s4 seq bash spaces/kgo/job.sh 336 4
+kgo_H720_s0 seq bash spaces/kgo/job.sh 720 0
+kgo_H720_s1 seq bash spaces/kgo/job.sh 720 1
+kgo_H720_s2 seq bash spaces/kgo/job.sh 720 2
+kgo_H720_s3 seq bash spaces/kgo/job.sh 720 3
+kgo_H720_s4 seq bash spaces/kgo/job.sh 720 4
+# 2. Truth compression (2603.11749): 86M j1/j2 x 4 seeds, then j1 at 3.5M/12M/26M x 4 seeds, ~6 h
+truth_setup seq bash spaces/truth/run.sh setup
+truth_j1_large_s42 seq bash spaces/truth/run.sh train j1 large 42
+truth_j2_large_s42 seq bash spaces/truth/run.sh train j2 large 42
+truth_j1_large_s43 seq bash spaces/truth/run.sh train j1 large 43
+truth_j2_large_s43 seq bash spaces/truth/run.sh train j2 large 43
+truth_j1_large_s44 seq bash spaces/truth/run.sh train j1 large 44
+truth_j2_large_s44 seq bash spaces/truth/run.sh train j2 large 44
+truth_j1_large_s45 seq bash spaces/truth/run.sh train j1 large 45
+truth_j2_large_s45 seq bash spaces/truth/run.sh train j2 large 45
+truth_j1_tiny_s42 seq bash spaces/truth/run.sh train j1 tiny 42
+truth_j1_tiny_s43 seq bash spaces/truth/run.sh train j1 tiny 43
+truth_j1_tiny_s44 seq bash spaces/truth/run.sh train j1 tiny 44
+truth_j1_tiny_s45 seq bash spaces/truth/run.sh train j1 tiny 45
+truth_j1_small_s42 seq bash spaces/truth/run.sh train j1 small 42
+truth_j1_small_s43 seq bash spaces/truth/run.sh train j1 small 43
+truth_j1_small_s44 seq bash spaces/truth/run.sh train j1 small 44
+truth_j1_small_s45 seq bash spaces/truth/run.sh train j1 small 45
+truth_j1_medium_s42 seq bash spaces/truth/run.sh train j1 medium 42
+truth_j1_medium_s43 seq bash spaces/truth/run.sh train j1 medium 43
+truth_j1_medium_s44 seq bash spaces/truth/run.sh train j1 medium 44
+truth_j1_medium_s45 seq bash spaces/truth/run.sh train j1 medium 45
+# 3. DP-LoRA (2510.01137): QNLI RoBERTa-base, 2 methods x 5 seeds, ~29 h
+dplora_baseline_s42 seq bash spaces/dplora/run.sh baseline 42
+dplora_denoise_s42 seq bash spaces/dplora/run.sh denoise 42
+dplora_baseline_s43 seq bash spaces/dplora/run.sh baseline 43
+dplora_denoise_s43 seq bash spaces/dplora/run.sh denoise 43
+dplora_baseline_s44 seq bash spaces/dplora/run.sh baseline 44
+dplora_denoise_s44 seq bash spaces/dplora/run.sh denoise 44
+dplora_baseline_s45 seq bash spaces/dplora/run.sh baseline 45
+dplora_denoise_s45 seq bash spaces/dplora/run.sh denoise 45
+dplora_baseline_s46 seq bash spaces/dplora/run.sh baseline 46
+dplora_denoise_s46 seq bash spaces/dplora/run.sh denoise 46
+# 4. CFGRL (2505.23458): pointmaze-giant 3 methods x 8 seeds, then humanoidmaze-medium 2 x 8; 2 at a time
+cfgrl_pointmaze_cfgrl_s0 par bash spaces/cfgrl/run.sh pointmaze-giant cfgrl 0
+cfgrl_pointmaze_gcfbc_s0 par bash spaces/cfgrl/run.sh pointmaze-giant gcfbc 0
+cfgrl_pointmaze_gcbc_s0 par bash spaces/cfgrl/run.sh pointmaze-giant gcbc 0
+cfgrl_pointmaze_cfgrl_s1 par bash spaces/cfgrl/run.sh pointmaze-giant cfgrl 1
+cfgrl_pointmaze_gcfbc_s1 par bash spaces/cfgrl/run.sh pointmaze-giant gcfbc 1
+cfgrl_pointmaze_gcbc_s1 par bash spaces/cfgrl/run.sh pointmaze-giant gcbc 1
+cfgrl_pointmaze_cfgrl_s2 par bash spaces/cfgrl/run.sh pointmaze-giant cfgrl 2
+cfgrl_pointmaze_gcfbc_s2 par bash spaces/cfgrl/run.sh pointmaze-giant gcfbc 2
+cfgrl_pointmaze_gcbc_s2 par bash spaces/cfgrl/run.sh pointmaze-giant gcbc 2
+cfgrl_pointmaze_cfgrl_s3 par bash spaces/cfgrl/run.sh pointmaze-giant cfgrl 3
+cfgrl_pointmaze_gcfbc_s3 par bash spaces/cfgrl/run.sh pointmaze-giant gcfbc 3
+cfgrl_pointmaze_gcbc_s3 par bash spaces/cfgrl/run.sh pointmaze-giant gcbc 3
+cfgrl_pointmaze_cfgrl_s4 par bash spaces/cfgrl/run.sh pointmaze-giant cfgrl 4
+cfgrl_pointmaze_gcfbc_s4 par bash spaces/cfgrl/run.sh pointmaze-giant gcfbc 4
+cfgrl_pointmaze_gcbc_s4 par bash spaces/cfgrl/run.sh pointmaze-giant gcbc 4
+cfgrl_pointmaze_cfgrl_s5 par bash spaces/cfgrl/run.sh pointmaze-giant cfgrl 5
+cfgrl_pointmaze_gcfbc_s5 par bash spaces/cfgrl/run.sh pointmaze-giant gcfbc 5
+cfgrl_pointmaze_gcbc_s5 par bash spaces/cfgrl/run.sh pointmaze-giant gcbc 5
+cfgrl_pointmaze_cfgrl_s6 par bash spaces/cfgrl/run.sh pointmaze-giant cfgrl 6
+cfgrl_pointmaze_gcfbc_s6 par bash spaces/cfgrl/run.sh pointmaze-giant gcfbc 6
+cfgrl_pointmaze_gcbc_s6 par bash spaces/cfgrl/run.sh pointmaze-giant gcbc 6
+cfgrl_pointmaze_cfgrl_s7 par bash spaces/cfgrl/run.sh pointmaze-giant cfgrl 7
+cfgrl_pointmaze_gcfbc_s7 par bash spaces/cfgrl/run.sh pointmaze-giant gcfbc 7
+cfgrl_pointmaze_gcbc_s7 par bash spaces/cfgrl/run.sh pointmaze-giant gcbc 7
+cfgrl_humanoid_cfgrl_s0 par bash spaces/cfgrl/run.sh humanoidmaze-medium cfgrl 0
+cfgrl_humanoid_gcfbc_s0 par bash spaces/cfgrl/run.sh humanoidmaze-medium gcfbc 0
+cfgrl_humanoid_cfgrl_s1 par bash spaces/cfgrl/run.sh humanoidmaze-medium cfgrl 1
+cfgrl_humanoid_gcfbc_s1 par bash spaces/cfgrl/run.sh humanoidmaze-medium gcfbc 1
+cfgrl_humanoid_cfgrl_s2 par bash spaces/cfgrl/run.sh humanoidmaze-medium cfgrl 2
+cfgrl_humanoid_gcfbc_s2 par bash spaces/cfgrl/run.sh humanoidmaze-medium gcfbc 2
+cfgrl_humanoid_cfgrl_s3 par bash spaces/cfgrl/run.sh humanoidmaze-medium cfgrl 3
+cfgrl_humanoid_gcfbc_s3 par bash spaces/cfgrl/run.sh humanoidmaze-medium gcfbc 3
+cfgrl_humanoid_cfgrl_s4 par bash spaces/cfgrl/run.sh humanoidmaze-medium cfgrl 4
+cfgrl_humanoid_gcfbc_s4 par bash spaces/cfgrl/run.sh humanoidmaze-medium gcfbc 4
+cfgrl_humanoid_cfgrl_s5 par bash spaces/cfgrl/run.sh humanoidmaze-medium cfgrl 5
+cfgrl_humanoid_gcfbc_s5 par bash spaces/cfgrl/run.sh humanoidmaze-medium gcfbc 5
+cfgrl_humanoid_cfgrl_s6 par bash spaces/cfgrl/run.sh humanoidmaze-medium cfgrl 6
+cfgrl_humanoid_gcfbc_s6 par bash spaces/cfgrl/run.sh humanoidmaze-medium gcfbc 6
+cfgrl_humanoid_cfgrl_s7 par bash spaces/cfgrl/run.sh humanoidmaze-medium cfgrl 7
+cfgrl_humanoid_gcfbc_s7 par bash spaces/cfgrl/run.sh humanoidmaze-medium gcfbc 7

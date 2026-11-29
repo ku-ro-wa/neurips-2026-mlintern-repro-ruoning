@@ -273,7 +273,9 @@ Still to do from §5: the KGO check on a different machine (Colab units expired,
    (b) Run humanoidmaze, locally (cloud ≈ $50 > HF credits). First thing to cut if time is short.
 5. ~~DP-LoRA: local vs cloud.~~ **Decided 2026-11-26: local** (physical batch 50 × 40 accumulation,
    disclosed). Switch to cloud only if eval OOMs.
-6. Slot 5: gambling vs sensory vs none. **2026-11-26: none for now; user decides by Nov 30.**
+6. ~~Slot 5: gambling vs sensory vs none.~~ **Decided 2026-11-29: Gambling, if time allows** (lowest
+   priority after the four queued papers). Stage 1, the CPU audit of the released logs, is done. A
+   reduced rerun would be cloud work outside the local queue. Sensory is dropped (~$22–26 measured).
    Options discussed: gambling in stages (authors' logs recompute, then a reduced Llama-8B HF Jobs
    rerun if credits arrive); sensory (~$15–18 A100, likely inconclusive); none.
 7. ~~Cloud budget ceiling. Hours per day you can give.~~ **Decided 2026-11-26:** up to **$20 of the

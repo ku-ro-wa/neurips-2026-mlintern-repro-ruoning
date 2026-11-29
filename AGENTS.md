@@ -83,10 +83,25 @@ Work that is running or half-done right now. Overwrite this at the end of each s
 For each item: the machine, what it is, its start time, its log path, its expected end, and the
 next action.
 
-- Nothing running. Local claim-scale queue starts Nov 30 (KGO first).
+- **Desktop: claim-scale queue** (`queue/run.sh`, tmux session `queue`), started just after local
+  midnight on Nov 30 (UTC+8). 91 jobs: KGO 20 → truth 21 → DP-LoRA 10 → CFGRL 40 (2 at a time).
+  Expected end ~Dec 3–4. Status: `queue/STATUS` on the desktop; from the laptop,
+  `git fetch -q origin queue-status && git show origin/queue-status:STATUS` (plus `events_tail.log`).
+  Logs: `runs/queue/<id>.<UTC>.log` + `runs/queue/events.log`; results under `runs/<paper>/`.
+  After a crash or power cut: `tmux new -s queue 'bash queue/run.sh'` resumes it (finished jobs are skipped,
+  the interrupted job restarts). Failed jobs are skipped; `RETRY_FAILED=1` reruns them (after Dec 5).
+  Don't edit `queue/jobs.txt` while the queue runs (it is read line by line); appending is OK.
+  Next action: check the first KGO job finishes (it also builds the env in `~/runs-work/kgo`); then
+  commit `runs/` periodically.
 
 ## Current state
 
+- **Slot 5 = Gambling** (user, 2026-11-29), only if time allows; lowest priority. Sensory is dropped.
+- Queue scripts (they double as the Spaces' end-to-end scripts): `spaces/kgo/job.sh` (wraps run.sh),
+  `spaces/truth/run.sh`, `spaces/dplora/run.sh`, `spaces/cfgrl/run.sh` + `eval_ckpt.py` (OGBench
+  protocol: train with eval off, then 5 goals × 50 episodes at 800K/900K/1M from checkpoints;
+  tested on a 2K-step run). Each pins and checks the upstream commit. Heavy files go to `~/runs-work/`.
+  Still to write: per-paper collect/verdict scripts for truth, DP-LoRA, CFGRL (KGO has `collect.py`).
 - Slot 5 prep: Gambling CPU audit matched all six bankruptcy rates from 19,200 canonical released games; not an independent rerun. Sensory Qwen3-32B A100 probe succeeded (`prep/logs/sensory_probe.log`): 61.38 GiB reserved, warm 10.51–12.20 s per generation, extrapolated ~9–10.5 h / ~$22–26 for 3,072 generations alone. User reports nearly $10 in HF credits; no slot-5 decision yet.
 - See **Registration shortlist** at the top of `SHORTLIST.md` for the four selected papers and
   deferred fifth slot. Keep every other shortlist entry.
@@ -119,12 +134,14 @@ next action.
   2 parallel runs; ~3.5 days, done ~Dec 4). A failed job is logged and the queue continues; reruns
   happen after Dec 5. The queue writes a one-line status file the user can check from the laptop.
   Dec 6–13: DP-LoRA/CFGRL verdicts, sign-off on all four, build and publish the Spaces.
-- Next: user asks organizers §1 and decides slot 5 by **Nov 30 (firm)**; Nov 30: build + launch the queue.
+- Next: monitor the queue; write the collect/verdict scripts for truth, DP-LoRA and CFGRL while it runs;
+  user may still ask organizers §1 (less urgent now that runs start on Nov 30).
 
 ## Session log
 
 Newest first, one line each.
 
+- 2026-11-30: User picked Gambling for slot 5 (if time). Built and tested the resumable queue (91 jobs); launched after local midnight.
 - 2026-11-29: Audited Gambling’s released bankruptcy counts; Sensory timing probe finished, logged, and revised the full-run cost upward.
 - 2026-11-28: Corrected credits: HF gives $10 after the first 1000 registrants, so plan on HF $10.
 - 2026-11-28: User's thesis defence is Dec 5; schedule set around it (one unattended queue from Nov 30).

@@ -6,3 +6,6 @@ repos/
 .scrub_terms
 spaces/*/work/
 prep/out/
+queue/state/
+queue/STATUS
+queue/.*.lock
