@@ -83,10 +83,11 @@ Work that is running or half-done right now. Overwrite this at the end of each s
 For each item: the machine, what it is, its start time, its log path, its expected end, and the
 next action.
 
-- Nothing running. Claim-scale runs start Nov 30 (KGO first).
+- HF Jobs: Sensory Qwen3-32B timing probe started Nov 29 ~18:59 UTC+8, one 30 min attempt (~$1.25); logs: `hf jobs logs Ruo-ning/6b0c05686c5d61fff18f1e46`. Check after ~19:29, save logs, and use the timing to decide slot 5. Not a claim-scale run. Local queue still starts Nov 30 (KGO first).
 
 ## Current state
 
+- Slot 5 prep: Gambling CPU audit matched all six bankruptcy rates from 19,200 canonical released game records; not an independent rerun. Sensory feasibility probe: `prep/sensory_probe.py`. User reports nearly $10 in HF credits.
 - See **Registration shortlist** at the top of `SHORTLIST.md` for the four selected papers and
   deferred fifth slot. Keep every other shortlist entry.
 - Smoke tests done for all 8 ("Smoke-test log" and "Qualitative comparison" in `SHORTLIST.md`;
@@ -124,6 +125,7 @@ next action.
 
 Newest first, one line each.
 
+- 2026-11-29: Audited Gambling’s released bankruptcy counts and launched a bounded Sensory timing probe. No slot-5 decision yet.
 - 2026-11-28: Corrected credits: HF gives $10 after the first 1000 registrants, so plan on HF $10.
 - 2026-11-28: User's thesis defence is Dec 5; schedule set around it (one unattended queue from Nov 30).
 - 2026-11-27: Re-read the updated org page (Mirendil sponsor, community choice award); recorded sponsors and credits, assuming no bonus credits.
