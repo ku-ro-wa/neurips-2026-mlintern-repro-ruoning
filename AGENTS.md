@@ -71,8 +71,9 @@ award entries (RL env, workflow app, explainer, best falsification, open artifac
 - Hosts: Gradio + Hugging Face. Sponsors: Modal (main), Maritime, Mirendil (Lor); "more coming".
 - Participant credits go to the first N eligible participants only: Modal $100 (first 1000), Lor $200
   (first 500, then $100 for next 1,000), Maritime LLM $50 (first 1000), HF $20 for the first 1000
-  and **$10 for everyone after**. The user registered after the first 1000, so plan on **HF $10
-  only**: the budget is HF $10 + own money (up to $20) + local GPU. Modal needs a card on file; claim links are sent after registration closes.
+  and **$10 for everyone after**. On Nov 30 the user confirmed registration in the 1001–1500 band,
+  claimed the new **$10 HF credit**, and is awaiting the email for **$100 Lor credit**. Treat Lor as
+  pending; don't assume it can pay for GPU Jobs. The older expiring HF balance is separate.
 - Awards (7, criteria still TBD): Best Reproduction on Modal ($5,000 Modal credits; needs experiments run
   on Modal), RL env ($1k Maritime LLM; Harbor/OpenEnv), workflow app, explainer, falsification
   ($1k Lor), open artifact, community choice (new; $1k Modal). Each entry must build on a reproduced paper.
@@ -92,8 +93,8 @@ next action.
   the interrupted job restarts). Failed jobs are skipped; `RETRY_FAILED=1` reruns them (after Dec 5).
   Don't edit `queue/jobs.txt` while the queue runs (it is read line by line); appending is OK.
   KGO block finished 18:02Z (all 20 ok). Next action: commit `runs/` periodically.
-- Queue at 06:11Z Nov 30: 44/91 done, 0 failed; DP-LoRA runs take ~2 h each (not 2.9), so DP-LoRA
-  should end ~19:30Z Nov 30 and CFGRL (~46 h) ~Dec 2 late UTC.
+- Queue at 16:24Z Nov 30: 48/91 done, 0 failed; DP-LoRA denoiser seed 45 running (8th of 10).
+  DP-LoRA takes ~2 h 10 min per run; expect CFGRL to start around Dec 1 05:00 UTC+8.
 
 ## Current state
 
@@ -154,14 +155,15 @@ next action.
   2 parallel runs; ~3.5 days, done ~Dec 4). A failed job is logged and the queue continues; reruns
   happen after Dec 5. The queue writes a one-line status file the user can check from the laptop.
   Dec 6–13: DP-LoRA/CFGRL verdicts, sign-off on all four, build and publish the Spaces.
-- Next: monitor the queue; write the collect/verdict scripts for truth, DP-LoRA and CFGRL while it runs;
-  user may still ask organizers §1 (less urgent now that runs start on Nov 30).
+- Next: monitor the queue and write the remaining collectors. See `CLAIM_REVIEW.md` for live catalog
+  differences and questions to send to organizers before Dec 1 office hours (01:00 Dec 2 UTC+8).
 
 ## Session log
 
 Newest first, one line each.
 
-- 2026-11-30: Gambling full runs (Llama + Gemma) and truth compression finished; both reproduce the paper's numbers.
+- 2026-11-30: Cross-checked the live claim catalog; documented CFGRL/KGO scope questions and recorded new credits and office hours.
+- 2026-11-30: Gambling full runs (Llama + Gemma) and truth compression finished; see above for results and scope.
 - 2026-11-30: KGO finished (matches the paper); HF A10G other-machine check done; gambling vLLM driver written and tested; full Gemma + Llama runs launched on HF Jobs before the credit expires.
 - 2026-11-30: User picked Gambling for slot 5 (if time). Built and tested the resumable queue (91 jobs); launched after local midnight.
 - 2026-11-29: Audited Gambling’s released bankruptcy counts; Sensory timing probe finished, logged, and revised the full-run cost upward.

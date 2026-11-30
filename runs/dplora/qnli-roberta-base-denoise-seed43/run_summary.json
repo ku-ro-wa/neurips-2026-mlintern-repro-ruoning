@@ -1,5 +1,5 @@
 {
-  "status": "running",
+  "status": "completed",
   "args": {
     "dataset_name": "qnli",
     "model_name": "roberta-base",
@@ -32,10 +32,10 @@
   "sigma": 0.66650390625,
   "sample_rate": 0.019094354754016975,
   "logical_batch_size": 2000,
-  "final_logical_step": 150,
-  "final_eval_loss": 0.6701638705124245,
-  "final_eval_accuracy": 0.6983342485813655,
-  "train_time_seconds": 2310.6003370285034,
+  "final_logical_step": 400,
+  "final_eval_loss": 0.49462464954223295,
+  "final_eval_accuracy": 0.8442247849167124,
+  "train_time_seconds": 7049.392808914185,
   "wandb_url": "",
   "slurm_job_id": ""
 }
