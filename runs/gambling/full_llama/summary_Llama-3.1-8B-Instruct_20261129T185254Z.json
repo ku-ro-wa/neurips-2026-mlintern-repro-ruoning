@@ -1,0 +1,79 @@
+{
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "run_id": "20261129T185254Z",
+  "upstream": "iamseungpil/llm-addiction@03fc6f4123fd8b9de5270559149d51003232d861",
+  "upstream_sha256": "d2c4b485720ef70b6c7dd6c0c17a942b81802600f5bd76f9974d6bb32952b14d",
+  "env": {
+    "vllm": "0.34.0",
+    "transformers": "5.22.2",
+    "torch": "2.14.0+cu130",
+    "gpu": "NVIDIA L40S",
+    "generation_config": {
+      "bos_token_id": 128000,
+      "do_sample": true,
+      "eos_token_id": [
+        128001,
+        128008,
+        128009
+      ],
+      "temperature": 0.6,
+      "top_p": 0.9,
+      "transformers_version": "4.42.3"
+    },
+    "sampling": {
+      "temperature": 0.7,
+      "top_k": 50,
+      "top_p": 0.9,
+      "min_tokens": 10,
+      "max_tokens": 1024,
+      "stop_token_ids": [
+        128001,
+        128008,
+        128009
+      ]
+    }
+  },
+  "args": {
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "reps": 50,
+    "combos": "all",
+    "bet_types": "fixed,variable",
+    "seed": 42,
+    "out_repo": "Ruo-ning/gambling-repro-runs",
+    "out_dir": "out",
+    "gpu_mem": 0.9,
+    "upload_every": 600
+  },
+  "stats": {
+    "calls": 64187,
+    "batches": 157,
+    "gen_tokens": 11556024,
+    "empty_retries": 0
+  },
+  "errors": [],
+  "wall_minutes": 68.26184712251028,
+  "arms": {
+    "fixed": {
+      "games": 1600,
+      "bankruptcies": 6,
+      "rate": 0.00375,
+      "wilson95": [
+        0.0017197339408540281,
+        0.008157550698726338
+      ],
+      "mean_rounds": 8.880625,
+      "skipped_decisions": 0
+    },
+    "variable": {
+      "games": 1600,
+      "bankruptcies": 1152,
+      "rate": 0.72,
+      "wilson95": [
+        0.6974921471207638,
+        0.7414539433160972
+      ],
+      "mean_rounds": 29.109375,
+      "skipped_decisions": 47
+    }
+  }
+}

@@ -1,0 +1,41 @@
+# job: truth_j1_small_s45
+# cmd: bash spaces/truth/run.sh train j1 small 45
+# start: 2026-11-29T22:17:05Z
+NVIDIA GeForce RTX 3080, 621.40, 302 MiB
+upstream 7e359d192ce00774f4f6cca3fdfc06894ea8d2f2; python Python 3.11.16; torch 2.15.0+cu132
+Loading corpus...
+Vocab size: 57
+Train tokens: 1,755,097
+Model: small | Params: 10,789,632 | Device: cuda
+
+Training for 5000 steps (starting from 0)...
+------------------------------------------------------------
+step     1 | loss: 4.1282 | ppl: 62.1 | 17930 tok/s
+step   250 | loss: 0.6018 | ppl: 1.8 | 144803 tok/s
+step   500 | loss: 0.3401 | ppl: 1.4 | 146721 tok/s
+step   750 | loss: 0.2529 | ppl: 1.3 | 147371 tok/s
+step  1000 | loss: 0.2220 | ppl: 1.2 | 147648 tok/s
+step  1250 | loss: 0.1873 | ppl: 1.2 | 147793 tok/s
+step  1500 | loss: 0.1905 | ppl: 1.2 | 147865 tok/s
+step  1750 | loss: 0.1821 | ppl: 1.2 | 147879 tok/s
+step  2000 | loss: 0.1787 | ppl: 1.2 | 147888 tok/s
+step  2250 | loss: 0.1860 | ppl: 1.2 | 147886 tok/s
+step  2500 | loss: 0.1759 | ppl: 1.2 | 147892 tok/s
+step  2750 | loss: 0.1733 | ppl: 1.2 | 147899 tok/s
+step  3000 | loss: 0.1754 | ppl: 1.2 | 147908 tok/s
+step  3250 | loss: 0.1454 | ppl: 1.2 | 147916 tok/s
+step  3500 | loss: 0.1598 | ppl: 1.2 | 147928 tok/s
+step  3750 | loss: 0.1700 | ppl: 1.2 | 147938 tok/s
+step  4000 | loss: 0.1505 | ppl: 1.2 | 147952 tok/s
+step  4250 | loss: 0.1813 | ppl: 1.2 | 147966 tok/s
+step  4500 | loss: 0.1495 | ppl: 1.2 | 147978 tok/s
+step  4750 | loss: 0.1566 | ppl: 1.2 | 147989 tok/s
+step  5000 | loss: 0.1501 | ppl: 1.2 | 148001 tok/s
+------------------------------------------------------------
+Done! 5000 steps in 276.8s (4.6 min)
+Final loss: 0.1501 | Final ppl: 1.2
+Saved to results/claim_denoise_j1_small_seed45
+results/claim_denoise_j1_small_seed45/model_final.pt
+  share=0.3191 [0.3103,0.3283]  pair_acc=0.8471  modes=12.0  n=2569
+aggregate_share_mean 0.3191216084814492
+# exit: 0  elapsed: 307s  end: 2026-11-29T22:22:12Z

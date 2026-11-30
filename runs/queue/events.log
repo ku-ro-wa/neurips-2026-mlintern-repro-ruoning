@@ -44,3 +44,47 @@
 [2026-11-29T18:02:34Z] start truth_j1_large_s42
 [2026-11-29T18:33:36Z] ok truth_j1_large_s42 (31 min)
 [2026-11-29T18:33:36Z] start truth_j2_large_s42
+[2026-11-29T19:02:36Z] ok truth_j2_large_s42 (29 min)
+[2026-11-29T19:02:36Z] start truth_j1_large_s43
+[2026-11-29T19:33:13Z] ok truth_j1_large_s43 (30 min)
+[2026-11-29T19:33:13Z] start truth_j2_large_s43
+[2026-11-29T20:00:52Z] ok truth_j2_large_s43 (27 min)
+[2026-11-29T20:00:52Z] start truth_j1_large_s44
+[2026-11-29T20:29:29Z] ok truth_j1_large_s44 (28 min)
+[2026-11-29T20:29:29Z] start truth_j2_large_s44
+[2026-11-29T20:56:59Z] ok truth_j2_large_s44 (27 min)
+[2026-11-29T20:56:59Z] start truth_j1_large_s45
+[2026-11-29T21:25:35Z] ok truth_j1_large_s45 (28 min)
+[2026-11-29T21:25:35Z] start truth_j2_large_s45
+[2026-11-29T21:53:03Z] ok truth_j2_large_s45 (27 min)
+[2026-11-29T21:53:03Z] start truth_j1_tiny_s42
+[2026-11-29T21:55:13Z] ok truth_j1_tiny_s42 (2 min)
+[2026-11-29T21:55:13Z] start truth_j1_tiny_s43
+[2026-11-29T21:57:24Z] ok truth_j1_tiny_s43 (2 min)
+[2026-11-29T21:57:24Z] start truth_j1_tiny_s44
+[2026-11-29T21:59:34Z] ok truth_j1_tiny_s44 (2 min)
+[2026-11-29T21:59:34Z] start truth_j1_tiny_s45
+[2026-11-29T22:01:45Z] ok truth_j1_tiny_s45 (2 min)
+[2026-11-29T22:01:45Z] start truth_j1_small_s42
+[2026-11-29T22:06:51Z] ok truth_j1_small_s42 (5 min)
+[2026-11-29T22:06:51Z] start truth_j1_small_s43
+[2026-11-29T22:11:58Z] ok truth_j1_small_s43 (5 min)
+[2026-11-29T22:11:58Z] start truth_j1_small_s44
+[2026-11-29T22:17:05Z] ok truth_j1_small_s44 (5 min)
+[2026-11-29T22:17:05Z] start truth_j1_small_s45
+[2026-11-29T22:22:12Z] ok truth_j1_small_s45 (5 min)
+[2026-11-29T22:22:12Z] start truth_j1_medium_s42
+[2026-11-29T22:32:07Z] ok truth_j1_medium_s42 (9 min)
+[2026-11-29T22:32:07Z] start truth_j1_medium_s43
+[2026-11-29T22:42:01Z] ok truth_j1_medium_s43 (9 min)
+[2026-11-29T22:42:01Z] start truth_j1_medium_s44
+[2026-11-29T22:51:55Z] ok truth_j1_medium_s44 (9 min)
+[2026-11-29T22:51:55Z] start truth_j1_medium_s45
+[2026-11-29T23:01:49Z] ok truth_j1_medium_s45 (9 min)
+[2026-11-29T23:01:49Z] start dplora_baseline_s42
+[2026-11-30T01:03:17Z] ok dplora_baseline_s42 (121 min)
+[2026-11-30T01:03:17Z] start dplora_denoise_s42
+[2026-11-30T03:06:52Z] ok dplora_denoise_s42 (123 min)
+[2026-11-30T03:06:52Z] start dplora_baseline_s43
+[2026-11-30T05:16:58Z] ok dplora_baseline_s43 (130 min)
+[2026-11-30T05:16:58Z] start dplora_denoise_s43

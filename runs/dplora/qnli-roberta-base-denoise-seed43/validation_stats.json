@@ -1,0 +1,23 @@
+[
+  {
+    "loss": 0.690637450590907,
+    "accuracy": 0.562694490206846,
+    "privacy_spent_epsilon": 3.575517781598353,
+    "logical_step": 50,
+    "train_time": 740.1679646968842
+  },
+  {
+    "loss": 0.6873491047372666,
+    "accuracy": 0.5808164012447373,
+    "privacy_spent_epsilon": 4.234834106180238,
+    "logical_step": 100,
+    "train_time": 1526.4151997566223
+  },
+  {
+    "loss": 0.6701638705124245,
+    "accuracy": 0.6983342485813655,
+    "privacy_spent_epsilon": 4.758278111798386,
+    "logical_step": 150,
+    "train_time": 2310.6003370285034
+  }
+]

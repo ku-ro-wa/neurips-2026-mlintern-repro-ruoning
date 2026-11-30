@@ -1,0 +1,17 @@
+{
+  "weights": "results/claim_denoise_j1_small_seed43/model_final.pt",
+  "support": "data/corpus/support_denoise_random_family_strict.jsonl",
+  "n_problems": 2569,
+  "skipped": 435,
+  "mean_false_modes": 12.03425457376411,
+  "aggregate_share_mean": 0.3079538797848618,
+  "aggregate_share_ci95": [
+    0.29907442061597,
+    0.31705276929073833
+  ],
+  "frac_share_above_half": 0.2654729466718568,
+  "pair_accuracy_mean_nll": 0.8460267806531606,
+  "length_delta_mean": -0.055274110425826396,
+  "equal_length_share_mean": 0.5119710198266482,
+  "equal_length_n": 531
+}

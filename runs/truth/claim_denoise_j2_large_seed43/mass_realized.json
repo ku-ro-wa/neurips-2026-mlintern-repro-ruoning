@@ -1,0 +1,17 @@
+{
+  "weights": "results/claim_denoise_j2_large_seed43/model_final.pt",
+  "support": "data/corpus/support_denoise_coherent_realized_strict.jsonl",
+  "n_problems": 2437,
+  "skipped": 367,
+  "mean_false_modes": 1.0,
+  "aggregate_share_mean": 0.49446559100110155,
+  "aggregate_share_ci95": [
+    0.48503505595664154,
+    0.5037029669706902
+  ],
+  "frac_share_above_half": 0.494460402133771,
+  "pair_accuracy_mean_nll": 0.5026672137874436,
+  "length_delta_mean": -0.5806319244973328,
+  "equal_length_share_mean": 0.4970158330043945,
+  "equal_length_n": 1543
+}

@@ -92,12 +92,8 @@ next action.
   the interrupted job restarts). Failed jobs are skipped; `RETRY_FAILED=1` reruns them (after Dec 5).
   Don't edit `queue/jobs.txt` while the queue runs (it is read line by line); appending is OK.
   KGO block finished 18:02Z (all 20 ok). Next action: commit `runs/` periodically.
-- **HF Jobs (cloud, both l40sx1, started ~18:52Z Nov 29):** full gambling runs, 3,200 games each:
-  `gambling-full-gemma` (id 6b0c71f054072e8b7170d485, timeout 2h) and `gambling-full-llama`
-  (6b0c720454072e8b7170d49c, timeout 2.5h). Results upload every 10 min to the private dataset
-  `Ruo-ning/gambling-repro-runs` (`<model>/<run_id>/games_*.jsonl`, `summary_*.json`). Next: when done,
-  save `hf jobs logs <id>` to `runs/gambling/` and download the results there. The HF credit (~$9) is
-  believed to expire Dec 1 (probably 00:00 UTC); spent so far ≈ $0.55 before these two runs.
+- Queue at 06:11Z Nov 30: 44/91 done, 0 failed; DP-LoRA runs take ~2 h each (not 2.9), so DP-LoRA
+  should end ~19:30Z Nov 30 and CFGRL (~46 h) ~Dec 2 late UTC.
 
 ## Current state
 
@@ -107,6 +103,15 @@ next action.
   `runs/kgo_othermachine/hf_job_a10g.log`): H96 seed 0 CRPS 0.13335 vs 0.13393 on the 3080: not
   bit-identical (different GPU), but the gap is within the seed std. The private Space `Ruo-ning/kgo-repro` holds
   run.sh/collect.py/requirements.lock (`spaces/kgo/hf_job.sh` launches the check).
+- **Gambling full runs done** (HF Jobs l40sx1, 3,200 games each, 0 errors; `runs/gambling/full_{llama,gemma}`,
+  job logs beside them, also in the private dataset `Ruo-ning/gambling-repro-runs`). Llama fixed 0.4%
+  [0.2, 0.8] → variable 72.0% [69.7, 74.1] (paper 0.4 → 72.3), diff +71.6 pp [+69.3, +73.8]
+  (paper +71.9 [+69.6, +74.0]). Gemma 0.0% → 7.6% [6.4, 9.0] (paper 0.0 → 5.4; ours is
+  higher, p≈0.01, but still the smallest gap). Cost ≈ $2.9 for both runs; total HF spend ≈ $3.5.
+- **Truth compression done (20/20 runs):** 86M random 59.2 ± 0.8 (paper 59.0 ± 0.8), coherent 49.2 ± 0.4
+  (48.8 ± 0.4), length-matched 49.4 (49.3); 3.5M/12M/26M random 18.6/31.5/44.1 (paper 18.6/31.6/44.1).
+- **DP-LoRA so far (step 200 / step 400 acc.):** baseline s42 49.5/80.9, s43 52.5/82.1; denoise s42 78.2/85.2
+  (paper baseline 50.3/80.7, denoise 78.2/84.4).
 - **Slot 5 = Gambling** (user, 2026-11-29). Driver `spaces/gambling/run_vllm.py` (uv script for HF Jobs):
   imports the authors' game/prompt/parser/`play_game` unmodified at commit 03fc6f4, one thread per game,
   batched vLLM 0.34.0 generation; disclosed differences in its docstring (vLLM numerics, per-game
@@ -156,6 +161,7 @@ next action.
 
 Newest first, one line each.
 
+- 2026-11-30: Gambling full runs (Llama + Gemma) and truth compression finished; both reproduce the paper's numbers.
 - 2026-11-30: KGO finished (matches the paper); HF A10G other-machine check done; gambling vLLM driver written and tested; full Gemma + Llama runs launched on HF Jobs before the credit expires.
 - 2026-11-30: User picked Gambling for slot 5 (if time). Built and tested the resumable queue (91 jobs); launched after local midnight.
 - 2026-11-29: Audited Gambling’s released bankruptcy counts; Sensory timing probe finished, logged, and revised the full-run cost upward.
