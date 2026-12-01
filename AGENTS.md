@@ -89,12 +89,14 @@ next action.
   Expected end ~Dec 3–4. Status: `queue/STATUS` on the desktop; from the laptop,
   `git fetch -q origin queue-status && git show origin/queue-status:STATUS` (plus `events_tail.log`).
   Logs: `runs/queue/<id>.<UTC>.log` + `runs/queue/events.log`; results under `runs/<paper>/`.
-  After a crash or power cut: `tmux new -s queue 'bash queue/run.sh'` resumes it (finished jobs are skipped,
-  the interrupted job restarts). Failed jobs are skipped; `RETRY_FAILED=1` reruns them (after Dec 5).
+  After a crash or power cut: `tmux new -s queue 'CFGRL_REUSE_CHECKPOINTS=1 bash queue/run.sh'`
+  skips finished jobs and reuses valid 800K/900K/1M CFGRL training checkpoints for evaluation.
+  Failed jobs are skipped; `RETRY_FAILED=1` reruns them (after Dec 5).
   Don't edit `queue/jobs.txt` while the queue runs (it is read line by line); appending is OK.
   KGO block finished 18:02Z (all 20 ok). Next action: commit `runs/` periodically.
-- Queue at 16:24Z Nov 30: 48/91 done, 0 failed; DP-LoRA denoiser seed 45 running (8th of 10).
-  DP-LoRA takes ~2 h 10 min per run; expect CFGRL to start around Dec 1 05:00 UTC+8.
+- Queue interrupted Dec 1 ~06:43 UTC+8 during both pointmaze seed-0 evaluations. Restarted at
+  13:21 UTC+8 (05:21Z), 51/91 done, with both saved training runs reused. Original and restart
+  logs are in `runs/queue/`. Expect around Dec 3–4 UTC+8; confirm both restarted evals finish.
 
 ## Current state
 
@@ -111,8 +113,9 @@ next action.
   higher, p≈0.01, but still the smallest gap). Cost ≈ $2.9 for both runs; total HF spend ≈ $3.5.
 - **Truth compression done (20/20 runs):** 86M random 59.2 ± 0.8 (paper 59.0 ± 0.8), coherent 49.2 ± 0.4
   (48.8 ± 0.4), length-matched 49.4 (49.3); 3.5M/12M/26M random 18.6/31.5/44.1 (paper 18.6/31.6/44.1).
-- **DP-LoRA so far (step 200 / step 400 acc.):** baseline s42 49.5/80.9, s43 52.5/82.1; denoise s42 78.2/85.2
-  (paper baseline 50.3/80.7, denoise 78.2/84.4).
+- **DP-LoRA done (10/10, `runs/dplora/`):** step 200 baseline 51.81 ± 2.63 vs denoiser 79.25 ± 1.48;
+  step 400 baseline 81.52 ± 0.87 vs denoiser 85.03 ± 0.63 (accuracy %, 95% t-CI half-widths).
+  Intervals are disjoint at both steps, supporting the organizer's claim.
 - **Slot 5 = Gambling** (user, 2026-11-29). Driver `spaces/gambling/run_vllm.py` (uv script for HF Jobs):
   imports the authors' game/prompt/parser/`play_game` unmodified at commit 03fc6f4, one thread per game,
   batched vLLM 0.34.0 generation; disclosed differences in its docstring (vLLM numerics, per-game
@@ -162,6 +165,7 @@ next action.
 
 Newest first, one line each.
 
+- 2026-12-01: All DP-LoRA runs complete; resumed the interrupted CFGRL evaluations from saved training checkpoints.
 - 2026-11-30: Cross-checked the live claim catalog; documented CFGRL/KGO scope questions and recorded new credits and office hours.
 - 2026-11-30: Gambling full runs (Llama + Gemma) and truth compression finished; see above for results and scope.
 - 2026-11-30: KGO finished (matches the paper); HF A10G other-machine check done; gambling vLLM driver written and tested; full Gemma + Llama runs launched on HF Jobs before the credit expires.

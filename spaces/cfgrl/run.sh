@@ -23,12 +23,42 @@ cd "$UP/ogbench"
 [[ "$(git rev-parse HEAD)" == "$COMMIT" ]] || { echo "upstream not at $COMMIT"; exit 1; }
 echo "upstream $(git rev-parse HEAD)"
 PY="$UP/.venv/bin/python"
-rm -rf "$SAVE" "$OUT"; mkdir -p "$SAVE" "$OUT"   # a rerun after an interruption starts clean
+shopt -s nullglob
+checkpoints=("$SAVE"/cfgrl/claim/sd*/)
+if [[ "${CFGRL_REUSE_CHECKPOINTS:-0}" == 1 && ${#checkpoints[@]} == 1 ]] &&
+    "$PY" - "${checkpoints[0]}" "$ENV" "$METHOD" "$SEED" <<'PY'
+import json
+import pickle
+import sys
+from pathlib import Path
 
-$PY "$R/spaces/cfgrl/run_nowandb.py" --env_name="$ENV" --agent="agents/$METHOD.py" --seed="$SEED" \
-    --train_steps=1000000 --log_interval=10000 --eval_interval=100000000 --save_interval=100000 \
-    --video_episodes=0 --save_dir="$SAVE" --run_group=claim
-RUN_DIR=$(ls -d "$SAVE"/cfgrl/claim/sd*)
+run = Path(sys.argv[1])
+try:
+    flags = json.loads((run / 'flags.json').read_text())
+    if (flags['env_name'], flags['agent']['agent_name'], flags['seed'], flags['train_steps']) != (
+        sys.argv[2], sys.argv[3], int(sys.argv[4]), 1_000_000
+    ) or not (run / 'train.csv').is_file():
+        sys.exit(1)
+    for step in (800_000, 900_000, 1_000_000):
+        with (run / f'params_{step}.pkl').open('rb') as f:
+            pickle.load(f)['agent']
+except Exception as exc:
+    print(f'Cannot reuse local checkpoints: {exc}', file=sys.stderr)
+    sys.exit(1)
+PY
+then
+    RUN_DIR=${checkpoints[0]}
+    echo "Reusing complete training checkpoints in $RUN_DIR; restarting evaluation"
+    mkdir -p "$OUT"
+else
+    rm -rf "$SAVE" "$OUT"; mkdir -p "$SAVE" "$OUT"
+    "$PY" "$R/spaces/cfgrl/run_nowandb.py" --env_name="$ENV" --agent="agents/$METHOD.py" --seed="$SEED" \
+        --train_steps=1000000 --log_interval=10000 --eval_interval=100000000 --save_interval=100000 \
+        --video_episodes=0 --save_dir="$SAVE" --run_group=claim
+    checkpoints=("$SAVE"/cfgrl/claim/sd*/)
+    [[ ${#checkpoints[@]} == 1 ]]
+    RUN_DIR=${checkpoints[0]}
+fi
 cp "$RUN_DIR"/flags.json "$RUN_DIR"/train.csv "$OUT/"
 
 $PY "$R/spaces/cfgrl/eval_ckpt.py" --run_dir "$RUN_DIR" --env_name "$ENV" \

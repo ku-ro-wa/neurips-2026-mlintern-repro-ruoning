@@ -88,3 +88,21 @@
 [2026-11-30T03:06:52Z] start dplora_baseline_s43
 [2026-11-30T05:16:58Z] ok dplora_baseline_s43 (130 min)
 [2026-11-30T05:16:58Z] start dplora_denoise_s43
+[2026-11-30T07:46:10Z] ok dplora_denoise_s43 (149 min)
+[2026-11-30T07:46:10Z] start dplora_baseline_s44
+[2026-11-30T09:56:58Z] ok dplora_baseline_s44 (130 min)
+[2026-11-30T09:56:58Z] start dplora_denoise_s44
+[2026-11-30T12:09:08Z] ok dplora_denoise_s44 (132 min)
+[2026-11-30T12:09:08Z] start dplora_baseline_s45
+[2026-11-30T14:19:56Z] ok dplora_baseline_s45 (130 min)
+[2026-11-30T14:19:56Z] start dplora_denoise_s45
+[2026-11-30T16:56:15Z] ok dplora_denoise_s45 (156 min)
+[2026-11-30T16:56:15Z] start dplora_baseline_s46
+[2026-11-30T19:34:44Z] ok dplora_baseline_s46 (158 min)
+[2026-11-30T19:34:44Z] start dplora_denoise_s46
+[2026-11-30T22:02:16Z] ok dplora_denoise_s46 (147 min)
+[2026-11-30T22:02:16Z] start cfgrl_pointmaze_cfgrl_s0
+[2026-11-30T22:02:16Z] start cfgrl_pointmaze_gcfbc_s0
+[2026-12-01T05:21:34Z] queue start (PAR=2)
+[2026-12-01T05:21:34Z] start cfgrl_pointmaze_cfgrl_s0
+[2026-12-01T05:21:34Z] start cfgrl_pointmaze_gcfbc_s0
