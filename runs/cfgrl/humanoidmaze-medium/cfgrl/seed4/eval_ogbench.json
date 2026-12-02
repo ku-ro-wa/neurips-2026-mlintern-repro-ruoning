@@ -1,0 +1,71 @@
+{
+  "env_name": "humanoidmaze-medium-navigate-oraclerep-v0",
+  "agent": "agents/cfgrl.py",
+  "seed": 4,
+  "episodes_per_goal": 50,
+  "epochs": {
+    "800000": {
+      "per_task": {
+        "task1": 0.2,
+        "task2": 0.36,
+        "task3": 0.14,
+        "task4": 0.02,
+        "task5": 0.32
+      },
+      "overall_success": 0.20800000000000002,
+      "eval_seconds": 1911.913598537445
+    },
+    "900000": {
+      "per_task": {
+        "task1": 0.22,
+        "task2": 0.3,
+        "task3": 0.04,
+        "task4": 0.0,
+        "task5": 0.28
+      },
+      "overall_success": 0.168,
+      "eval_seconds": 1933.0113306045532
+    },
+    "1000000": {
+      "per_task": {
+        "task1": 0.2,
+        "task2": 0.44,
+        "task3": 0.12,
+        "task4": 0.0,
+        "task5": 0.2
+      },
+      "overall_success": 0.192,
+      "eval_seconds": 1894.9823865890503
+    }
+  },
+  "config": {
+    "action_dim": 21,
+    "actor_geom_sample": false,
+    "actor_hidden_dims": [
+      512,
+      512,
+      512,
+      512
+    ],
+    "actor_layer_norm": false,
+    "actor_p_curgoal": 0.0,
+    "actor_p_randomgoal": 0.0,
+    "actor_p_trajgoal": 1.0,
+    "agent_name": "cfgrl",
+    "batch_size": 1024,
+    "cfg": 3.0,
+    "dataset_class": "GCDataset",
+    "discount": 0.99,
+    "encoder": null,
+    "flow_steps": 16,
+    "frame_stack": null,
+    "gc_negative": true,
+    "lr": 0.0003,
+    "p_aug": 0.0,
+    "value_geom_sample": false,
+    "value_p_curgoal": 0.0,
+    "value_p_randomgoal": 0.0,
+    "value_p_trajgoal": 1.0
+  },
+  "final_success": 0.18933333333333335
+}
