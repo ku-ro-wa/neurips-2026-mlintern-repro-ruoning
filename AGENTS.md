@@ -96,7 +96,12 @@ next action.
   KGO block finished 18:02Z (all 20 ok). Next action: commit `runs/` periodically.
 - Queue interrupted Dec 1 ~06:43 UTC+8 during both pointmaze seed-0 evaluations. Restarted at
   13:21 UTC+8 (05:21Z), 51/91 done, with both saved training runs reused. Original and restart
-  logs are in `runs/queue/`. Expect around Dec 3–4 UTC+8; confirm both restarted evals finish.
+  logs are in `runs/queue/`. Both restarted evals finished OK.
+- Second interruption Dec 2 13:45Z: plugging a USB-C cable into the desktop crashed the GPU
+  (CUDA_ERROR_UNKNOWN) during the humanoid s6 evals and forced a reboot; s7 had just started.
+  Restarted 13:50Z with `RETRY_FAILED=1 CFGRL_REUSE_CHECKPOINTS=1` (s6 reuses its complete
+  checkpoints, eval only; s7 retrains). Crash logs kept in `runs/queue/`. Expected end ~19:00Z Dec 2.
+  Don't hot-plug USB-C into the desktop while jobs run.
 
 ## Current state
 
@@ -165,6 +170,7 @@ next action.
 
 Newest first, one line each.
 
+- 2026-12-02: A USB-C hot-plug crashed the GPU mid-queue; restarted (s6 eval-only from checkpoints, s7 retrain). Humanoid s0–s5: CFGRL 18.0 ± 1.2 vs flow GCBC 7.1 ± 0.8 (paper 19 ± 6 vs 8 ± 3).
 - 2026-12-01: All DP-LoRA runs complete; resumed the interrupted CFGRL evaluations from saved training checkpoints.
 - 2026-11-30: Cross-checked the live claim catalog; documented CFGRL/KGO scope questions and recorded new credits and office hours.
 - 2026-11-30: Gambling full runs (Llama + Gemma) and truth compression finished; see above for results and scope.
