@@ -188,3 +188,7 @@
 [2026-12-02T13:50:58Z] queue start (PAR=2)
 [2026-12-02T13:50:58Z] start cfgrl_humanoid_cfgrl_s6
 [2026-12-02T13:50:58Z] start cfgrl_humanoid_gcfbc_s6
+[2026-12-02T15:43:31Z] ok cfgrl_humanoid_gcfbc_s6 (112 min)
+[2026-12-02T15:43:31Z] start cfgrl_humanoid_cfgrl_s7
+[2026-12-02T15:43:45Z] ok cfgrl_humanoid_cfgrl_s6 (112 min)
+[2026-12-02T15:43:45Z] start cfgrl_humanoid_gcfbc_s7
