@@ -1,0 +1,70 @@
+{
+  "env_name": "pointmaze-giant-navigate-oraclerep-v0",
+  "agent": "agents/gcfbc.py",
+  "seed": 7,
+  "episodes_per_goal": 50,
+  "epochs": {
+    "800000": {
+      "per_task": {
+        "task1": 0.0,
+        "task2": 0.0,
+        "task3": 0.02,
+        "task4": 0.0,
+        "task5": 0.1
+      },
+      "overall_success": 0.024,
+      "eval_seconds": 950.4573867321014
+    },
+    "900000": {
+      "per_task": {
+        "task1": 0.02,
+        "task2": 0.0,
+        "task3": 0.02,
+        "task4": 0.0,
+        "task5": 0.3
+      },
+      "overall_success": 0.06799999999999999,
+      "eval_seconds": 946.1029968261719
+    },
+    "1000000": {
+      "per_task": {
+        "task1": 0.0,
+        "task2": 0.0,
+        "task3": 0.02,
+        "task4": 0.0,
+        "task5": 0.18
+      },
+      "overall_success": 0.039999999999999994,
+      "eval_seconds": 954.8751952648163
+    }
+  },
+  "config": {
+    "action_dim": 2,
+    "actor_geom_sample": false,
+    "actor_hidden_dims": [
+      512,
+      512,
+      512,
+      512
+    ],
+    "actor_layer_norm": false,
+    "actor_p_curgoal": 0.0,
+    "actor_p_randomgoal": 0.0,
+    "actor_p_trajgoal": 1.0,
+    "agent_name": "gcfbc",
+    "batch_size": 1024,
+    "dataset_class": "GCDataset",
+    "discount": 0.99,
+    "encoder": null,
+    "flow_steps": 16,
+    "frame_stack": null,
+    "gc_negative": true,
+    "lr": 0.0003,
+    "p_aug": 0.0,
+    "value_geom_sample": false,
+    "value_p_curgoal": 0.0,
+    "value_p_randomgoal": 0.0,
+    "value_p_trajgoal": 1.0
+  },
+  "final_success": 0.044000000000000004
+}
