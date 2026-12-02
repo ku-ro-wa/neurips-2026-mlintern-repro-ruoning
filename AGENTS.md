@@ -84,24 +84,12 @@ Work that is running or half-done right now. Overwrite this at the end of each s
 For each item: the machine, what it is, its start time, its log path, its expected end, and the
 next action.
 
-- **Desktop: claim-scale queue** (`queue/run.sh`, tmux session `queue`), started just after local
-  midnight on Nov 30 (UTC+8). 91 jobs: KGO 20 → truth 21 → DP-LoRA 10 → CFGRL 40 (2 at a time).
-  Expected end ~Dec 3–4. Status: `queue/STATUS` on the desktop; from the laptop,
-  `git fetch -q origin queue-status && git show origin/queue-status:STATUS` (plus `events_tail.log`).
-  Logs: `runs/queue/<id>.<UTC>.log` + `runs/queue/events.log`; results under `runs/<paper>/`.
-  After a crash or power cut: `tmux new -s queue 'CFGRL_REUSE_CHECKPOINTS=1 bash queue/run.sh'`
-  skips finished jobs and reuses valid 800K/900K/1M CFGRL training checkpoints for evaluation.
-  Failed jobs are skipped; `RETRY_FAILED=1` reruns them (after Dec 5).
-  Don't edit `queue/jobs.txt` while the queue runs (it is read line by line); appending is OK.
-  KGO block finished 18:02Z (all 20 ok). Next action: commit `runs/` periodically.
-- Queue interrupted Dec 1 ~06:43 UTC+8 during both pointmaze seed-0 evaluations. Restarted at
-  13:21 UTC+8 (05:21Z), 51/91 done, with both saved training runs reused. Original and restart
-  logs are in `runs/queue/`. Both restarted evals finished OK.
-- Second interruption Dec 2 13:45Z: plugging a USB-C cable into the desktop crashed the GPU
-  (CUDA_ERROR_UNKNOWN) during the humanoid s6 evals and forced a reboot; s7 had just started.
-  Restarted 13:50Z with `RETRY_FAILED=1 CFGRL_REUSE_CHECKPOINTS=1` (s6 reuses its complete
-  checkpoints, eval only; s7 retrains). Crash logs kept in `runs/queue/`. Expected end ~19:00Z Dec 2.
-  Don't hot-plug USB-C into the desktop while jobs run.
+- Nothing running. The claim-scale queue (`queue/run.sh`, 91 jobs) finished 2026-12-02 18:50Z,
+  91/91 ok after two restarts (Dec 1 interruption; Dec 2 13:45Z GPU display-driver reset when an
+  Apple USB device was plugged in). Logs of the crashed attempts are kept in `runs/queue/`
+  (`events.log` shows every start/FAILED/ok). Restart recipe if ever needed again:
+  `tmux new -s queue 'RETRY_FAILED=1 CFGRL_REUSE_CHECKPOINTS=1 bash queue/run.sh'`.
+  Big CFGRL checkpoints stay in `~/runs-work/` on the desktop (not in git).
 
 ## Current state
 
@@ -118,6 +106,10 @@ next action.
   higher, p≈0.01, but still the smallest gap). Cost ≈ $2.9 for both runs; total HF spend ≈ $3.5.
 - **Truth compression done (20/20 runs):** 86M random 59.2 ± 0.8 (paper 59.0 ± 0.8), coherent 49.2 ± 0.4
   (48.8 ± 0.4), length-matched 49.4 (49.3); 3.5M/12M/26M random 18.6/31.5/44.1 (paper 18.6/31.6/44.1).
+- **CFGRL done (40/40, `runs/cfgrl/`, 8 seeds, mean of 800K/900K/1M success %):** pointmaze-giant
+  CFGRL 32.2 ± 7.9 vs flow GCBC 5.6 ± 1.7 vs Gaussian GCBC 1.6 ± 1.5 (paper 30 ± 10 / 4 ± 2 / 2 ± 2),
+  Welch p = 2e-5; humanoidmaze-medium CFGRL 17.8 ± 1.3 vs flow GCBC 7.0 ± 0.8 (paper 19 ± 6 / 8 ± 3),
+  Welch p = 3e-10. All within the paper's ±; organizer falsification conditions not met. Collector script still to write.
 - **DP-LoRA done (10/10, `runs/dplora/`):** step 200 baseline 51.81 ± 2.63 vs denoiser 79.25 ± 1.48;
   step 400 baseline 81.52 ± 0.87 vs denoiser 85.03 ± 0.63 (accuracy %, 95% t-CI half-widths).
   Intervals are disjoint at both steps, supporting the organizer's claim.
@@ -163,13 +155,16 @@ next action.
   2 parallel runs; ~3.5 days, done ~Dec 4). A failed job is logged and the queue continues; reruns
   happen after Dec 5. The queue writes a one-line status file the user can check from the laptop.
   Dec 6–13: DP-LoRA/CFGRL verdicts, sign-off on all four, build and publish the Spaces.
-- Next: monitor the queue and write the remaining collectors. See `CLAIM_REVIEW.md` for live catalog
-  differences and questions to send to organizers before Dec 1 office hours (01:00 Dec 2 UTC+8).
+- Next (from Dec 6): write the remaining collect/verdict scripts (truth, DP-LoRA, CFGRL), verdict sign-off, build Spaces. See `CLAIM_REVIEW.md` for live catalog
+  differences and open questions for the organizers. Dec 1 office hours (user attended) were only an
+  event overview and a Modal intro: no new rules info, so those questions are still unanswered.
 
 ## Session log
 
 Newest first, one line each.
 
+- 2026-12-02: Queue finished 91/91; CFGRL final (8 seeds) matches the paper on both tasks.
+- 2026-12-02: Windows log confirms the GPU crash was a display-driver reset (4101) as an Apple USB device was plugged in; humanoid s6 done after restart.
 - 2026-12-02: A USB-C hot-plug crashed the GPU mid-queue; restarted (s6 eval-only from checkpoints, s7 retrain). Humanoid s0–s5: CFGRL 18.0 ± 1.2 vs flow GCBC 7.1 ± 0.8 (paper 19 ± 6 vs 8 ± 3).
 - 2026-12-01: All DP-LoRA runs complete; resumed the interrupted CFGRL evaluations from saved training checkpoints.
 - 2026-11-30: Cross-checked the live claim catalog; documented CFGRL/KGO scope questions and recorded new credits and office hours.
