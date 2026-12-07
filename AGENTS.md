@@ -114,6 +114,11 @@ next action.
 
 ## Current state
 
+- **2026-12-07 handoff:** all five verdicts walked through with the user (all "verified", scopes in
+  `SESSION_2026-12-07.md`). Parked extras: K2VAE retrain probe (H96 s0 CRPS 0.170, `runs/k2vae_probe/`),
+  GPT-4o-mini/4.1-mini gambling runs (user can make an OpenAI key), CFGRL paired w=1/w=3 ablation, Lor-credit
+  paper choice. Lor credits are agent tokens + GPU only, not usable for OpenAI/Gemini API calls.
+
 - **KGO results (20/20 runs, `runs/kgo/results.md`):** horizon average 0.1599 vs paper 0.160; every
   horizon within the paper's ± (e.g. H96 0.1338 ± 0.0009 vs 0.134 ± 0.001); both organizer checks
   pass. Other-machine check (HF A10G, Space script from a fresh container,
@@ -183,6 +188,8 @@ next action.
 ## Session log
 
 Newest first, one line each.
+
+- 2026-12-07: Verdict walkthrough (all five verified with scope notes); K2VAE install/H96 probe (0.170); checked GPT/Gemini model availability for gambling; recorded Lor facts. See `SESSION_2026-12-07.md`.
 
 - 2026-12-02: Queue finished 91/91; CFGRL final (8 seeds) matches the paper on both tasks.
 - 2026-12-02: Windows log confirms the GPU crash was a display-driver reset (4101) as an Apple USB device was plugged in; humanoid s6 done after restart.
