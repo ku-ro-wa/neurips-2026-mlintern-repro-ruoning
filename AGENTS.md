@@ -78,6 +78,27 @@ award entries (RL env, workflow app, explainer, best falsification, open artifac
   on Modal), RL env ($1k Maritime LLM; Harbor/OpenEnv), workflow app, explainer, falsification
   ($1k Lor), open artifact, community choice (new; $1k Modal). Each entry must build on a reproduced paper.
 
+## Org page update (checked 2026-12-03)
+
+- **A build entry is mandatory for any award** (RL env, workflow app, explainer, falsification, open
+  artifact), each built on a reproduced paper. Reproduction alone can't win anything, including
+  Community choice and Best Reproduction on Modal (needs the "ran on Modal" box ticked; ours ran on
+  the 3080/HF Jobs, so we don't qualify unless something is rerun there).
+- Submission form opens **Dec 7**; deadline **Dec 13 23:59 AoE**; resubmit freely. The form flags keys,
+  emails and home folders: run `tools/scrub.py` on everything. Mirendil office hours Dec 3, 10am PT.
+- **The takeaway must be in the user's own words** (agent-written answers are disqualified). The agent
+  may only give a skeleton: claim, ours vs. paper, scale caveat, prompts like "what surprised you?".
+  Never a finished paragraph.
+- Entry requirements: RL env = public Harbor/OpenEnv dataset + RL-trained model with a reward-hacking
+  check (heaviest); workflow app = `gr.Workflow` Space + user-written README section; explainer =
+  single-page interactive Space + user-written README section; falsification needs a *falsified* verdict
+  and a script (none of ours is; Gemma gambling 7.6 vs 5.4 is too weak); open artifact = public
+  model/dataset/tool with a card.
+- Claim list size: the dataset `Neurips-2026-MLIntern-Repro/papers` has 1,046 rows (505 standard + 541
+  harder; our 505 are unchanged). The Space has 1,747 paper cards (`data/p`) + 327 add-on cards
+  (`data/x`) = 2,074, which matches the page's "2,075". Only 983 of the dataset's papers are in `data/p`
+  and 17 in `data/x`; the earlier total was never recorded, so we can't say whether the list grew.
+
 ## In flight
 
 Work that is running or half-done right now. Overwrite this at the end of each session.
