@@ -1,0 +1,6 @@
+/home/ruoning/projects/neurips-2026-mlintern-repro-ruoning/repos/gluing-lc/.venv/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  83%|████████▎ | 123/148 [00:00<00:00, 1210.27it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 940.35it/s] 
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 779.68it/s]
+wrote outputs/leace_counterfact/gpt2_20261208_004100.json

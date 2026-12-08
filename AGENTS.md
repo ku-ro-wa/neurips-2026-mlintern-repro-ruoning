@@ -105,14 +105,24 @@ Work that is running or half-done right now. Overwrite this at the end of each s
 For each item: the machine, what it is, its start time, its log path, its expected end, and the
 next action.
 
-- Nothing running. The claim-scale queue (`queue/run.sh`, 91 jobs) finished 2026-12-02 18:50Z,
-  91/91 ok after two restarts (Dec 1 interruption; Dec 2 13:45Z GPU display-driver reset when an
-  Apple USB device was plugged in). Logs of the crashed attempts are kept in `runs/queue/`
-  (`events.log` shows every start/FAILED/ok). Restart recipe if ever needed again:
-  `tmux new -s queue 'RETRY_FAILED=1 CFGRL_REUSE_CHECKPOINTS=1 bash queue/run.sh'`.
-  Big CFGRL checkpoints stay in `~/runs-work/` on the desktop (not in git).
+- Nothing running (local GPU idle; `lor vm list` empty).
+- **Planned execution queue (decided 2026-12-08, NOT started yet):**
+  1. **B2 (`2605.11936`, Random Soft Prompts):** finish remaining 1.5B draws locally ($0, ~45 min: 2 MATH-500 + 3 GSM8K draws for 5-seed means), and run 7B baseline + 5 draws on Lor 1×H100 (~1–2h, ~$5–$10) using `prep/b2_rsp/rsp_probe.py`.
+  2. **ADAS (`2606.10829`, Diffusion LLM Sampler):** run `GSAI-ML/LLaDA-8B-Base` Top-k (`k=8`) vs Top-k+ADAS across GSM8K, HumanEval, MATH500, MBPP on Lor 1×H100 (~0.5–1.5h, ~$3–$8; batched via `eval_llada.py`, MIT repo `repos/ADAS` @ `ba936d2`).
+  3. **RaPO (`2605.09640`, Continual GRPO VLM):** 10-min 1-task timing probe first, then 3 class-order seeds (`1990 1993 1996`) × 2 arms (RaPO + sequential GRPO) on `Qwen2-VL-2B` ImageNet-R 10-task on Lor 1×H100 (~4–7h, ~$20–$35; `repos/RaPO` @ `b6f76fe`).
+  4. **Optional polish (if time allows before Dec 13):** overnight local 20-run K2VAE retrain (if KGO stays in the 5), CFGRL paired `w=1` vs `w=3` eval on saved checkpoints in `~/runs-work/`.
+  - **Parked for post-Dec 13 / side project (if Lor credits remain):** Sensory (`2510.02425`) and AffectGPT-RL (`2605.06126`).
+  - **Lor VM safety rule:** `lor vm` 1×H100 is **$5.09/h** on-demand (no preemptible flag in `lor vm create`; `lor compute usage` does NOT meter `lor vm`, check balance directly). Never use a `pgrep -f` watcher script on Lor VMs (it matched itself and burned ~$2.50 idle on StraTA probe #2); always exit/teardown cleanly on completion or crash.
 
 ## Current state
+
+- **2026-12-08 Lor audit & lineup plan (Lor balance: $92.22 / ~18.1 H100-hrs remaining):**
+  - **Gambling (`2509.22818`)** is swap-out #1; user is replacing it (and up to 1–2 other slots) with H100 runs in order **B2 → ADAS → RaPO**, then optional polish if time allows. Total estimated Lor spend for all three is ~$30–$55 (leaving ~$37–$62).
+  - **B2 (`2605.11936`) local 1.5B probe done ($0, `prep/logs/b2_probe_{math500,gsm8k}.log`):** MATH-500 baseline 33.80% → RSP 48.20 / 46.60 / 47.80% (mean 47.5%, paper 34.40 → 48.80 ± 2.09); GSM8K baseline 40.56% (2.14M tokens) → RSP 50.72 / 49.43% (mean 50.1%, ~680K tokens, paper 37.45 → 50.24 ± 2.09). Reimplemented in `prep/b2_rsp/rsp_probe.py` (vLLM `prompt_embeds`).
+  - **C1 (`2605.06642` StraTA) = CLEAN NO-GO:** WebShop Py3.8 + Java 11 + Lucene passed local dry-run (`prep/test_strata_webshop.sh`, env in `~/runs-work/strata-envs/webshop`), then Lor 1×H100 timing probe (`prep/strata_h100_probe.sh`, logs in `prep/logs/strata_probe/`, ~$7.44 total across 2 probes) measured **375.7 s/step** (4.84M tokens/step, 35% MFU) → ~$130–$140 for 1 StraTA + 1 compute-matched GRPO run (> $92.22 budget). Also caught upstream `train-grpo` using `n=8` instead of `32` and a verl Tensor JSON logger crash.
+  - **Other audited candidates (all $0 local, `prep/LOR_TRIAGE.md` + `prep/logs/audit_trees.txt`):**
+    - **GO:** **ADAS** (`2606.10829`, `repos/ADAS`, ~$3–$8), **RaPO** (`2605.09640`, `repos/RaPO`, ~$20–$35), **A3** (`2610.17117` Gluing Local Contexts, $0 local, 3/8 models match; needs HF license approval for `Llama-2-7B` & `Meta-Llama-3-8B`).
+    - **NO-GO / skipped:** A1 (`2511.08579`, full 8B SFT 20–30 epochs, >$100), B1 (`2605.22869`, 32K steps/run × multiple seeds + Llama-3 403, >$100), C3 (`2605.04542`, unbatched HF batch-1 MCMC teacher ~35–40h, >$100), VLM Retrieval Heads (`2611.04903`, no `LLaVA-OneVision-7B` config/rankings in repo + ~13.3h Step 1), Safety Thinking (`2606.25013`, full 4-model from-scratch ~$75–$125), CoT OOD (`2611.06438`, cheap ~$3–$5 but buggy reconstructed scripts: missing `--seed`, missing `--prompt_file`, unmasked pad labels).
 
 - **2026-12-07 handoff:** all five verdicts walked through with the user (all "verified", scopes in
   `SESSION_2026-12-07.md`). Parked extras: K2VAE retrain probe (H96 s0 CRPS 0.170, `runs/k2vae_probe/`),
@@ -189,6 +199,7 @@ next action.
 
 Newest first, one line each.
 
+- 2026-12-08: Audited Lor H100 candidates; C1 StraTA NO-GO after 1×H100 timing probe (375.7 s/step; Lor balance $92.22); A1/B1/C3/VLM-Retrieval-Heads/Safety-Thinking/CoT-OOD triaged out; B2 1.5B local MATH-500 & GSM8K probes done; locked execution order **B2 → ADAS → RaPO → optional polish** (not started yet); parked Sensory & AffectGPT-RL post-Dec 13.
 - 2026-12-07: Verdict walkthrough (all five verified with scope notes); K2VAE install/H96 probe (0.170); checked GPT/Gemini model availability for gambling; recorded Lor facts. See `SESSION_2026-12-07.md`.
 
 - 2026-12-02: Queue finished 91/91; CFGRL final (8 seeds) matches the paper on both tasks.

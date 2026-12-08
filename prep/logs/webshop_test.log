@@ -1,0 +1,59 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/home/ruoning/runs-work/strata-envs/webshop/lib/python3.8/site-packages/requests/__init__.py:43: DeprecationWarning: 'urllib3[secure]' extra is deprecated and will be removed in a future release of urllib3 2.x. Read more in this issue: https://github.com/urllib3/urllib3/issues/2680
+  import urllib3
+/home/ruoning/runs-work/strata-envs/webshop/lib/python3.8/site-packages/jnius_config.py:87: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+  from pkg_resources import resource_filename
+/home/ruoning/runs-work/strata-envs/webshop/lib/python3.8/site-packages/pkg_resources/__init__.py:3154: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('mpl_toolkits')`.
+Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+  declare_namespace(pkg)
+/home/ruoning/runs-work/strata-envs/webshop/lib/python3.8/site-packages/faiss/loader.py:28: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+  if LooseVersion(numpy.__version__) >= "1.19":
+/home/ruoning/runs-work/strata-envs/webshop/lib/python3.8/site-packages/setuptools/_distutils/version.py:337: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+  other = LooseVersion(other)
+/home/ruoning/runs-work/strata-envs/webshop/lib/python3.8/site-packages/torch/__init__.py:955: UserWarning: torch.set_default_tensor_type() is deprecated as of PyTorch 2.1, please use torch.set_default_dtype() and torch.set_default_device() as alternatives. (Triggered internally at ../torch/csrc/tensor/python_tensor.cpp:432.)
+  _C._set_default_tensor_type(t)
+INFO:     Started server process [139327]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:36001 (Press CTRL+C to quit)
+2026-12-08 02:14:15,527 - 127.0.0.1 - GET /docs - 200 - 0.00 seconds
+INFO:     127.0.0.1:38404 - "GET /docs HTTP/1.1" 200 OK
+-------Env 10985794 created--------
+Products loaded.
+Keys cleaned.
+Attributes loaded.
+  0%|          | 0/1000 [00:00<?, ?it/s]100%|██████████| 1000/1000 [00:00<00:00, 87324.94it/s]all_product1000
+
+/home/ruoning/runs-work/strata-envs/webshop/lib/python3.8/site-packages/bs4/element.py:784: DeprecationWarning: The 'text' argument to find()-type methods is deprecated. Use 'string' instead.
+  warnings.warn(
+2026-12-08 02:14:16,089 - 127.0.0.1 - POST /create - 200 - 0.55 seconds
+Loaded 6910 goals.
+Loaded 6910 goals.
+---------------1----------------
+---------------4----------------
+---------------1----------------
+---------------4----------------
+INFO:     127.0.0.1:38410 - "POST /create HTTP/1.1" 200 OK
+2026-12-08 02:14:16,105 - 127.0.0.1 - POST /reset - 200 - 0.01 seconds
+env_idx=10985794 session_id=0
+---------------1----------------
+---------------4----------------
+INFO:     127.0.0.1:38420 - "POST /reset HTTP/1.1" 200 OK
+2026-12-08 02:14:16,205 - 127.0.0.1 - POST /step - 200 - 0.09 seconds
+/step
+10985794
+search[headphones]
+---------------2----------------
+10985794
+Instruction: [SEP] Find me double sided, machine washable decorative pillows with printing technology with size: 28" x 28", and price lower than 50.00 dollars [SEP] Back to Search [SEP] Page 1 (Total results: 17) [SEP] Next > [SEP] B09KQNH5C6 [SEP] Kids Wireless Headphones, Adjustable Headband, Stereo Sound, 3.5mm Jack, Kids Bluetooth Headphones, Volume Control, Foldable, Build-in Microphone, Over-Ear Headphones for Kids for School Home, Travel [SEP] $14.99 [SEP] B09J2QLPR1 [SEP] NAUTICA H120 Bluetooth Headphones, On-Ear Wireless Headphones with Built-in Microphone Bluetooth v5.0 Wireless and Wired Stereo Headset with Deep Bass, Foldable Over-Ear Headphones (White Nude) [SEP] $49.99 [SEP] B09FYXV44L [SEP] Soft Headband Wireless Headphones for Sleep, Wireless Sleep Earbuds, Comfortable Headphones for Sleeping with Thin HD Stereo Speakers, Sleeping Headsets for Workout, Insomnia, Travel, Yoga, Sport… [SEP] $18.99 [SEP] B092W6WNH4 [SEP] GAOMU IPX6 Waterproof Bluetooth Earbuds, True Wireless Earbuds, 20H Cyclic Playtime Headphones with Charging Case and mic for Android, in-Ear Stereo Earphones Headset for Sport Black [SEP] $11.99 [SEP] B09L86RDXS [SEP] Comfortable Bluetooth Headset, UX-M97 Wireless Headset with Microphone, Wireless Cell Phone Headset with Noise Isolation Mic Charging Base Mute Function for Xiaomi Poco F3 GT with Charging Dock [SEP] $41.95 [SEP] B09J8772MN [SEP] Bass and Treble HiFi Headphone Amplifier, mm Stereo Earphone 32 Ω 90DB -40°C~60°C Metal for Mobile Phone [SEP] $100.0 [SEP] B0973XVPCD [SEP] Wood USB C Headphones Hi-Fi Stereo Bass Headphones Wired with Mic Volume Control in-Ear Earbuds for Samsung Galaxy S22 Ultra Z Flip 3 Fold 2 S21 S20 FE,OnePlus 10 Pro,iPad Mini Pro Air,Pixel 6 Pro 5G [SEP] $10.99 [SEP] B091GHBJZ1 [SEP] GRADO SR325x Stereo Headphones, Wired, Dynamic Drivers, Open Back Design [SEP] $295.0 [SEP] B09D42HCTN [SEP] 01 Video Projector, LED Projector Outdoor 1080P HD White Multipurpose with Speaker for Home Theater for Movie for Game(U.S. regulations, Transl) [SEP] $138.49 [SEP] B019IHR5LW [SEP] Cyber Acoustics Surround Powered Speaker System Bookshelf Home Speaker, Set of 2, Black (CA-2027) [SEP] $40.99
+INFO:     127.0.0.1:38436 - "POST /step HTTP/1.1" 200 OK
+2026-12-08 02:14:16,223 - 127.0.0.1 - POST /close - 200 - 0.01 seconds
+-------Env 10985794 closed--------
+INFO:     127.0.0.1:38450 - "POST /close HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [139327]
+Interrupted system call ; error code 4
