@@ -1,0 +1,11 @@
+{
+  "ctan": {
+    "enable": false
+  },
+  "retention_reward": {
+    "enable": false
+  },
+  "anchor_ref": {
+    "activate_from_task": 999
+  }
+}

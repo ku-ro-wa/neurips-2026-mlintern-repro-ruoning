@@ -105,14 +105,17 @@ Work that is running or half-done right now. Overwrite this at the end of each s
 For each item: the machine, what it is, its start time, its log path, its expected end, and the
 next action.
 
-- **In flight:** Lor VM `rapo-s1990` (`be28b074-10c9-46a9-9249-78a30f3b1c0e`, 1×H100 96 GiB RAM, `$4.91/h`, started 2026-12-08 17:14 UTC) running full 10-task RaPO seed `1990` via Orca worker `ctx_08c71ba12114` (Claude Opus 5.5 medium; Run `run_0158a8d4629b`). Local GPU idle; ADAS VMs deleted; Lor balance **$50.10**.
+- **In flight:** **RaPO (`2605.09640`) sequential GRPO baseline seed `1990`** delegated to Orca Claude Opus 5.5 medium worker (`run_0158a8d4629b`, `task_74562dafb334`, `ctx_a9f138a638e9`, started 2026-12-09 04:25+08:00; `prep/rapo/grpo_cfg.json`, `prep/rapo/launch_grpo_s1990.sh`, target logs `prep/logs/rapo/grpo_s1990/`, summary `runs/rapo/grpo_s1990/`, expected ~2.5–3h / ~$14 on Lor 1×H100 96 GiB; starting Lor balance **$47.54**; local GPU idle).
 - **Execution queue (2026-12-08/09):**
   1. ~~**B2 (`2605.11936`, Random Soft Prompts):**~~ **DONE & VERIFIED** (`runs/b2_results.md`; 1.5B local $0 + 7B Lor 1×H100 **$1.08**, 12m 14s).
   2. ~~**ADAS (`2606.10829`, Diffusion LLM Sampler):**~~ **DONE & VERIFIED** (`runs/adas_results.md`; all 4 benchmarks × 2 arms at `k=8`, `bs=1` on Lor 1×H200/H100, ~$22.60; HumanEval 6.10→16.46%, MBPP 6.60→25.60%, MATH500 2.40→17.80%, GSM8K 23.05→39.27% flex / 22.06→39.73% strict; NFE identically matched 64/64 and 32/32).
-  3. **RaPO (`2605.09640`, Continual GRPO VLM) — IN PROGRESS:** 2-task probe **PASSED** (`prep/logs/rapo/README.md`, `runs/rapo_probe/probe_summary.json`; ~$6.05; needs 96 GiB RAM + `gpu_memory_utilization=0.55` + 4 dep pins; Task 1 92.61%, Task 2 91.88%, forgetting 0.00%). Full 10-task seed `1990` currently running in Orca worker `ctx_08c71ba12114` to verify Tasks 3–10 before running remaining 5 arms (RaPO s1993/s1996 + sequential GRPO s1990/s1993/s1996).
+  3. **RaPO (`2605.09640`, Continual GRPO VLM) — 1/6 DONE, GRPO seed `1990` IN FLIGHT:**
+     - 2-task probe **PASSED** (`prep/logs/rapo/README.md`, `runs/rapo_probe/probe_summary.json`; ~$6.05).
+     - Full 10-task **RaPO seed `1990` DONE** (`prep/logs/rapo/rapo_s1990/README.md`, `runs/rapo/rapo_s1990/summary_s1990.json`; 2h 45m, **$13.86**, VM deleted): Task 10 `last_acc` **84.18%** (paper 85.92 ± 1.82), `average_acc` **87.59%**, `forgetting_rate` **8.33%** (paper 4.69 ± 1.71). Mean response length grew 8× (76→605 tokens), pushing full-run cost to **~$14/run** (~$70 for 5 remaining runs > **$47.54** balance).
+     - **GRPO seed `1990` IN FLIGHT** (`ctx_a9f138a638e9`); user will decide between 2 paired seeds unmodified vs. eval-dedup 3 seeds after seeing seed `1990` paired results & GRPO timing.
   4. **Optional polish (if time allows before Dec 13):** overnight local 20-run K2VAE retrain (if KGO stays in the 5), CFGRL paired `w=1` vs `w=3` eval on saved checkpoints in `~/runs-work/`.
   - **Parked for post-Dec 13 / side project (if Lor credits remain):** Sensory (`2510.02425`) and AffectGPT-RL (`2605.06126`).
-  - **Lor VM safety rules:** `lor vm` 1×H100 + 8 vCPU + 48 GiB RAM is **$4.52/h** (96 GiB RAM is **$4.91/h**). Always set `--expires-at`, delete immediately after downloading, and run jobs >45 min **detached (`setsid nohup`)** because `lor vm exec` has a ~60-min server stream timeout. Never use `pgrep -f` watchers.
+  - **Lor VM safety rules:** `lor vm` 1×H100 + 8 vCPU + 48 GiB RAM is **$4.52/h** (96 GiB RAM is **$4.91/h**). Always set `--expires-at` (≥3.5h per RaPO seed), delete immediately after downloading, and run jobs >45 min **detached (`setsid nohup`)** because `lor vm exec` has a ~60-min server stream timeout. Never use `pgrep -f` watchers.
 
 ## Current state
 
@@ -123,7 +126,9 @@ next action.
     - MATH-500 (N=500, NFE 64/64): **2.40% → 17.80%** (+15.40 pp; paper Table 19: 3.40 → 19.20%).
     - GSM8K (N=1319, NFE 32/32): **23.05% → 39.27%** flexible / **22.06% → 39.73%** strict (+16.22 / +17.67 pp; paper Table 19: 22.67 → 42.46%).
     - Key findings: `check_batch_equiv.py` caught that left-padded `bs>1` alters LLaDA outputs (`exact=1/4`), so all 8 arms ran at exact `bs=1`; `math500.yaml` hardcodes 4-shot prefix so `--num_fewshot 0` was used. Per-sample JSONLs and NFE stats stored locally in `runs/adas/` (untracked in git); aggregated `results_*.json`, `runs/adas_results.md`, and logs committed.
-  - **RaPO (`2605.09640`) 2-task probe DONE & full 10-task seed 1990 IN FLIGHT:** Probe (`prep/logs/rapo/README.md`, `runs/rapo_probe/probe_summary.json`, ~$6.05) passed on 1×H100 96 GiB RAM (`gpu_memory_utilization=0.55`, 4 dep pins): Task 1 92.61%, Task 2 91.88%, forgetting 0.00%. Full 10-task seed `1990` running on `rapo-s1990` (`be28b074`) via Orca worker `ctx_08c71ba12114`.
+  - **RaPO (`2605.09640`) 2-task probe + full 10-task RaPO seed `1990` DONE (Lor balance: $47.54, no VMs running):**
+    - Probe (`prep/logs/rapo/README.md`, `runs/rapo_probe/probe_summary.json`, ~$6.05): Task 1 92.61%, Task 2 91.88%, forgetting 0.00%; established 96 GiB RAM + `gpu_memory_utilization=0.55` + 4 dep pins (`xgrammar==0.1.17`, `pyarrow==20.0.0`, `omegaconf==2.3.0`, `setuptools<80`).
+    - Full 10-task RaPO seed `1990` (`prep/logs/rapo/rapo_s1990/README.md`, `runs/rapo/rapo_s1990/summary_s1990.json`, 2h 45m / **$13.86**, VM deleted): final Task 10 `last_acc` **84.18%** (paper 85.92 ± 1.82), `average_acc` **87.59%**, `forgetting_rate` **8.33%** (paper 4.69 ± 1.71; T1 fell 91.0→59.3%). Peak host RAM 63.0 / 96 GiB (flat T2–T10), peak VRAM 78.9 / 80 GB (only ~1 GB headroom; lower `gpu_memory_utilization` to `0.5` if OOM). Response length grew 8× (76→605 tokens), making each run ~$14 (~$70 for 5 remaining runs > $47.54 balance).
 - **2026-12-08 B2 full reproduction DONE (`runs/b2_results.md`; Lor balance after B2: $91.06):**
   - **B2 (`2605.11936` Random Soft Prompts) = VERIFIED** (all 4 cells, baseline + 5 independent RSP `L=20` draws each; `prep/b2_rsp/{rsp_probe.py,collect.py,run_1.5b_local.sh,run_7b_h100.sh}`):
     - 1.5B MATH-500 (local 3080, $0): **33.80% → 47.12% ± 1.04** (+13.32 pp; paper Table 2: 34.40 → 48.80 ± 2.09).
@@ -212,6 +217,7 @@ next action.
 
 Newest first, one line each.
 
+- 2026-12-09: Completed RaPO (`2605.09640`) full 10-task seed `1990` via Orca worker (`runs/rapo/rapo_s1990/summary_s1990.json`; 2h 45m, **$13.86**, VM deleted; balance **$47.54**): `last_acc` 84.18% (paper 85.92 ± 1.82), `forgetting` 8.33% (paper 4.69 ± 1.71); 8× response-length growth makes 5 remaining runs ~$70 > $47.54 balance.
 - 2026-12-09: Completed ADAS (`2606.10829`) full 8-arm reproduction (**VERIFIED**, `runs/adas_results.md`, all ADAS VMs deleted; HumanEval +10.37, MBPP +19.00, MATH-500 +15.40, GSM8K +16.22/+17.67 pp at matched NFE, +1-line upstream `gamma`→`dbes_gamma` bugfix); RaPO (`2605.09640`) 2-task probe passed via Orca Claude Opus 5.5 worker (`runs/rapo_probe/`); full 10-task RaPO seed `1990` in flight on `be28b074` (Lor balance $50.10).
 - 2026-12-08: Completed B2 (`2605.11936`) full reproduction (**VERIFIED**): 1.5B 5-seed means local ($0) + 7B baseline & 5 seeds on Lor 1×H100 (12m 14s, **$1.08**, VM deleted; balance $91.06; `runs/b2_results.md`); prepped ADAS (`2606.10829`) H100 runner + batch-equivalence check (`prep/adas/`).
 - 2026-12-08: Audited Lor H100 candidates; C1 StraTA NO-GO after 1×H100 timing probe (375.7 s/step; Lor balance $92.22); A1/B1/C3/VLM-Retrieval-Heads/Safety-Thinking/CoT-OOD triaged out; B2 1.5B local MATH-500 & GSM8K probes done; locked execution order **B2 → ADAS → RaPO → optional polish** (not started yet); parked Sensory & AffectGPT-RL post-Dec 13.

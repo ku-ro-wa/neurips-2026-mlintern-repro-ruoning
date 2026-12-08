@@ -1,0 +1,56 @@
+[
+  {
+    "task": 1,
+    "classes": [
+      "cowboy hat",
+      "rottweiler",
+      "basketball",
+      "canoe",
+      "eel",
+      "grand piano",
+      "hermit crab",
+      "centipede",
+      "carousel",
+      "sandal",
+      "boxer",
+      "binoculars",
+      "standard poodle",
+      "shih tzu",
+      "polar bear",
+      "joystick",
+      "pelican",
+      "collie",
+      "zebra",
+      "bow tie"
+    ],
+    "train_samples": 100,
+    "val_samples": 501
+  },
+  {
+    "task": 2,
+    "classes": [
+      "basset hound",
+      "lorikeet",
+      "badger",
+      "snail",
+      "bald eagle",
+      "golden retriever",
+      "beer glass",
+      "boston terrier",
+      "castle",
+      "backpack",
+      "gasmask",
+      "koala",
+      "african chameleon",
+      "hyena",
+      "tractor",
+      "bagel",
+      "cauldron",
+      "stingray",
+      "vase",
+      "goldfish"
+    ],
+    "train_samples": 100,
+    "val_samples": 644
+  }
+]

@@ -1,0 +1,2 @@
+{"task": 1, "last_acc": 92.6148, "average_acc": 92.6148, "last_acc_details": {"task1": 92.6148}, "forgetting_rate": null}
+{"task": 2, "last_acc": 91.8777, "average_acc": 92.2462, "last_acc_details": {"task1": 94.4112, "task2": 89.9068}, "forgetting_rate": 0.0}
