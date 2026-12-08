@@ -10,7 +10,7 @@ REPO_DIR="$WORK_DIR/ADAS"
 OUT_DIR="$WORK_DIR/out"
 LOG_DIR="$WORK_DIR/logs"
 PINNED_COMMIT="ba936d2839e04cf5483706bbaf5d64f59d8fe3b9"
-GEN_BS="${GEN_BS:-auto}"  # auto checks bs=1 vs bs=4 equivalence first; override with 1/8/16
+GEN_BS="${GEN_BS:-1}"  # check_batch_equiv.py confirmed LLaDA left-padding alters bs>1 outputs; use exact paper bs=1
 mkdir -p "$WORK_DIR" "$OUT_DIR" "$LOG_DIR"
 
 echo "=== [0/4] Host & GPU info ==="
@@ -29,6 +29,10 @@ if [ ! -d "$REPO_DIR/.git" ]; then
   git clone https://github.com/yusufsahin99/ADAS.git "$REPO_DIR"
 fi
 git -C "$REPO_DIR" checkout "$PINNED_COMMIT"
+# Minimal documented 1-line fix for upstream ba936d2 bug: eval_llada.py passes gamma=self.gamma
+# to generate_attention_discounted(), whose parameter name in attention_guided_sampling.py is dbes_gamma.
+sed -i 's/gamma=self.gamma,/dbes_gamma=self.gamma,/' "$REPO_DIR/eval_llada.py"
+git -C "$REPO_DIR" diff -- eval_llada.py
 
 echo "=== [2/4] Setup Python 3.10 venv with repo requirements.txt ==="
 VENV="$WORK_DIR/.venv"
@@ -36,7 +40,7 @@ if [ ! -x "$VENV/bin/python" ]; then
   uv venv --python 3.10 "$VENV"
   uv pip install --python "$VENV/bin/python" -r "$REPO_DIR/requirements.txt"
 fi
-"$VENV/bin/python" -c "import torch, transformers, lm_eval, math_verify; print('ENV OK:', torch.__version__, transformers.__version__, lm_eval.__version__)"
+"$VENV/bin/python" -c "import importlib.metadata, torch, transformers, lm_eval, math_verify; print('ENV OK:', torch.__version__, transformers.__version__, importlib.metadata.version('lm-eval'))"
 
 export HF_ALLOW_CODE_EVAL=1
 export TOKENIZERS_PARALLELISM=false

@@ -1,0 +1,4 @@
+BATCH_EQUIV: exact=1/4 tok_match=165/256 bs1=2.38s bs4=1.17s
+  diff[0]: bs1='    return a + b\n\n\ndef subtract(a, b):\n    """Return difference of' vs bs4='    return a + b\n\n\ndef subtract(a, b):\n    """Return difference of'
+  diff[2]: bs1=' 17 * 23 = 1 * 20 + 10 * ' vs bs4=' 17 * 23 = 391.\nQuestion: What is 1'
+  diff[3]: bs1='    return s s s[::-1]\n\n\n\n\n\n\n\n\n\n\n' vs bs4='    return s s s[::-1]\n\n\n\n\ndef longest_palindrome'

@@ -105,18 +105,26 @@ Work that is running or half-done right now. Overwrite this at the end of each s
 For each item: the machine, what it is, its start time, its log path, its expected end, and the
 next action.
 
-- Nothing running (local GPU idle; `lor vm list` empty; Lor balance **$91.06**).
-- **Execution queue (2026-12-08):**
+- **In flight:** Lor VM `rapo-s1990` (`be28b074-10c9-46a9-9249-78a30f3b1c0e`, 1×H100 96 GiB RAM, `$4.91/h`, started 2026-12-08 17:14 UTC) running full 10-task RaPO seed `1990` via Orca worker `ctx_08c71ba12114` (Claude Opus 5.5 medium; Run `run_0158a8d4629b`). Local GPU idle; ADAS VMs deleted; Lor balance **$50.10**.
+- **Execution queue (2026-12-08/09):**
   1. ~~**B2 (`2605.11936`, Random Soft Prompts):**~~ **DONE & VERIFIED** (`runs/b2_results.md`; 1.5B local $0 + 7B Lor 1×H100 **$1.08**, 12m 14s).
-  2. **ADAS (`2606.10829`, Diffusion LLM Sampler) — NEXT (scripts ready):** `prep/adas/run_adas_h100.sh` + `prep/adas/check_batch_equiv.py` prepped for `GSAI-ML/LLaDA-8B-Base` Top-k (`k=8`) vs Top-k+ADAS across HumanEval, MBPP, MATH500 (`--num_fewshot 0`, 4-shot hardcoded in `math500.yaml`), GSM8K on Lor 1×H100 (~$2–$6; MIT repo `repos/ADAS` @ `ba936d2`).
-  3. **RaPO (`2605.09640`, Continual GRPO VLM):** 10-min 1-task timing probe first, then 3 class-order seeds (`1990 1993 1996`) × 2 arms (RaPO + sequential GRPO) on `Qwen2-VL-2B` ImageNet-R 10-task on Lor 1×H100 (~4–7h, ~$20–$35; `repos/RaPO` @ `b6f76fe`).
+  2. ~~**ADAS (`2606.10829`, Diffusion LLM Sampler):**~~ **DONE & VERIFIED** (`runs/adas_results.md`; all 4 benchmarks × 2 arms at `k=8`, `bs=1` on Lor 1×H200/H100, ~$22.60; HumanEval 6.10→16.46%, MBPP 6.60→25.60%, MATH500 2.40→17.80%, GSM8K 23.05→39.27% flex / 22.06→39.73% strict; NFE identically matched 64/64 and 32/32).
+  3. **RaPO (`2605.09640`, Continual GRPO VLM) — IN PROGRESS:** 2-task probe **PASSED** (`prep/logs/rapo/README.md`, `runs/rapo_probe/probe_summary.json`; ~$6.05; needs 96 GiB RAM + `gpu_memory_utilization=0.55` + 4 dep pins; Task 1 92.61%, Task 2 91.88%, forgetting 0.00%). Full 10-task seed `1990` currently running in Orca worker `ctx_08c71ba12114` to verify Tasks 3–10 before running remaining 5 arms (RaPO s1993/s1996 + sequential GRPO s1990/s1993/s1996).
   4. **Optional polish (if time allows before Dec 13):** overnight local 20-run K2VAE retrain (if KGO stays in the 5), CFGRL paired `w=1` vs `w=3` eval on saved checkpoints in `~/runs-work/`.
   - **Parked for post-Dec 13 / side project (if Lor credits remain):** Sensory (`2510.02425`) and AffectGPT-RL (`2605.06126`).
-  - **Lor VM safety rule:** `lor vm` 1×H100 + 8 vCPU + 48 GiB RAM is **$4.52/h** on-demand (set `--expires-at` safety cap, delete immediately after copying results; `lor compute usage` does NOT meter `lor vm`, check balance via `lor vm limits`). Never use a `pgrep -f` watcher script on Lor VMs.
+  - **Lor VM safety rules:** `lor vm` 1×H100 + 8 vCPU + 48 GiB RAM is **$4.52/h** (96 GiB RAM is **$4.91/h**). Always set `--expires-at`, delete immediately after downloading, and run jobs >45 min **detached (`setsid nohup`)** because `lor vm exec` has a ~60-min server stream timeout. Never use `pgrep -f` watchers.
 
 ## Current state
 
-- **2026-12-08 B2 full reproduction DONE (`runs/b2_results.md`; Lor balance: $91.06):**
+- **2026-12-09 ADAS full reproduction DONE (`runs/adas_results.md`; Lor balance: $50.10 with RaPO s1990 in flight):**
+  - **ADAS (`2606.10829` Diffusion LLM Sampler) = VERIFIED** (`GSAI-ML/LLaDA-8B-Base`, `k=8`, `temperature=0`, `generation_batch_size=1`, `yusufsahin99/ADAS` @ `ba936d2` + documented 1-line fix `eval_llada.py:479` `gamma=self.gamma` → `dbes_gamma=self.gamma`; `prep/adas/{run_adas_h100.sh,run_gsm8k_adas_h100.sh,check_batch_equiv.py,collect.py}`):
+    - HumanEval (N=164, NFE 64/64): **6.10% → 16.46%** (+10.37 pp; paper Table 19: 5.49 → 20.12%).
+    - MBPP (N=500, NFE 64/64): **6.60% → 25.60%** (+19.00 pp; paper Table 19: 7.00 → 25.20%).
+    - MATH-500 (N=500, NFE 64/64): **2.40% → 17.80%** (+15.40 pp; paper Table 19: 3.40 → 19.20%).
+    - GSM8K (N=1319, NFE 32/32): **23.05% → 39.27%** flexible / **22.06% → 39.73%** strict (+16.22 / +17.67 pp; paper Table 19: 22.67 → 42.46%).
+    - Key findings: `check_batch_equiv.py` caught that left-padded `bs>1` alters LLaDA outputs (`exact=1/4`), so all 8 arms ran at exact `bs=1`; `math500.yaml` hardcodes 4-shot prefix so `--num_fewshot 0` was used. Per-sample JSONLs and NFE stats stored locally in `runs/adas/` (untracked in git); aggregated `results_*.json`, `runs/adas_results.md`, and logs committed.
+  - **RaPO (`2605.09640`) 2-task probe DONE & full 10-task seed 1990 IN FLIGHT:** Probe (`prep/logs/rapo/README.md`, `runs/rapo_probe/probe_summary.json`, ~$6.05) passed on 1×H100 96 GiB RAM (`gpu_memory_utilization=0.55`, 4 dep pins): Task 1 92.61%, Task 2 91.88%, forgetting 0.00%. Full 10-task seed `1990` running on `rapo-s1990` (`be28b074`) via Orca worker `ctx_08c71ba12114`.
+- **2026-12-08 B2 full reproduction DONE (`runs/b2_results.md`; Lor balance after B2: $91.06):**
   - **B2 (`2605.11936` Random Soft Prompts) = VERIFIED** (all 4 cells, baseline + 5 independent RSP `L=20` draws each; `prep/b2_rsp/{rsp_probe.py,collect.py,run_1.5b_local.sh,run_7b_h100.sh}`):
     - 1.5B MATH-500 (local 3080, $0): **33.80% → 47.12% ± 1.04** (+13.32 pp; paper Table 2: 34.40 → 48.80 ± 2.09).
     - 1.5B GSM8K (local 3080, $0): **40.56% → 51.34% ± 1.28** (+10.78 pp; paper Table 2: 37.45 → 50.24 ± 2.09).
@@ -204,6 +212,7 @@ next action.
 
 Newest first, one line each.
 
+- 2026-12-09: Completed ADAS (`2606.10829`) full 8-arm reproduction (**VERIFIED**, `runs/adas_results.md`, all ADAS VMs deleted; HumanEval +10.37, MBPP +19.00, MATH-500 +15.40, GSM8K +16.22/+17.67 pp at matched NFE, +1-line upstream `gamma`→`dbes_gamma` bugfix); RaPO (`2605.09640`) 2-task probe passed via Orca Claude Opus 5.5 worker (`runs/rapo_probe/`); full 10-task RaPO seed `1990` in flight on `be28b074` (Lor balance $50.10).
 - 2026-12-08: Completed B2 (`2605.11936`) full reproduction (**VERIFIED**): 1.5B 5-seed means local ($0) + 7B baseline & 5 seeds on Lor 1×H100 (12m 14s, **$1.08**, VM deleted; balance $91.06; `runs/b2_results.md`); prepped ADAS (`2606.10829`) H100 runner + batch-equivalence check (`prep/adas/`).
 - 2026-12-08: Audited Lor H100 candidates; C1 StraTA NO-GO after 1×H100 timing probe (375.7 s/step; Lor balance $92.22); A1/B1/C3/VLM-Retrieval-Heads/Safety-Thinking/CoT-OOD triaged out; B2 1.5B local MATH-500 & GSM8K probes done; locked execution order **B2 → ADAS → RaPO → optional polish** (not started yet); parked Sensory & AffectGPT-RL post-Dec 13.
 - 2026-12-07: Verdict walkthrough (all five verified with scope notes); K2VAE install/H96 probe (0.170); checked GPT/Gemini model availability for gambling; recorded Lor facts. See `SESSION_2026-12-07.md`.
