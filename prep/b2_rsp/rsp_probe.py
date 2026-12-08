@@ -18,7 +18,7 @@ Differences: vLLM instead of the authors' HF pipeline; symbolic check via math_v
 Usage: uv run prep/b2_rsp/rsp_probe.py --model Qwen/Qwen2.5-Math-1.5B --bench math500 \
            --seeds -1 0 --L 20 --out runs/b2_probe   (seed -1 = baseline, no RSP)
 """
-import argparse, json, math, os, re, time
+import argparse, gc, json, math, os, re, time
 
 import torch
 from datasets import load_dataset
@@ -119,6 +119,7 @@ def main():
     ap.add_argument("--max_new", type=int, default=3072)
     ap.add_argument("--gpu_util", type=float, default=0.5)
     ap.add_argument("--out", default="runs/b2_probe")
+    ap.add_argument("--skip_existing", action="store_true")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
 
@@ -127,8 +128,9 @@ def main():
 
     tok = AutoTokenizer.from_pretrained(a.model)
     hf = AutoModelForCausalLM.from_pretrained(a.model, dtype=torch.bfloat16)
-    W = hf.get_input_embeddings().weight.detach()
+    W = hf.get_input_embeddings().weight.detach().clone()
     del hf
+    gc.collect()
     Wf = W.float()
     mu, sd = Wf.mean().item(), Wf.std().item()
     print(f"embedding {tuple(W.shape)} mu_E={mu:.6g} sigma_E={sd:.6g}", flush=True)
@@ -142,8 +144,17 @@ def main():
               max_model_len=4096, seed=0)
     sp = SamplingParams(temperature=0.0, max_tokens=a.max_new)
 
+    summary_path = f"{a.out}/{os.path.basename(a.model)}_{a.bench}_summary.json"
     summary = {}
+    if os.path.exists(summary_path):
+        with open(summary_path) as f:
+            summary = json.load(f).get("results", {})
     for seed in a.seeds:
+        tag = "baseline" if seed < 0 else f"rsp_L{a.L}_s{seed}"
+        jsonl_path = f"{a.out}/{os.path.basename(a.model)}_{a.bench}_{tag}.jsonl"
+        if a.skip_existing and os.path.exists(jsonl_path) and tag in summary:
+            print(f"{a.bench} {tag}: skipping (already exists)", flush=True)
+            continue
         prompts = []
         for i, h in enumerate(head):
             parts = [W[torch.tensor(h)]]
@@ -163,15 +174,14 @@ def main():
             n_ok += ok
             ntok += len(o.outputs[0].token_ids)
             recs.append({"gold": gold, "pred": pred, "ok": ok, "ntok": len(o.outputs[0].token_ids), "text": text})
-        tag = "baseline" if seed < 0 else f"rsp_L{a.L}_s{seed}"
         acc = 100 * n_ok / len(items)
         summary[tag] = {"acc": acc, "n": len(items), "secs": round(dt, 1), "gen_tokens": ntok}
         print(f"{a.bench} {tag}: acc {acc:.2f}% ({n_ok}/{len(items)}) {dt:.0f}s {ntok} tokens", flush=True)
-        with open(f"{a.out}/{os.path.basename(a.model)}_{a.bench}_{tag}.jsonl", "w") as f:
+        with open(jsonl_path, "w") as f:
             for r in recs:
                 f.write(json.dumps(r) + "\n")
-    with open(f"{a.out}/{os.path.basename(a.model)}_{a.bench}_summary.json", "w") as f:
-        json.dump({"args": vars(a), "mu_E": mu, "sigma_E": sd, "results": summary}, f, indent=1)
+        with open(summary_path, "w") as f:
+            json.dump({"args": vars(a), "mu_E": mu, "sigma_E": sd, "results": summary}, f, indent=1)
 
 
 if __name__ == "__main__":
