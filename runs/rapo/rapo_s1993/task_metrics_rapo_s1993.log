@@ -1,0 +1,10 @@
+{"task": 1, "last_acc": 92.3077, "average_acc": 92.3077, "last_acc_details": {"task1": 92.3077}, "forgetting_rate": null}
+{"task": 2, "last_acc": 91.3416, "average_acc": 91.8246, "last_acc_details": {"task1": 94.0966, "task2": 88.2114}, "forgetting_rate": 0.0}
+{"task": 3, "last_acc": 90.0277, "average_acc": 91.2257, "last_acc_details": {"task1": 94.6333, "task2": 91.6667, "task3": 85.5438}, "forgetting_rate": 0.0}
+{"task": 4, "last_acc": 90.252, "average_acc": 90.9822, "last_acc_details": {"task1": 93.381, "task2": 91.8699, "task3": 89.3899, "task4": 87.1753}, "forgetting_rate": 0.4174}
+{"task": 5, "last_acc": 90.7115, "average_acc": 90.9281, "last_acc_details": {"task1": 92.3077, "task2": 92.4797, "task3": 90.4509, "task4": 88.6364, "task5": 90.2439}, "forgetting_rate": 0.5814}
+{"task": 6, "last_acc": 90.19, "average_acc": 90.8051, "last_acc_details": {"task1": 90.8766, "task2": 92.4797, "task3": 89.9204, "task4": 88.7987, "task5": 91.0569, "task6": 88.1874}, "forgetting_rate": 0.8574}
+{"task": 7, "last_acc": 90.0942, "average_acc": 90.7035, "last_acc_details": {"task1": 90.8766, "task2": 90.6504, "task3": 89.3899, "task4": 88.1494, "task5": 91.5447, "task6": 89.4094, "task7": 90.8497}, "forgetting_rate": 1.2161}
+{"task": 8, "last_acc": 89.0373, "average_acc": 90.4952, "last_acc_details": {"task1": 90.6977, "task2": 89.4309, "task3": 87.2679, "task4": 87.6623, "task5": 90.7317, "task6": 89.8167, "task7": 91.1765, "task8": 86.1352}, "forgetting_rate": 1.731}
+{"task": 9, "last_acc": 88.1162, "average_acc": 90.2309, "last_acc_details": {"task1": 86.0465, "task2": 88.4146, "task3": 85.2785, "task4": 85.8766, "task5": 90.2439, "task6": 89.4094, "task7": 90.8497, "task8": 86.1352, "task9": 91.4378}, "forgetting_rate": 2.8477}
+{"task": 10, "last_acc": 86.6833, "average_acc": 89.8761, "last_acc_details": {"task1": 83.3631, "task2": 86.5854, "task3": 80.7692, "task4": 85.0649, "task5": 86.1789, "task6": 87.169, "task7": 89.5425, "task8": 85.6153, "task9": 90.9532, "task10": 92.1805}, "forgetting_rate": 4.5813}
