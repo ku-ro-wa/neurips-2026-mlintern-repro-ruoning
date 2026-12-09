@@ -105,11 +105,11 @@ Work that is running or half-done right now. Overwrite this at the end of each s
 For each item: the machine, what it is, its start time, its log path, its expected end, and the
 next action.
 
-- **In flight:** Nothing running (HF Jobs `rapo-s1993` **COMPLETED** rc0 in 2.753 h / **`$6.88`**; ~`$9.52` HF balance left — enough for `grpo-s1993` on `a100-large`! Local GPU idle; `lor vm list` empty; Lor balance **`$9.99`**; Colab ~196 CUs available).
+- **In flight:** HF Jobs `a100-large` (1×A100 80 GB, 142 GB RAM, `$2.50/h`) job `Ruo-ning/6b195f6c126924c4c852b89b` (`grpo-s1993`): full 10-task sequential **GRPO baseline seed `1993`** (`ARM=grpo SEED=1993 ROLLOUT_GPU_UTIL=0.50`, `--timeout 220m` = $9.17 cap < ~$9.52 HF balance). Started `2026-12-09T14:02Z` (22:02 UTC+8); expected end ~`16:45Z` (~00:45 UTC+8, ~`$7`). Auto-uploads to `Ruo-ning/rapo-repro-runs/grpo_s1993/`. Next action: verify startup + Task 1, then pull bundle, summarize paired `s1993` & 2-seed averages. (Local GPU idle; `lor vm list` empty; Lor balance **`$9.99`**; Colab ~196 CUs available.)
 - **Execution queue (2026-12-08/09):**
   1. ~~**B2 (`2605.11936`, Random Soft Prompts):**~~ **DONE & VERIFIED** (`runs/b2_results.md`; 1.5B local $0 + 7B Lor 1×H100 **$1.08**, 12m 14s).
   2. ~~**ADAS (`2606.10829`, Diffusion LLM Sampler):**~~ **DONE & VERIFIED** (`runs/adas_results.md`; all 4 benchmarks × 2 arms at `k=8`, `bs=1` on Lor 1×H200/H100, ~$22.60; HumanEval 6.10→16.46%, MBPP 6.60→25.60%, MATH500 2.40→17.80%, GSM8K 23.05→39.27% flex / 22.06→39.73% strict; NFE identically matched 64/64 and 32/32).
-  3. **RaPO (`2605.09640`, Continual GRPO VLM) — 3/6 full runs DONE (paired `s1990` + `rapo s1993`; `grpo s1993` ready for remaining ~$9.52 HF balance):**
+  3. **RaPO (`2605.09640`, Continual GRPO VLM) — 3/6 full runs DONE (paired `s1990` + `rapo s1993`), `grpo s1993` IN FLIGHT on HF Jobs `a100-large`:**
      - 2-task probe **PASSED** (`prep/logs/rapo/README.md`, `runs/rapo_probe/probe_summary.json`; ~$6.05).
      - Full 10-task **RaPO seed `1990` DONE** (`prep/logs/rapo/rapo_s1990/README.md`, `runs/rapo/rapo_s1990/summary_s1990.json`; 2h 45m, **$13.86**, VM deleted): Task 10 `last_acc` **84.18%** (paper 85.92 ± 1.82), `average_acc` **87.59%**, `forgetting_rate` **8.33%** (paper 4.69 ± 1.71). Mean response length grew 8× (76→605 tokens).
      - **GRPO seed `1990` attempt 1 partial (`prep/logs/rapo/grpo_s1990_partial_notes.md`, ~$22.35 after 4.5h expiry):** Tasks 1–8 captured before local CLI stalled 7.5h and VM `ed7e272f` expired; reached `86.04%` / `FR 6.96%` at T8 (`92.7` tokens).
@@ -220,6 +220,7 @@ next action.
 
 Newest first, one line each.
 
+- 2026-12-09: Launched full 10-task sequential **GRPO seed `1993`** on HF Jobs `a100-large` (`Ruo-ning/6b195f6c126924c4c852b89b`, `ARM=grpo SEED=1993 ROLLOUT_GPU_UTIL=0.50`, `--timeout 220m`, auto-uploading to `Ruo-ning/rapo-repro-runs/grpo_s1993/`).
 - 2026-12-09: Completed **RaPO seed `1993`** on HF Jobs `a100-large` (`Ruo-ning/6b192a586c8590431153b4fc`; 2h 40m run / 2.753h job, **`$6.88`**; `runs/rapo/rapo_s1993/summary_s1993.json`): Task 10 `last_acc` **86.68%**, `FR` **4.58%** (nails paper Table 1 `85.92 ± 1.82` / `4.69 ± 1.71`; concise 54–72 tok responses, zero clipping; 2-seed RaPO mean **85.43% / 6.46% FR**; ~`$9.52` HF balance left).
 - 2026-12-09: Prepped HF Jobs `a100-large` runner (`prep/rapo/hf_job_rapo.sh`) and launched full 10-task **RaPO seed `1993`** (`Ruo-ning/6b192a586c8590431153b4fc`, `ROLLOUT_GPU_UTIL=0.50`, `--timeout 6h`, auto-uploading to `Ruo-ning/rapo-repro-runs/rapo_s1993/`).
 - 2026-12-09: Completed RaPO (`2605.09640`) clean 10-task sequential GRPO baseline seed `1990` on Lor VM `91491e3f` (2h 37m run / 2.98h VM, **$14.62**, auto-deleted; balance **`$9.99`**; `runs/rapo/grpo_s1990/summary_s1990.json`): Task 10 `last_acc` **78.18%**, `FR` **14.62%** → paired **RaPO − GRPO = +6.00 pp `last_acc` / −6.29 pp `FR`** (paper +11.25 / −15.33 pp), supporting RaPO on seed `1990` while exposing high stochastic GRPO rollout variance vs. partial attempt 1 (`86.04%` vs `81.20%` at T8).
