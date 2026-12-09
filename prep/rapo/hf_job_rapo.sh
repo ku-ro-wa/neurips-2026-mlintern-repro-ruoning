@@ -24,7 +24,11 @@ HF_PREFIX="${HF_PREFIX:-${ARM}_s${SEED}}"
 UPLOAD_INTERVAL="${UPLOAD_INTERVAL:-300}"
 
 WORK_DIR="/root/rapo-work"
+RUN_OUT_DIR="$WORK_DIR/out/$ARM/inr/10task/seed$SEED"
 mkdir -p "$WORK_DIR/logs" "$WORK_DIR/out" "$WORK_DIR/raw"
+# Clear per-run telemetry from any prior run in the same runtime (keep venv/RaPO/raw cached).
+rm -f "$WORK_DIR/logs/timings.tsv" "$WORK_DIR/logs/vram.csv" "$WORK_DIR/logs/hostmem_used_mib.log" \
+  "$WORK_DIR/run_console.log" "$WORK_DIR/status_latest.txt"
 cd "$WORK_DIR"
 
 echo "=== HF Job RaPO launcher: ARM=$ARM SEED=$SEED MAX_TASKS=$RAPO_MAX_TASKS GPU_UTIL=$ROLLOUT_GPU_UTIL ==="
@@ -80,7 +84,7 @@ write_status() {
     echo "--- timings.tsv ---"
     cat "$WORK_DIR/logs/timings.tsv" 2>/dev/null || true
     echo "--- task_metrics (live) ---"
-    TM=$(find "$WORK_DIR/out" -name task_metrics.log 2>/dev/null | head -1 || true)
+    TM=$(find "$RUN_OUT_DIR" -name task_metrics.log 2>/dev/null | head -1 || true)
     [ -n "$TM" ] && cat "$TM" || echo "(none yet)"
     echo "--- console tail (25 lines) ---"
     tail -25 "$WORK_DIR/logs/${ARM}_inr_s${SEED}.log" 2>/dev/null || tail -25 "$WORK_DIR/run_console.log" 2>/dev/null || true
@@ -95,7 +99,7 @@ start_uploader() {
       write_status
       upload_file "$WORK_DIR/status_latest.txt" "$HF_PREFIX/status_latest.txt"
       upload_file "$WORK_DIR/logs/timings.tsv" "$HF_PREFIX/timings.tsv"
-      TM=$(find "$WORK_DIR/out" -name task_metrics.log 2>/dev/null | head -1 || true)
+      TM=$(find "$RUN_OUT_DIR" -name task_metrics.log 2>/dev/null | head -1 || true)
       [ -n "$TM" ] && upload_file "$TM" "$HF_PREFIX/task_metrics_live.log"
     done
   ) &
@@ -110,14 +114,14 @@ final_upload() {
   write_status
   upload_file "$WORK_DIR/status_latest.txt" "$HF_PREFIX/status_latest.txt"
   upload_file "$WORK_DIR/logs/timings.tsv" "$HF_PREFIX/timings.tsv"
-  TM=$(find "$WORK_DIR/out" -name task_metrics.log 2>/dev/null | head -1 || true)
+  TM=$(find "$RUN_OUT_DIR" -name task_metrics.log 2>/dev/null | head -1 || true)
   [ -n "$TM" ] && upload_file "$TM" "$HF_PREFIX/task_metrics_live.log"
-  for f in "$WORK_DIR"/logs/summary_*.json "$WORK_DIR"/logs/task_metrics_*.log; do
+  for f in "$WORK_DIR/logs/summary_${ARM}_s${SEED}.json" "$WORK_DIR/logs/task_metrics_${ARM}_s${SEED}.log"; do
     [ -f "$f" ] && upload_file "$f" "$HF_PREFIX/$(basename "$f")"
   done
   gzip -c "$WORK_DIR/logs/${ARM}_inr_s${SEED}.log" > "$WORK_DIR/logs/${ARM}_inr_s${SEED}.log.gz" 2>/dev/null || true
   rm -f "$WORK_DIR/logs/${ARM}_inr_s${SEED}.log" 2>/dev/null || true
-  tar -czf "$WORK_DIR/${HF_PREFIX}_bundle.tar.gz" -C "$WORK_DIR" logs out run_console.log status_latest.txt 2>/dev/null || true
+  tar -czf "$WORK_DIR/${HF_PREFIX}_bundle.tar.gz" -C "$WORK_DIR" logs "out/$ARM/inr/10task/seed$SEED" run_console.log status_latest.txt 2>/dev/null || true
   upload_file "$WORK_DIR/${HF_PREFIX}_bundle.tar.gz" "$HF_PREFIX/${HF_PREFIX}_bundle.tar.gz"
   date -u +"UTC end: %Y-%m-%dT%H:%M:%SZ (rc=$rc)"
   exit "$rc"
