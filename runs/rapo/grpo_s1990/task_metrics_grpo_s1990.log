@@ -1,0 +1,10 @@
+{"task": 1, "last_acc": 91.6168, "average_acc": 91.6168, "last_acc_details": {"task1": 91.6168}, "forgetting_rate": null}
+{"task": 2, "last_acc": 92.0524, "average_acc": 91.8346, "last_acc_details": {"task1": 94.2116, "task2": 90.3727}, "forgetting_rate": 0.0}
+{"task": 3, "last_acc": 91.8891, "average_acc": 91.8527, "last_acc_details": {"task1": 94.6108, "task2": 91.4596, "task3": 90.47}, "forgetting_rate": 0.0}
+{"task": 4, "last_acc": 90.9947, "average_acc": 91.6382, "last_acc_details": {"task1": 89.8204, "task2": 90.9938, "task3": 90.3394, "task4": 93.0451}, "forgetting_rate": 1.7956}
+{"task": 5, "last_acc": 88.5792, "average_acc": 91.0264, "last_acc_details": {"task1": 82.2355, "task2": 90.6832, "task3": 89.8172, "task4": 90.9774, "task5": 87.7756}, "forgetting_rate": 3.968}
+{"task": 6, "last_acc": 88.5747, "average_acc": 90.6178, "last_acc_details": {"task1": 81.4371, "task2": 90.0621, "task3": 89.0339, "task4": 89.4737, "task5": 90.1804, "task6": 90.2357}, "forgetting_rate": 3.9157}
+{"task": 7, "last_acc": 85.5041, "average_acc": 89.8873, "last_acc_details": {"task1": 63.2735, "task2": 84.9379, "task3": 88.2507, "task4": 87.594, "task5": 87.1743, "task6": 90.0673, "task7": 93.2787}, "forgetting_rate": 8.1173}
+{"task": 8, "last_acc": 81.1971, "average_acc": 88.801, "last_acc_details": {"task1": 54.8902, "task2": 78.1056, "task3": 81.9843, "task4": 82.5188, "task5": 83.1663, "task6": 88.7205, "task7": 92.9508, "task8": 83.3333}, "forgetting_rate": 11.5634}
+{"task": 9, "last_acc": 77.4807, "average_acc": 87.5432, "last_acc_details": {"task1": 51.497, "task2": 66.4596, "task3": 79.6345, "task4": 74.0602, "task5": 80.3607, "task6": 82.4916, "task7": 92.459, "task8": 82.646, "task9": 83.8765}, "forgetting_rate": 14.6256}
+{"task": 10, "last_acc": 78.1833, "average_acc": 86.6072, "last_acc_details": {"task1": 47.3054, "task2": 53.5714, "task3": 77.5457, "task4": 73.4962, "task5": 77.7555, "task6": 88.7205, "task7": 93.4426, "task8": 83.5052, "task9": 88.3362, "task10": 92.598}, "forgetting_rate": 14.623}
