@@ -74,4 +74,4 @@ python3 collect.py runs/ .
 - `collect.py` — Aggregates all 40 runs, runs Welch's t-tests, and checks falsification criteria.
 - `results.json` — Machine-readable paper vs. measured results and per-seed / per-checkpoint metrics.
 - `logs/` — All 50 scrubbed logs (48 queue logs incl. retried runs + humanoid timing & VRAM probes; tqdm `\r` redraws collapsed cleanly).
-- `requirements.lock` — Exact pinned Python environment *(to be exported from 3080 desktop venv)*.
+- `requirements.lock` — Exact pinned Python 3.11 environment exported from the 3080 reproduction venv.

@@ -66,4 +66,4 @@ python3 collect.py runs/ .
 - `collect.py` — Aggregates all 20 run JSONs, runs Welch's t-test, and checks all organizer falsification criteria.
 - `results.json` — Machine-readable paper vs. measured results and per-seed breakdown.
 - `logs/` — Full scrubbed training & evaluation logs for all 20 runs plus setup, 300-step smoke test, memory trace, and corpus SHA-256 manifest verification.
-- `requirements.lock` — Exact pinned Python environment *(to be exported from 3080 desktop venv)*.
+- `requirements.lock` — Exact pinned Python 3.11 environment exported from the 3080 reproduction venv.
