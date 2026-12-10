@@ -105,28 +105,32 @@ Work that is running or half-done right now. Overwrite this at the end of each s
 For each item: the machine, what it is, its start time, its log path, its expected end, and the
 next action.
 
-- **In flight:** Nothing running (HF Jobs `grpo-kl0-s1993` **COMPLETED** rc0 in 1.735 h / `$4.34`; ~`$0.52` HF balance left; Lor balance **`$9.99`**; Colab ~107 CUs left; local GPU idle). Next action: lock RaPO verdict + final 5-paper lineup, write remaining collect scripts, and build all 5 submission Spaces + mandatory build entry before **Dec 13 23:59 AoE**.
-- **Execution queue (2026-12-08/09):**
+- **In flight:** Nothing running (~`$0.52` HF balance left; Lor balance **`$9.99`**; Colab ~107 CUs left; local GPU idle). **Final 5-paper lineup LOCKED (2026-12-10):**
+  1. **RaPO (`2605.09640`)** — **`falsified`** (nuanced; 7 full 10-task runs + KL=0 diagnostic + upstream code audit; `runs/rapo/results.md`).
+  2. **B2 RSP (`2605.11936`)** — **`verified`** (clean-room reimplementation, 4/4 cells × 5 independent draws; `runs/b2_results.md`).
+  3. **ADAS (`2606.10829`)** — **`verified`** (4/4 benchmarks at exact `k=8, bs=1`, 1-line upstream fix + batch-equiv check; `runs/adas_results.md`).
+  4. **Truth Compression (`2603.11749`)** — **`verified`** (20/20 runs, 0 scope caveats).
+  5. **CFGRL (`2505.23458`)** — **`verified`** (40/40 runs across 2 OGBench mazes; optional fast `w=1` eval on saved checkpoints on 3080 desktop).
+  *(Dropped from final 5: Gambling `2509.22818`, KGO `2611.04760`, DP-LoRA `2510.01137`.)*
+- **Build entries plan ($0 compute, before Dec 13 23:59 AoE):**
+  1. **Best Falsification ($1k Lor) on RaPO:** falsification/diagnostic script (`prep/rapo/` + `grpo_cfg.json` + KL=0 run) + 7-run HF dataset (`Ruo-ning/rapo-repro-runs`) + upstream code audit.
+  2. **Second build entry on B2 RSP (Open Artifact +/or Interactive Explainer):** clean-room RSP code + full 24-run / 21,828-rollout HF dataset (upload per-problem `.jsonl`s from 3080 desktop `runs/b2_probe/` & `runs/b2_7b/`) + interactive truncation/rambling explorer Space (with user-written README section).
+- **Next action:** Write missing `collect.py` scripts (`spaces/truth/`, `spaces/cfgrl/`), scrub & assemble all 5 public HF Spaces + the 2 build entries + agent-trace HF datasets, and draft skeletons/prompts for user-written takeaways before **Dec 13 23:59 AoE**.
+- **Completed Lor/cloud execution log (2026-12-08–10):**
   1. ~~**B2 (`2605.11936`, Random Soft Prompts):**~~ **DONE & VERIFIED** (`runs/b2_results.md`; 1.5B local $0 + 7B Lor 1×H100 **$1.08**, 12m 14s).
   2. ~~**ADAS (`2606.10829`, Diffusion LLM Sampler):**~~ **DONE & VERIFIED** (`runs/adas_results.md`; all 4 benchmarks × 2 arms at `k=8`, `bs=1` on Lor 1×H200/H100, ~$22.60; HumanEval 6.10→16.46%, MBPP 6.60→25.60%, MATH500 2.40→17.80%, GSM8K 23.05→39.27% flex / 22.06→39.73% strict; NFE identically matched 64/64 and 32/32).
-  3. **RaPO (`2605.09640`, Continual GRPO VLM) — ALL 6/6 FULL 10-TASK RUNS DONE (`runs/rapo/results.md`):**
-     - **3-seed (`1990`, `1993`, `1996`) summary:**
-       - **RaPO:** `84.18%`, `86.68%`, `84.55%` → **`85.14 ± 1.35%` `last_acc`**, **`6.13 ± 1.96%` `FR`**, `88.57% avg_acc` (matches paper Table 1 `85.92 ± 1.82%` / `4.69 ± 1.71%` within 1 SD).
-       - **Sequential GRPO:** `78.18%`, `87.65%`, `81.12%` → **`82.32 ± 4.85%` `last_acc`**, **`10.69 ± 5.07%` `FR`**, `89.01% avg_acc` (**+7.65 pp higher** and **nearly half the forgetting** of paper Table 1 `74.67 ± 1.27%` / `20.02 ± 4.91%`).
-       - **Paired RaPO − GRPO:** **`+2.82 ± 3.52 pp` `last_acc`** ($t_2=1.39, p=0.30$; `+6.00`, `−0.97`, `+3.43`), **`−4.56 ± 3.63 pp` `FR`** ($t_2=-2.18, p=0.16$; `−6.29`, `−0.39`, `−7.01`), `−0.44 pp avg_acc` — ~4× smaller gap than paper's `+11.25 / −15.33 pp`.
-     - Per-run records: probe (`runs/rapo_probe/`), `s1990` on Lor H100/H200 (`runs/rapo/{rapo,grpo}_s1990/`, `$13.86` + `$14.62`, plus partial `$22.35`), `s1993` on HF Jobs `a100-large` (`runs/rapo/{rapo,grpo}_s1993/`, `$6.88` + `$4.66`), `s1996` on Colab A100 (`runs/rapo/{rapo,grpo}_s1996/`, `4.56h` + `2.21h` ≈ ~89 CUs).
-     - **KL-free diagnostic DONE (`runs/rapo/grpo_kl0_s1993/`, HF Jobs `a100-large`, 1.735 h / `$4.34`):** `GRPO (w/o KL Loss)` (`disable_kl=true use_kl_loss=false kl_coef=0.0`) on `s1993` still scored **`84.42%` `last_acc` / `9.74%` `FR`** (+10.79 pp above paper Table 8's `73.63 ± 1.73%` / `22.87 ± 4.37%`), ruling out frozen-pretrained KL as the cause of GRPO's non-collapse!
-  4. **Optional polish (if time allows before Dec 13):** overnight local 20-run K2VAE retrain (if KGO stays in the 5), CFGRL paired `w=1` vs `w=3` eval on saved checkpoints in `~/runs-work/`.
+  3. ~~**RaPO (`2605.09640`, Continual GRPO VLM):**~~ **DONE & FALSIFIED (nuanced)** (`runs/rapo/results.md`; 6/6 paired runs + KL=0 diagnostic + upstream code audit).
+  4. **Optional desktop polish (only if quick):** CFGRL paired `w=1` vs `w=3` eval on saved checkpoints in `~/runs-work/` on the 3080 desktop.
   - **Parked for post-Dec 13 / side project (if Lor credits remain):** Sensory (`2510.02425`) and AffectGPT-RL (`2605.06126`).
   - **Lor VM safety rules:** `lor vm` 1×H100 + 8 vCPU + 48 GiB RAM is **$4.52/h** (96 GiB RAM is **$4.91/h**). Always set `--expires-at` (≥3.5h per RaPO seed), delete immediately after downloading, and run jobs >45 min **detached (`setsid nohup`)** because `lor vm exec` has a ~60-min server stream timeout. Never use `pgrep -f` watchers.
 
 ## Current state
 
-- **2026-12-10 RaPO (`2605.09640`) full 3-seed + KL-free diagnostic COMPILED (`prep/rapo/collect.py` → `runs/rapo/{results.md,summary_all.json}`; verdict pending user sign-off):**
-  - **3-seed (`1990`, `1993`, `1996`) RaPO:** `85.14 ± 1.35%` `last_acc`, `6.13 ± 1.96%` `FR`, `88.57 ± 1.18%` `avg_acc` (matches paper Table 1 `85.92 ± 1.82%` / `4.69 ± 1.71%` within 1 SD).
-  - **3-seed Sequential GRPO (w/ KL `2e-3`):** `82.32 ± 4.85%` `last_acc`, `10.69 ± 5.07%` `FR`, `89.01 ± 2.11%` `avg_acc` (**+7.65 pp above** Table 1 `74.67 ± 1.27%`, nearly half the forgetting of `20.02 ± 4.91%`; leads RaPO on 3-seed mean across Tasks 1–8).
-  - **Paired RaPO − GRPO:** `+2.82 ± 3.52 pp` `last_acc` ($t_2=1.39, p=0.30$; GRPO wins `s1993` `87.65%` vs `86.68%`), `−4.56 ± 3.63 pp` `FR` ($t_2=-2.17, p=0.16$), `−0.44 ± 1.32 pp` `avg_acc` ($p=0.62$) — ~4× smaller than Table 1's `+11.25 / −15.33 pp`.
-  - **KL-free diagnostic (`s1993`, `disable_kl=true use_kl_loss=false kl_coef=0.0`):** `84.42%` `last_acc`, `9.74%` `FR` (+10.79 pp above Table 8's `73.63 ± 1.73%` / `22.87%`), ruling out frozen-pretrained KL as the reason GRPO doesn't collapse.
+- **2026-12-10 Final 5-paper lineup + RaPO nuanced `falsified` verdict LOCKED (`prep/rapo/collect.py` → `runs/rapo/{results.md,summary_all.json}`):**
+  - **Locked 5:** RaPO (`2605.09640`, `falsified`), B2 RSP (`2605.11936`, `verified`), ADAS (`2606.10829`, `verified`), Truth Compression (`2603.11749`, `verified`), CFGRL (`2505.23458`, `verified`). Dropped: Gambling, KGO, DP-LoRA.
+  - **Planned build entries (2):** Best Falsification on RaPO + Open Artifact / Interactive Explainer on B2 RSP (note: B2 `.jsonl` rollouts live on 3080 desktop in `runs/b2_probe/` & `runs/b2_7b/`).
+  - **RaPO 3-seed (`1990`, `1993`, `1996`) summary:** RaPO `85.14 ± 1.35%` `last_acc` / `6.13 ± 1.96%` `FR` (matches Table 1 `85.92 ± 1.82` / `4.69 ± 1.71`) vs. Sequential GRPO `82.32 ± 4.85%` / `10.69 ± 5.07%` `FR` (+7.65 pp above Table 1 `74.67 ± 1.27` / `20.02%`); paired RaPO − GRPO `+2.82 ± 3.52 pp` ($t_2=1.39, p=0.30$; GRPO wins `s1993` `87.65%` vs `86.68%` & leads T1–T8 / `average_acc` `89.01%` vs `88.57%`), `FR` `−4.56 ± 3.63 pp` ($p=0.16$); KL-free `s1993` still scored `84.42%` / `9.74%` `FR` (+10.79 pp above Table 8 `73.63%`).
+  - **RaPO upstream code & log audit (`LMMMEng/RaPO@b6f76fe`):** (1) `dp_actor.py:287` confirms `NUM_GPUS=1` vs `4` is mathematically equivalent (`global_batch_size=64`, `lr=1e-6` constant, `24` steps/task); (2) repo ships no GRPO/SFT/L2/EWC/LwF baseline scripts and `image_cls_cil_rapo.py` is a persistent-worker rewrite; (3) CTAN bug in `_rapo_components.py:266-275` overwrites `ema_std` with single-batch `last_batch_reward_std` at every task ≥ 2, triggering undocumented `guard_abs_max=5.0` fallback to vanilla GRPO `14×` (`s1993`) and `34×` (`s1996`); (4) on `grpo_kl0_s1993`, T1/T3/T4 plummeted at T8–T9 then jumped back up `+13.8 / +12.9 / +10.4 pp` at T10 with zero replay, pointing to reversible prompt-recency/output drift under `--prompt_seen_labels` + `T=0.6` eval.
 - **2026-12-09 ADAS full reproduction DONE (`runs/adas_results.md`; Lor balance: $50.10 with RaPO s1990 in flight):**
   - **ADAS (`2606.10829` Diffusion LLM Sampler) = VERIFIED** (`GSAI-ML/LLaDA-8B-Base`, `k=8`, `temperature=0`, `generation_batch_size=1`, `yusufsahin99/ADAS` @ `ba936d2` + documented 1-line fix `eval_llada.py:479` `gamma=self.gamma` → `dbes_gamma=self.gamma`; `prep/adas/{run_adas_h100.sh,run_gsm8k_adas_h100.sh,check_batch_equiv.py,collect.py}`):
     - HumanEval (N=164, NFE 64/64): **6.10% → 16.46%** (+10.37 pp; paper Table 19: 5.49 → 20.12%).
@@ -226,6 +230,7 @@ next action.
 
 Newest first, one line each.
 
+- 2026-12-10: Locked final 5-paper lineup (**RaPO, B2 RSP, ADAS, Truth Compression, CFGRL**; dropped Gambling, KGO, DP-LoRA), RaPO's nuanced **`falsified`** verdict (audited `LMMMEng/RaPO@b6f76fe`: 1-GPU vs 4-GPU math equivalent, no baseline scripts / persistent-worker rewrite, CTAN task-boundary reseed bug + guard-rail fallbacks, reversible T1–T4 bounceback on `grpo_kl0_s1993`; regenerated `runs/rapo/{results.md,summary_all.json}`), and 2 build entries (**Best Falsification on RaPO** + **Open Artifact / Interactive Explainer on B2 RSP**).
 - 2026-12-10: Compiled all 7 RaPO/GRPO runs via `prep/rapo/collect.py` into `runs/rapo/{summary_all.json,results.md}` (including Tasks 1–10 3-seed trajectory showing GRPO ahead of RaPO through Tasks 1–8 and paired $t_2$ tests); verdict & 5-paper lineup lock deferred to next session.
 - 2026-12-10: Completed **`GRPO (w/o KL Loss)` diagnostic on `s1993`** (`Ruo-ning/6b1a1f1c27757469b9716859`, 1.735 h / `$4.34`, ~`$0.52` HF left; `runs/rapo/grpo_kl0_s1993/`): scored **`84.42%` `last_acc` / `9.74%` `FR`** (+10.79 pp above Table 8's `73.63 ± 1.73%` / `22.87%`), ruling out frozen-pretrained KL as the reason sequential GRPO refuses to collapse in the authors' codebase.
 - 2026-12-10: Launched `GRPO (w/o KL Loss)` diagnostic on `s1993` (`Ruo-ning/6b1a1f1c27757469b9716859` on HF Jobs `a100-large`, `disable_kl=true use_kl_loss=false kl_coef=0.0`, `--timeout 115m`, uploading to `Ruo-ning/rapo-repro-runs/grpo_kl0_s1993/`) to test whether frozen-pretrained KL accounts for GRPO's +7.65 pp lift over Table 1.

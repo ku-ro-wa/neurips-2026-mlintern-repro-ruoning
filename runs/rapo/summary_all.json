@@ -278,5 +278,12 @@
     "rapo_lower_fr_all_3_seeds": true,
     "rapo_higher_last_acc_all_3_seeds": false
   },
-  "verdict_status": "PENDING_USER_SIGN_OFF"
+  "verdict": "falsified",
+  "verdict_note": "Nuanced falsification of Table 1's headline claim (+11.25 pp last_acc / -15.33 pp FR over sequential GRPO): RaPO reproduces Table 1 within 1 SD (85.14 \u00b1 1.35% / 6.13 \u00b1 1.96% FR), but vanilla sequential GRPO under the unmodified released codebase does not collapse (82.32 \u00b1 4.85% / 10.69 \u00b1 5.07% FR, +7.65 pp above Table 1; and 84.42% / 9.74% FR even with KL completely disabled vs Table 8's 73.63%). The paired RaPO - GRPO gap shrinks ~4x to +2.82 \u00b1 3.52 pp (t_2=1.39, p=0.30, within 1 SD of 0), reverses on s1993 (-0.97 pp), and disappears on average_acc (-0.44 pp). RaPO shows lower run-to-run variance and directionally lower FR on 3/3 seeds (-4.56 \u00b1 3.63 pp, p=0.16), which we disclose alongside upstream code-audit findings (missing GRPO baseline script / persistent-worker rewrite, CTAN task-boundary reseed bug + guard-rail fallbacks, and reversible T1-T4 accuracy bounceback on grpo_kl0_s1993).",
+  "code_audit_findings": {
+    "num_gpus_math_equivalent": "dp_actor.py:287 scales microbatch loss by world_size / total_response_tokens, canceling FSDP averaging; global_batch_size=64, ppo_epochs=1, lr=1e-6 (constant), 24 steps/task are identical on 1 vs 4 GPUs.",
+    "missing_baseline_scripts": "LMMMEng/RaPO@b6f76fe ships no train_grpo.sh or SFT/L2/EWC/LwF scripts; image_cls_cil_rapo.py is a refactored persistent-worker rewrite.",
+    "ctan_reseed_bug": "_rapo_components.py:267-275 overwrites accumulated ema_std with single-batch last_batch_reward_std at the start of every task >= 2, triggering undocumented guard_abs_max=5.0 fallback to vanilla GRPO 14x (s1993) and 34x (s1996).",
+    "reversible_late_task_drops": "On grpo_kl0_s1993 without replay, T1/T3/T4 dropped at T8-T9 (T1 77.6->58.5%) then recovered at T10 (+13.8 / +12.9 / +10.4 pp, overall 79.27->84.42%), indicating reversible prompt-recency/output drift rather than irreversible erasure."
+  }
 }

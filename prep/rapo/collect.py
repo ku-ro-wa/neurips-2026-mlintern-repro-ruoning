@@ -131,7 +131,24 @@ def main() -> None:
             "rapo_lower_fr_all_3_seeds": all(rapo[s]["final"]["forgetting_rate"] < grpo[s]["final"]["forgetting_rate"] for s in SEEDS),
             "rapo_higher_last_acc_all_3_seeds": all(rapo[s]["final"]["last_acc"] > grpo[s]["final"]["last_acc"] for s in SEEDS),
         },
-        "verdict_status": "PENDING_USER_SIGN_OFF",
+        "verdict": "falsified",
+        "verdict_note": (
+            "Nuanced falsification of Table 1's headline claim (+11.25 pp last_acc / -15.33 pp FR over sequential GRPO): "
+            "RaPO reproduces Table 1 within 1 SD (85.14 ± 1.35% / 6.13 ± 1.96% FR), but vanilla sequential GRPO under the "
+            "unmodified released codebase does not collapse (82.32 ± 4.85% / 10.69 ± 5.07% FR, +7.65 pp above Table 1; "
+            "and 84.42% / 9.74% FR even with KL completely disabled vs Table 8's 73.63%). The paired RaPO - GRPO gap "
+            "shrinks ~4x to +2.82 ± 3.52 pp (t_2=1.39, p=0.30, within 1 SD of 0), reverses on s1993 (-0.97 pp), and "
+            "disappears on average_acc (-0.44 pp). RaPO shows lower run-to-run variance and directionally lower FR on 3/3 "
+            "seeds (-4.56 ± 3.63 pp, p=0.16), which we disclose alongside upstream code-audit findings (missing GRPO "
+            "baseline script / persistent-worker rewrite, CTAN task-boundary reseed bug + guard-rail fallbacks, and "
+            "reversible T1-T4 accuracy bounceback on grpo_kl0_s1993)."
+        ),
+        "code_audit_findings": {
+            "num_gpus_math_equivalent": "dp_actor.py:287 scales microbatch loss by world_size / total_response_tokens, canceling FSDP averaging; global_batch_size=64, ppo_epochs=1, lr=1e-6 (constant), 24 steps/task are identical on 1 vs 4 GPUs.",
+            "missing_baseline_scripts": "LMMMEng/RaPO@b6f76fe ships no train_grpo.sh or SFT/L2/EWC/LwF scripts; image_cls_cil_rapo.py is a refactored persistent-worker rewrite.",
+            "ctan_reseed_bug": "_rapo_components.py:267-275 overwrites accumulated ema_std with single-batch last_batch_reward_std at the start of every task >= 2, triggering undocumented guard_abs_max=5.0 fallback to vanilla GRPO 14x (s1993) and 34x (s1996).",
+            "reversible_late_task_drops": "On grpo_kl0_s1993 without replay, T1/T3/T4 dropped at T8-T9 (T1 77.6->58.5%) then recovered at T10 (+13.8 / +12.9 / +10.4 pp, overall 79.27->84.42%), indicating reversible prompt-recency/output drift rather than irreversible erasure.",
+        },
     }
 
     (root / "summary_all.json").write_text(json.dumps(compiled, indent=2) + "\n")
@@ -148,7 +165,7 @@ def main() -> None:
         "- **Code:** `LMMMEng/RaPO@b6f76fe` (unmodified upstream code; sequential GRPO arm disables CTAN, retention reward, and anchor ref via `prep/rapo/grpo_cfg.json`, keeping `algorithm.kl_coef=2e-3` against frozen pretrained `Qwen2-VL-2B-Instruct`, matching `main.tex` §3 and `scripts/img_cls/inr/train_10task.sh`).",
         "- **Class-order seeds:** `1990`, `1993`, `1996` (exact upstream `CLASS_ORDER_SEEDS`).",
         "- **Disclosed deviations:** `NUM_GPUS=1` (upstream script defaults to 4; identical `global_batch_size=8`, `rollout_batch_size=8`, `n=8`, `24` steps/task), `gpu_memory_utilization=0.55` (`s1990`) / `0.50` (`s1993`, `s1996`), `--save_task_ckpt none`, 4 dependency pins (`xgrammar==0.1.17`, `pyarrow==20.0.0`, `omegaconf==2.3.0`, `setuptools<80`).",
-        "- **Verdict status:** **Pending user sign-off** (candidates: `falsified` or `inconclusive`; see checks below).",
+        "- **Verdict:** **`falsified`** *(nuanced — locked by user 2026-12-10; see checks & upstream code audit below)*.",
         "",
         "## 1. Main 3-Seed Paired Results (Task 10, 200 classes)",
         "",
@@ -208,8 +225,16 @@ def main() -> None:
         f"- **Sequential GRPO refuses to collapse:** Our 3-seed GRPO (`82.32 ± 4.85%`, `FR 10.69 ± 5.07%`) is **+{la['grpo']['mean'] - PAPER['table1_grpo']['last_acc']:.2f} pp** above Table 1 (`74.67 ± 1.27%`) with nearly half the forgetting (`10.69%` vs `20.02%`), and outperforms RaPO through Tasks 1–8 on average (`average_acc`: `89.01%` vs `88.57%`).",
         f"- **Shrunk, non-significant RaPO − GRPO gap:** Paired `last_acc` gap is `{la['paired_rapo_minus_grpo']['mean']:+.2f} ± {la['paired_rapo_minus_grpo']['sample_sd']:.2f} pp` ($p = {la['paired_rapo_minus_grpo']['p_two_sided']:.2f}$; `exceeds_1sd = {compiled['checks']['paired_last_acc_gap_exceeds_1sd']}`, `wins_all_3_seeds = {compiled['checks']['rapo_higher_last_acc_all_3_seeds']}`), ~4× smaller than Table 1's `+11.25 pp`.",
         "- **High same-seed RL rollout variance:** On identical seed `1990`, our expired partial GRPO attempt 1 (`prep/logs/rapo/grpo_s1990_partial_notes.md`) held `86.04%` (`FR 6.96%`, `92.7` tok) through Task 8, while clean rerun 2 dropped to `81.20%` (`FR 11.56%`, `185–253` tok) at T8 and `78.18%` at T10.",
+        "- **Nuanced scope note:** RaPO does exhibit lower seed-to-seed variance (`±1.35%` vs `±4.85%`) and directionally lower forgetting on 3/3 seeds (`-4.56 ± 3.63 pp`, $p = 0.16$), so we do not claim RaPO has zero stabilizing effect; rather, Table 1's claimed catastrophic GRPO collapse (`74.67%` / `20.02%` FR) and large `+11.25 pp` gap fail to reproduce under the released codebase.",
         "",
-        "## 5. Run Inventory & Compute Cost",
+        "## 5. Upstream Code & Log Audit (`LMMMEng/RaPO@b6f76fe`)",
+        "",
+        "1. **`NUM_GPUS=1` vs. `4` is mathematically equivalent:** `verl/workers/fsdp_workers.py:141-151` and `verl/workers/actor/dp_actor.py:229-295` keep `global_batch_size=64` rollouts/step, `ppo_epochs=1`, `lr=1e-6` (constant), and `24` steps/task identical; `dp_actor.py:287` multiplies micro-batch loss by `world_size / total_response_tokens`, canceling FSDP gradient averaging.",
+        "2. **Missing baseline scripts & persistent-worker refactor:** The repo ships only RaPO launch scripts (`image_cls_cil.py` exits as a library module; no `train_grpo.sh` or SFT/L2/EWC/LwF scripts), and `image_cls_cil_rapo.py:5-19` notes it is a persistent-worker rewrite of the original checkpoint-reloading code.",
+        "3. **CTAN task-boundary reseed bug (`_rapo_components.py:266-275`):** Although `main.tex` claims CTAN carries a persistent cross-task EMA $\\hat{\\sigma}$ across task boundaries, `EMAAdvNormalizer.__init__` overwrites `ema_std` at the start of every task $\\ge 2$ with `last_batch_reward_std` (one 8-prompt batch). In `ema_online_stats.json` this causes erratic swings (`0.43 -> 0.11 -> 0.32 -> 0.12` on `s1996`) and triggers an undocumented `guard_abs_max=5.0` fallback to vanilla GRPO (`14` times on `s1993`, `34` times on `s1996`).",
+        "4. **Late-task drops are reversible, not permanent erasure:** On `grpo_kl0_s1993`, Task 1 fell `77.6% -> 58.5%` at T8–T9 (`79.27%` overall) and then jumped **back up `+13.8 pp` to `72.3%`** at T10 (`T3 +12.9 pp`, `T4 +10.4 pp`, overall `84.42%`) with zero replay — pointing to noisy label-recency/output drift under the growing 200-class `--prompt_seen_labels` prompt and stochastic `temperature=0.6` validation.",
+        "",
+        "## 6. Run Inventory & Compute Cost",
         "- **Lor 1×H100/H200:** 2-task probe (`$6.05`, `runs/rapo_probe/`), `rapo s1990` (`2.825 h / $13.86`), `grpo s1990` partial (`4.5 h / $22.35`, expired), `grpo s1990` clean (`2.980 h / $14.62`).",
         "- **HF Jobs `a100-large` ($2.50/h):** `rapo s1993` (`2.753 h / $6.88`), `grpo s1993` (`1.864 h / $4.66`), `grpo_kl0 s1993` (`1.735 h / $4.34`) → `$15.88` total.",
         "- **Colab A100-80GB (~13.1 CU/h):** `rapo s1996` (`4.558 h / ~59.7 CUs`), `grpo s1996` (`2.213 h / ~29.0 CUs`) → `~88.7 CUs` total.",
