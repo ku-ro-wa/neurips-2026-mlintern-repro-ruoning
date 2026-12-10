@@ -73,7 +73,7 @@ def main():
         "- Organizer falsification criterion: improvement < ~5 pp on any of the 4 cells, or gain disappears when averaged over independent RSP draws.",
         f"- Result: **VERIFIED** (all 4 cells gain +10.8 to +17.9 pp across 5 independent draws; all cells ≥ 5 pp: `{all_gains_ok}`).",
         "- Mechanism note: in all 4 cells, RSP sharply cuts 3,072-token rambling/truncation under the mismatched ChatML template (e.g., 1.5B GSM8K 620/1319 → ~107/1319; 7B GSM8K 233/1319 → ~71/1319; 7B MATH-500 92/500 → ~19/500).",
-        "- Disclosed differences: clean-room reimplementation (no official code released) using vLLM 0.34.0 `prompt_embeds` and `math_verify` symbolic grading. GSM8K baseline & RSP sit ~1.7–3.1 pp above paper (likely last-number fallback extraction), while GSM8K 7B gain (+17.45 pp) closely matches the paper (+17.58 pp).",
+        "- Disclosed differences: independent vLLM 0.34.0 `prompt_embeds` clean-room reimplementation + `math_verify` symbolic grading (official HF `transformers` repo: `heejunkim00/RSP`). GSM8K baseline & RSP sit ~1.7–3.1 pp above paper (likely last-number fallback extraction), while GSM8K 7B gain (+17.45 pp) closely matches the paper (+17.58 pp).",
     ]
 
     out_md = "\n".join(lines) + "\n"

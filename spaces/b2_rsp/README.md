@@ -5,7 +5,7 @@ colorFrom: purple
 colorTo: pink
 sdk: static
 pinned: false
-short_description: Clean-room reimplementation (no official code) + 4-cell 5-seed reproduction & interactive explainer for arXiv 2605.11936
+short_description: Independent vLLM clean-room reimplementation + 4-cell 5-seed reproduction & interactive explainer for arXiv 2605.11936
 tags:
   - neurips-2026
   - reproduction
@@ -18,7 +18,7 @@ tags:
 
 - **Paper:** *From Noise to Diversity: Random Embedding Injection in LLM Reasoning* ([arXiv:2605.11936](https://arxiv.org/abs/2605.11936))
 - **Claim source:** Table 2 (base `Qwen2.5-Math-{1.5B, 7B}` with mismatched ChatML template + suffix Random Soft Prompts `L=20`, fresh Gaussian draw per rollout from input-embedding `N(μ_E, σ_E^2)`, greedy decoding, max 3,072 new tokens)
-- **Official code:** **None released** — this is a **clean-room reimplementation** (`rsp_probe.py`) written directly from the paper's appendix using vLLM `0.34.0` `prompt_embeds` and `math_verify` symbolic grading.
+- **Implementation:** **Independent clean-room vLLM reimplementation** (`rsp_probe.py`, written directly from the paper's appendix using vLLM `0.34.0` `prompt_embeds` and `math_verify` symbolic grading; the authors' official HuggingFace `transformers` repo [`heejunkim00/RSP`](https://github.com/heejunkim00/RSP) was not linked in the claim metadata at experiment time and uses the same `qwen25-math-cot` ChatML template, `L=20`, `--suffix_position before_im_end`, and greedy `max_tokens=3072` settings).
 - **Verdict:** **`VERIFIED`**
 - **Award entries:**
   - **Open Artifact:** Standalone clean-room RSP implementation (`rsp_probe.py`) + public 24-run / 21,828-rollout dataset ([`Ruo-ning/b2-rsp-repro-runs`](https://huggingface.co/datasets/Ruo-ning/b2-rsp-repro-runs)).
@@ -42,7 +42,7 @@ Every cell evaluates the baseline (`seed=-1`, no RSP) plus **5 independent rando
 - **Organizer falsification criterion:** Improvement `< ~5 pp` on any of the 4 cells, or gain disappears when averaged over independent RSP draws.
 - **Result (`VERIFIED`):** Every cell gains **+10.78 to +17.92 pp** across 5 independent draws (zero seed cherry-picking).
 - **Mechanism uncovered in our rollouts:** Under the mismatched ChatML template, base `Qwen2.5-Math` frequently gets stuck in repetitive generation loops until hitting the 3,072-token cap (`47%` of `1.5B` GSM8K and `42%` of `1.5B` MATH-500 problems!). Appending 20 random Gaussian embeddings (`L=20`) slashes 3,072-token truncations by **67%–83%** across all 4 cells, allowing the model to finish and emit `\boxed{...}`.
-- **Disclosed differences:** Clean-room reimplementation (no official repo) using vLLM `0.34.0` `prompt_embeds` and `math_verify` symbolic grading. GSM8K absolute accuracies sit ~1.7–3.1 pp above the paper (likely last-number fallback extraction), while the `7B` GSM8K gain (`+17.45 pp`) matches the paper (`+17.58 pp`) closely.
+- **Disclosed differences:** Independent vLLM `0.34.0` `prompt_embeds` reimplementation (`rsp_probe.py`) + `math_verify` symbolic grading (vs. the official HuggingFace `transformers` pipeline in [`heejunkim00/RSP`](https://github.com/heejunkim00/RSP), which redraws RSP per batch whereas ours draws a fresh RSP per problem). GSM8K absolute accuracies sit ~1.7–3.1 pp above the paper (likely last-number fallback extraction), while the `7B` GSM8K gain (`+17.45 pp`) matches the paper (`+17.58 pp`) closely.
 
 ## Why I Built This Explainer (Author Note)
 

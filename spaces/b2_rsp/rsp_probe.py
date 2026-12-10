@@ -4,7 +4,7 @@
 # ///
 """Cheap probe of arXiv 2605.11936 (Random Soft Prompts), base Qwen2.5-Math + ChatML, suffix RSP.
 
-No official code. Reimplemented from the paper's appendix:
+Independent clean-room vLLM reimplementation from the paper's appendix (official HF repo: https://github.com/heejunkim00/RSP):
 - prompt (ChatML, base model = format mismatch):
   <|im_start|>system\nPlease reason step by step, and put your final answer within \\boxed{}.<|im_end|>\n
   <|im_start|>user\n{question}[RSP: L embeddings]<|im_end|>\n<|im_start|>assistant\n
