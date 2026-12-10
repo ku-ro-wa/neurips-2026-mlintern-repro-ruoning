@@ -122,6 +122,11 @@ next action.
 
 ## Current state
 
+- **2026-12-10 RaPO (`2605.09640`) full 3-seed + KL-free diagnostic COMPILED (`prep/rapo/collect.py` → `runs/rapo/{results.md,summary_all.json}`; verdict pending user sign-off):**
+  - **3-seed (`1990`, `1993`, `1996`) RaPO:** `85.14 ± 1.35%` `last_acc`, `6.13 ± 1.96%` `FR`, `88.57 ± 1.18%` `avg_acc` (matches paper Table 1 `85.92 ± 1.82%` / `4.69 ± 1.71%` within 1 SD).
+  - **3-seed Sequential GRPO (w/ KL `2e-3`):** `82.32 ± 4.85%` `last_acc`, `10.69 ± 5.07%` `FR`, `89.01 ± 2.11%` `avg_acc` (**+7.65 pp above** Table 1 `74.67 ± 1.27%`, nearly half the forgetting of `20.02 ± 4.91%`; leads RaPO on 3-seed mean across Tasks 1–8).
+  - **Paired RaPO − GRPO:** `+2.82 ± 3.52 pp` `last_acc` ($t_2=1.39, p=0.30$; GRPO wins `s1993` `87.65%` vs `86.68%`), `−4.56 ± 3.63 pp` `FR` ($t_2=-2.17, p=0.16$), `−0.44 ± 1.32 pp` `avg_acc` ($p=0.62$) — ~4× smaller than Table 1's `+11.25 / −15.33 pp`.
+  - **KL-free diagnostic (`s1993`, `disable_kl=true use_kl_loss=false kl_coef=0.0`):** `84.42%` `last_acc`, `9.74%` `FR` (+10.79 pp above Table 8's `73.63 ± 1.73%` / `22.87%`), ruling out frozen-pretrained KL as the reason GRPO doesn't collapse.
 - **2026-12-09 ADAS full reproduction DONE (`runs/adas_results.md`; Lor balance: $50.10 with RaPO s1990 in flight):**
   - **ADAS (`2606.10829` Diffusion LLM Sampler) = VERIFIED** (`GSAI-ML/LLaDA-8B-Base`, `k=8`, `temperature=0`, `generation_batch_size=1`, `yusufsahin99/ADAS` @ `ba936d2` + documented 1-line fix `eval_llada.py:479` `gamma=self.gamma` → `dbes_gamma=self.gamma`; `prep/adas/{run_adas_h100.sh,run_gsm8k_adas_h100.sh,check_batch_equiv.py,collect.py}`):
     - HumanEval (N=164, NFE 64/64): **6.10% → 16.46%** (+10.37 pp; paper Table 19: 5.49 → 20.12%).
@@ -221,6 +226,7 @@ next action.
 
 Newest first, one line each.
 
+- 2026-12-10: Compiled all 7 RaPO/GRPO runs via `prep/rapo/collect.py` into `runs/rapo/{summary_all.json,results.md}` (including Tasks 1–10 3-seed trajectory showing GRPO ahead of RaPO through Tasks 1–8 and paired $t_2$ tests); verdict & 5-paper lineup lock deferred to next session.
 - 2026-12-10: Completed **`GRPO (w/o KL Loss)` diagnostic on `s1993`** (`Ruo-ning/6b1a1f1c27757469b9716859`, 1.735 h / `$4.34`, ~`$0.52` HF left; `runs/rapo/grpo_kl0_s1993/`): scored **`84.42%` `last_acc` / `9.74%` `FR`** (+10.79 pp above Table 8's `73.63 ± 1.73%` / `22.87%`), ruling out frozen-pretrained KL as the reason sequential GRPO refuses to collapse in the authors' codebase.
 - 2026-12-10: Launched `GRPO (w/o KL Loss)` diagnostic on `s1993` (`Ruo-ning/6b1a1f1c27757469b9716859` on HF Jobs `a100-large`, `disable_kl=true use_kl_loss=false kl_coef=0.0`, `--timeout 115m`, uploading to `Ruo-ning/rapo-repro-runs/grpo_kl0_s1993/`) to test whether frozen-pretrained KL accounts for GRPO's +7.65 pp lift over Table 1.
 - 2026-12-10: Completed **RaPO & GRPO seed `1996`** on Colab A100-80GB (`4.56h` + `2.21h`, ~89 CUs, auto-unassigned; `runs/rapo/results.md`), finishing all **6/6** ImageNet-R 10-task runs: **RaPO `85.14 ± 1.35%` (`FR 6.13 ± 1.96%`)** matches Table 1 (`85.92 / 4.69`), while **sequential GRPO `82.32 ± 4.85%` (`FR 10.69 ± 5.07%`)** is **+7.65 pp above** Table 1 (`74.67 / 20.02`), shrinking paired RaPO − GRPO to **`+2.82 ± 3.52 pp` `last_acc`** ($p=0.30$) / **`−4.56 ± 3.63 pp` `FR`** ($p=0.16$) and `−0.44 pp avg_acc`.
