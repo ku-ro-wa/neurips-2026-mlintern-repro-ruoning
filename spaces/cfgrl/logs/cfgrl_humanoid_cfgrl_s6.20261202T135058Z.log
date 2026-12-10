@@ -1,0 +1,44 @@
+# job: cfgrl_humanoid_cfgrl_s6
+# cmd: bash spaces/cfgrl/run.sh humanoidmaze-medium cfgrl 6
+# start: 2026-12-02T13:50:58Z
+NVIDIA GeForce RTX 3080, 621.40, 1823 MiB
+upstream 14bd57b53bea27a3951687387520f11fbbe44abb
+Reusing complete training checkpoints in /home/user/runs-work/cfgrl/humanoidmaze-medium/cfgrl/seed6/cfgrl/claim/sd006_20261202_202010/; restarting evaluation
+Restored from /home/user/runs-work/cfgrl/humanoidmaze-medium/cfgrl/seed6/cfgrl/claim/sd006_20261202_202010//params_800000.pkl
+100%|██████████| 50/50 [07:04<00:00,  8.48s/it]
+epoch 800000 task1: success 0.380
+100%|██████████| 50/50 [06:54<00:00,  8.29s/it]
+epoch 800000 task2: success 0.400
+100%|██████████| 50/50 [07:29<00:00,  9.00s/it]
+epoch 800000 task3: success 0.100
+100%|██████████| 50/50 [07:46<00:00,  9.33s/it]
+epoch 800000 task4: success 0.000
+100%|██████████| 50/50 [07:37<00:00,  9.15s/it]
+epoch 800000 task5: success 0.120
+epoch 800000 overall success 0.2000 (2214s)
+Restored from /home/user/runs-work/cfgrl/humanoidmaze-medium/cfgrl/seed6/cfgrl/claim/sd006_20261202_202010//params_900000.pkl
+100%|██████████| 50/50 [07:07<00:00,  8.54s/it]
+epoch 900000 task1: success 0.180
+100%|██████████| 50/50 [07:07<00:00,  8.55s/it]
+epoch 900000 task2: success 0.220
+100%|██████████| 50/50 [07:31<00:00,  9.04s/it]
+epoch 900000 task3: success 0.100
+100%|██████████| 50/50 [07:48<00:00,  9.38s/it]
+epoch 900000 task4: success 0.000
+100%|██████████| 50/50 [07:38<00:00,  9.17s/it]
+epoch 900000 task5: success 0.080
+epoch 900000 overall success 0.1160 (2235s)
+Restored from /home/user/runs-work/cfgrl/humanoidmaze-medium/cfgrl/seed6/cfgrl/claim/sd006_20261202_202010//params_1000000.pkl
+100%|██████████| 50/50 [07:37<00:00,  9.15s/it]
+epoch 1000000 task1: success 0.200
+100%|██████████| 50/50 [07:03<00:00,  8.47s/it]
+epoch 1000000 task2: success 0.300
+100%|██████████| 50/50 [07:57<00:00,  9.55s/it]
+epoch 1000000 task3: success 0.100
+100%|██████████| 50/50 [08:01<00:00,  9.62s/it]
+epoch 1000000 task4: success 0.000
+100%|██████████| 50/50 [07:39<00:00,  9.18s/it]
+epoch 1000000 task5: success 0.200
+epoch 1000000 overall success 0.1600 (2299s)
+final success (mean of 3 checkpoints): 0.1587
+# exit: 0  elapsed: 6767s  end: 2026-12-02T15:43:45Z

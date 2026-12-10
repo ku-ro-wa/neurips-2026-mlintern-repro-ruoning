@@ -1,0 +1,9 @@
+# job: cfgrl_pointmaze_gcbc_s4
+# cmd: bash spaces/cfgrl/run.sh pointmaze-giant gcbc 4
+# start: 2026-12-01T14:34:04Z
+NVIDIA GeForce RTX 3080, 621.40, 1633 MiB
+upstream 14bd57b53bea27a3951687387520f11fbbe44abb
+I1201 22:34:08.515937 127334964217664 ctypesloader.py:70] Failed to load library ( 'libOpenGL.so.0' ): libOpenGL.so.0: cannot open shared object file: No such file or directory
+I1201 22:34:08.518344 127334964217664 acceleratesupport.py:24] No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'
+I1201 22:34:08.531661 127334964217664 ctypesloader.py:70] Failed to load library ( 'libOpenGL.so.0' ): libOpenGL.so.0: cannot open shared object file: No such file or directory
+ 31%|███       | 307061/1000000 [10:50<24:34, 469.96it/s]

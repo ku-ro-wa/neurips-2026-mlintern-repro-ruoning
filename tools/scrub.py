@@ -36,12 +36,18 @@ def personal_terms():
     return sorted((x for x in t if len(x) >= 3), key=len, reverse=True)  # longest first: paths before names
 
 
+HOME_OK = {"runner", "user", "ubuntu", "app", "root", "jovyan", "vscode", "codespace", "me", "username", "you"}
+
 GENERIC = [
     (re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"), "<email>"),
     (re.compile(r"\bhf_[A-Za-z0-9]{20,}"), "<hf_token>"),
-    (re.compile(r"\bsk-(?:ant-)?[A-Za-z0-9_-]{20,}"), "<api_key>"),
-    (re.compile(r"\bgh[pousr]_[A-Za-z0-9]{30,}"), "<gh_token>"),
+    (re.compile(r"\bsk-(?:proj-|ant-)?[A-Za-z0-9_-]{20,}"), "<api_key>"),
+    (re.compile(r"\b(?:gh[pousr]|github_pat)_[A-Za-z0-9_]{30,}"), "<gh_token>"),
+    (re.compile(r"\bAKIA[0-9A-Z]{16}\b"), "<aws_key>"),
+    (re.compile(r"\bAIza[0-9A-Za-z_-]{35}\b"), "<google_key>"),
     (re.compile(r"\bDESKTOP-[A-Z0-9]{5,}\b"), "<host>"),
+    (re.compile(r"/mnt/c/Users/([A-Za-z0-9._-]{2,})/"), lambda m: m.group(0) if m.group(1).lower() in HOME_OK else "/mnt/c/Users/user/"),
+    (re.compile(r"(?:/Users|/home)/([A-Za-z0-9._-]{2,})/"), lambda m: m.group(0) if m.group(1).lower() in HOME_OK else "/home/user/"),
 ]
 
 
@@ -58,8 +64,17 @@ def build():
 def scrub(text, subs):
     n = 0
     for rx, rep in subs:
-        text, k = rx.subn(rep, text)
-        n += k
+        if callable(rep):
+            def _wrap(m, fn=rep):
+                nonlocal n
+                r = fn(m)
+                if r != m.group(0):
+                    n += 1
+                return r
+            text = rx.sub(_wrap, text)
+        else:
+            text, k = rx.subn(rep, text)
+            n += k
     return text, n
 
 

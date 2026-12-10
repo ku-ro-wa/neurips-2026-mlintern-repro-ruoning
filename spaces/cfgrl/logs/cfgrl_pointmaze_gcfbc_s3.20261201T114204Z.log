@@ -1,0 +1,57 @@
+# job: cfgrl_pointmaze_gcfbc_s3
+# cmd: bash spaces/cfgrl/run.sh pointmaze-giant gcfbc 3
+# start: 2026-12-01T11:42:04Z
+NVIDIA GeForce RTX 3080, 621.40, 976 MiB
+upstream 14bd57b53bea27a3951687387520f11fbbe44abb
+I1201 19:42:06.617334 126778039084864 ctypesloader.py:70] Failed to load library ( 'libOpenGL.so.0' ): libOpenGL.so.0: cannot open shared object file: No such file or directory
+I1201 19:42:06.618647 126778039084864 acceleratesupport.py:24] No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'
+I1201 19:42:06.627365 126778039084864 ctypesloader.py:70] Failed to load library ( 'libOpenGL.so.0' ): libOpenGL.so.0: cannot open shared object file: No such file or directory
+100%|██████████| 1000000/1000000 [36:03<00:00, 462.31it/s]
+Saved to /home/user/runs-work/cfgrl/pointmaze-giant/gcfbc/seed3/cfgrl/claim/sd003_20261201_194206/params_100000.pkl
+Saved to /home/user/runs-work/cfgrl/pointmaze-giant/gcfbc/seed3/cfgrl/claim/sd003_20261201_194206/params_200000.pkl
+Saved to /home/user/runs-work/cfgrl/pointmaze-giant/gcfbc/seed3/cfgrl/claim/sd003_20261201_194206/params_300000.pkl
+Saved to /home/user/runs-work/cfgrl/pointmaze-giant/gcfbc/seed3/cfgrl/claim/sd003_20261201_194206/params_400000.pkl
+Saved to /home/user/runs-work/cfgrl/pointmaze-giant/gcfbc/seed3/cfgrl/claim/sd003_20261201_194206/params_500000.pkl
+Saved to /home/user/runs-work/cfgrl/pointmaze-giant/gcfbc/seed3/cfgrl/claim/sd003_20261201_194206/params_600000.pkl
+Saved to /home/user/runs-work/cfgrl/pointmaze-giant/gcfbc/seed3/cfgrl/claim/sd003_20261201_194206/params_700000.pkl
+Saved to /home/user/runs-work/cfgrl/pointmaze-giant/gcfbc/seed3/cfgrl/claim/sd003_20261201_194206/params_800000.pkl
+Saved to /home/user/runs-work/cfgrl/pointmaze-giant/gcfbc/seed3/cfgrl/claim/sd003_20261201_194206/params_900000.pkl
+Saved to /home/user/runs-work/cfgrl/pointmaze-giant/gcfbc/seed3/cfgrl/claim/sd003_20261201_194206/params_1000000.pkl
+Restored from /home/user/runs-work/cfgrl/pointmaze-giant/gcfbc/seed3/cfgrl/claim/sd003_20261201_194206//params_800000.pkl
+100%|██████████| 50/50 [03:21<00:00,  4.03s/it]
+epoch 800000 task1: success 0.000
+100%|██████████| 50/50 [03:19<00:00,  3.99s/it]
+epoch 800000 task2: success 0.000
+100%|██████████| 50/50 [03:17<00:00,  3.95s/it]
+epoch 800000 task3: success 0.000
+100%|██████████| 50/50 [03:18<00:00,  3.96s/it]
+epoch 800000 task4: success 0.000
+100%|██████████| 50/50 [03:12<00:00,  3.85s/it]
+epoch 800000 task5: success 0.140
+epoch 800000 overall success 0.0280 (989s)
+Restored from /home/user/runs-work/cfgrl/pointmaze-giant/gcfbc/seed3/cfgrl/claim/sd003_20261201_194206//params_900000.pkl
+100%|██████████| 50/50 [03:18<00:00,  3.98s/it]
+epoch 900000 task1: success 0.000
+100%|██████████| 50/50 [03:19<00:00,  3.99s/it]
+epoch 900000 task2: success 0.000
+100%|██████████| 50/50 [03:10<00:00,  3.82s/it]
+epoch 900000 task3: success 0.240
+100%|██████████| 50/50 [03:19<00:00,  3.99s/it]
+epoch 900000 task4: success 0.000
+100%|██████████| 50/50 [03:16<00:00,  3.92s/it]
+epoch 900000 task5: success 0.080
+epoch 900000 overall success 0.0640 (985s)
+Restored from /home/user/runs-work/cfgrl/pointmaze-giant/gcfbc/seed3/cfgrl/claim/sd003_20261201_194206//params_1000000.pkl
+100%|██████████| 50/50 [03:20<00:00,  4.01s/it]
+epoch 1000000 task1: success 0.000
+100%|██████████| 50/50 [03:18<00:00,  3.97s/it]
+epoch 1000000 task2: success 0.000
+100%|██████████| 50/50 [03:17<00:00,  3.95s/it]
+epoch 1000000 task3: success 0.080
+100%|██████████| 50/50 [03:19<00:00,  3.98s/it]
+epoch 1000000 task4: success 0.000
+100%|██████████| 50/50 [03:16<00:00,  3.93s/it]
+epoch 1000000 task5: success 0.140
+epoch 1000000 overall success 0.0440 (992s)
+final success (mean of 3 checkpoints): 0.0453
+# exit: 0  elapsed: 5140s  end: 2026-12-01T13:07:44Z

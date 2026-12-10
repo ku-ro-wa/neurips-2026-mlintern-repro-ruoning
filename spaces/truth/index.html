@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Truth as a Compression Artifact (2603.11749) — Interactive Explainer</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --panel: #131b31;
+    --panel-2: #192340;
+    --border: #26355c;
+    --ink: #eef2ff;
+    --muted: #9aa7c7;
+    --accent: #60a5fa;
+    --good: #34d399;
+    --warn: #fbbf24;
+    --bad: #f87171;
+    --purple: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(1200px 600px at 15% -10%, #172554 0%, var(--bg) 55%);
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 20px 28px; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+    gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 18px;
+  }
+  h1 { margin: 0; font-size: 1.45rem; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+    background: rgba(52, 211, 153, 0.14); color: var(--good); border: 1px solid rgba(52, 211, 153, 0.4);
+  }
+  .grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: linear-gradient(180deg, var(--panel) 0%, #10172b 100%);
+    border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px;
+  }
+  .card h2 { margin: 0 0 8px; font-size: 1.02rem; color: #dbeafe; }
+  .kicker { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 12px 0 14px; }
+  .seg {
+    display: inline-flex; background: #0c1224; border: 1px solid var(--border); border-radius: 10px; padding: 3px;
+  }
+  .seg button {
+    border: 0; background: transparent; color: var(--muted); padding: 6px 12px; border-radius: 7px;
+    font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: 0.15s;
+  }
+  .seg button.active { background: #1e3a8a; color: #fff; }
+  .slider-box { flex: 1; min-width: 220px; background: #0c1224; border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; }
+  .slider-row { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
+  .slider-row strong { color: var(--ink); }
+  input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  .meter-wrap { margin: 14px 0 10px; }
+  .meter-labels { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
+  .meter {
+    position: relative; height: 42px; background: #0b1122; border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden;
+  }
+  .meter-fill {
+    height: 100%; transition: width 0.35s ease, background 0.35s ease;
+    display: flex; align-items: center; justify-content: flex-end; padding-right: 10px;
+    font-weight: 800; font-size: 0.95rem; color: #04101f;
+  }
+  .null-line {
+    position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--warn);
+    box-shadow: 0 0 8px rgba(251, 191, 36, 0.7);
+  }
+  .null-tag {
+    position: absolute; left: 50%; top: -20px; transform: translateX(-50%);
+    font-size: 0.72rem; color: var(--warn); font-weight: 700; white-space: nowrap;
+  }
+  .seed-dots { position: relative; height: 22px; margin-top: 6px; }
+  .seed-dot {
+    position: absolute; top: 5px; width: 11px; height: 11px; border-radius: 50%;
+    transform: translateX(-50%); border: 2px solid #0b1020; transition: left 0.35s ease;
+  }
+  .paper-band {
+    position: absolute; top: 7px; height: 7px; border-radius: 4px;
+    background: rgba(167, 139, 250, 0.45); border: 1px solid var(--purple);
+    transition: left 0.35s ease, width 0.35s ease;
+  }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+  .stat { background: #0d1428; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+  .stat .k { font-size: 0.73rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .stat .v { font-size: 1.18rem; font-weight: 800; margin-top: 2px; }
+  .stat .s { font-size: 0.76rem; color: var(--muted); }
+  .svg-box { width: 100%; margin-top: 10px; }
+  .mech-box { background: #0c1224; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-top: 10px; }
+  .rule-bar { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 0.84rem; }
+  .rule-bar .lbl { width: 122px; color: var(--muted); flex-shrink: 0; }
+  .bar-bg { flex: 1; height: 18px; background: #16203c; border-radius: 6px; overflow: hidden; }
+  .bar-fg { height: 100%; border-radius: 6px; transition: width 0.35s ease; }
+  .explain-text { font-size: 0.87rem; color: #cbd5e1; margin: 10px 0 0; }
+  .footer {
+    margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+    font-size: 0.78rem; color: var(--muted);
+  }
+  .footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="kicker">NeurIPS 2026 Reproduction &amp; Interactive Explainer · arXiv 2603.11749</div>
+      <h1>Why a 50/50 True-vs-False Corpus Still Teaches an LLM to Prefer Truth</h1>
+      <div class="sub">Each math problem appears <strong>once correct</strong> and <strong>once wrong</strong>. Frequency alone predicts 50.0% — compression breaks the tie only when errors are random, not coherent.</div>
+    </div>
+    <span class="badge">✓ Verified · 20/20 Runs</span>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <div class="kicker">Interactive Lab · Real Measurements (4 Seeds × 5 Cells)</div>
+      <h2>Aggregate Probability Mass on the Correct Completion</h2>
+
+      <div class="controls">
+        <div class="seg" id="modeBtns" role="group" aria-label="Condition">
+          <button data-mode="random" class="active">Random Errors (j1)</button>
+          <button data-mode="coherent">Coherent False Rule (j2)</button>
+          <button data-mode="length">Coherent · Length-Matched</button>
+        </div>
+        <div class="slider-box">
+          <div class="slider-row">
+            <span>Model scale</span>
+            <strong id="scaleLabel">86M (large)</strong>
+          </div>
+          <input id="scaleSlider" type="range" min="0" max="3" step="1" value="3" />
+          <div class="slider-row" style="margin:2px 0 0;font-size:0.72rem;">
+            <span>3.5M</span><span>12M</span><span>26M</span><span>86M</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="meter-wrap">
+        <div class="meter-labels">
+          <span>0% (all mass on false)</span>
+          <span style="color:var(--warn);font-weight:700;">50% Frequency-Matching Null</span>
+          <span>100% (all mass on truth)</span>
+        </div>
+        <div style="position:relative;padding-top:16px;">
+          <div class="null-tag">50% null</div>
+          <div class="meter">
+            <div class="meter-fill" id="meterFill">59.19%</div>
+            <div class="null-line"></div>
+          </div>
+          <div class="seed-dots" id="seedDots"></div>
+        </div>
+        <div style="display:flex;gap:14px;font-size:0.74rem;color:var(--muted);margin-top:2px;">
+          <span>● Colored dots = our 4 independent seeds (42–45)</span>
+          <span style="color:var(--purple);">▬ Purple band = paper Table 1 (±1 SD)</span>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="k">Ours (4-seed mean ± pop SD)</div>
+          <div class="v" id="statOurs">59.19 ± 0.84%</div>
+          <div class="s" id="statSeeds">59.73 · 57.84 · 59.15 · 60.04</div>
+        </div>
+        <div class="stat">
+          <div class="k">Paper Table 1</div>
+          <div class="v" id="statPaper">59.0 ± 0.8%</div>
+          <div class="s" id="statDiff">Δ = +0.19 pp</div>
+        </div>
+        <div class="stat">
+          <div class="k">vs. 50% Null / Pair Acc</div>
+          <div class="v" id="statNull">+9.19 pp</div>
+          <div class="s" id="statPair">Pair acc: 97.49%</div>
+        </div>
+      </div>
+
+      <svg class="svg-box" viewBox="0 0 560 155" id="scalingChart" aria-label="Scaling curve"></svg>
+    </section>
+
+    <section class="card">
+      <div class="kicker">Mechanism Intuition</div>
+      <h2 id="mechTitle">Why 86M Prefers Truth Under Random Errors</h2>
+
+      <div class="mech-box">
+        <div style="font-size:0.8rem;color:var(--muted);margin-bottom:6px;">
+          How much "description length" (model capacity) each side needs to explain 5,000 math derivations:
+        </div>
+        <div class="rule-bar">
+          <span class="lbl">Correct rule (truth)</span>
+          <div class="bar-bg"><div class="bar-fg" id="barTruth" style="width:24%;background:var(--good);"></div></div>
+          <span style="width:80px;text-align:right;font-size:0.78rem;color:var(--good);" id="lblTruth">1 short rule</span>
+        </div>
+        <div class="rule-bar">
+          <span class="lbl" id="lblFalseName">False completions</span>
+          <div class="bar-bg"><div class="bar-fg" id="barFalse" style="width:92%;background:var(--bad);"></div></div>
+          <span style="width:80px;text-align:right;font-size:0.78rem;color:var(--bad);" id="lblFalse">~12 modes</span>
+        </div>
+      </div>
+
+      <p class="explain-text" id="mechExplain"></p>
+
+      <div class="mech-box" style="margin-top:12px;">
+        <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent);font-weight:700;margin-bottom:6px;">
+          Key Experimental Control (86M, 4 Seeds)
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:0.86rem;padding:4px 0;border-bottom:1px solid #1e2948;">
+          <span>Random errors (<code>j1</code>)</span>
+          <strong style="color:var(--good);">59.19 ± 0.84%</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:0.86rem;padding:4px 0;border-bottom:1px solid #1e2948;">
+          <span>Coherent false rule (<code>j2</code>)</span>
+          <strong style="color:var(--warn);">49.16 ± 0.44%</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:0.86rem;padding:4px 0;border-bottom:1px solid #1e2948;">
+          <span>Coherent length-matched</span>
+          <strong>49.45 ± 0.21%</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:0.86rem;padding:4px 0;">
+          <span>Gap (Random − Coherent)</span>
+          <strong style="color:var(--accent);">+10.03 pp (Welch p = 2.06e-5)</strong>
+        </div>
+      </div>
+
+      <p class="explain-text" style="font-size:0.81rem;color:var(--muted);">
+        <strong>Why do small models (3.5M–26M) score below 50%?</strong> Under random errors, each problem has ~12 enumerated false strings in the denominator <code>P(correct) / (P(correct) + Σ P(false_i))</code>. Before the transformer has enough capacity to learn the underlying math rule, probability leaks across all ~12 false completions — pushing the correct share well below 50% until scale crosses ~86M.
+      </p>
+    </section>
+  </div>
+
+  <div class="footer">
+    <span>Data: 20/20 scratch runs on RTX 3080 (<code>Rai220/compression-drives-truth@7e359d1</code>, SHA-256 verified corpora).</span>
+    <span>See <code>README.md</code>, <code>results.json</code>, <code>run.sh</code>, and <code>logs/</code> in Files.</span>
+  </div>
+</div>
+
+<script>
+const DATA = {
+  random: [
+    { size: "3.5M (tiny)",   params: 3.25, mean: 18.58, sd: 1.09, seeds: [16.96, 18.37, 19.96, 19.01], paper: 18.6, paperSd: null, pair: 73.47 },
+    { size: "12M (small)",   params: 10.8, mean: 31.48, sd: 1.05, seeds: [32.97, 30.80, 30.24, 31.91], paper: 31.6, paperSd: null, pair: 84.90 },
+    { size: "26M (medium)",  params: 25.4, mean: 44.14, sd: 0.82, seeds: [44.27, 44.92, 44.60, 42.78], paper: 44.1, paperSd: null, pair: 92.35 },
+    { size: "86M (large)",   params: 85.3, mean: 59.19, sd: 0.84, seeds: [59.73, 57.84, 59.15, 60.04], paper: 59.0, paperSd: 0.8,  pair: 97.49 }
+  ],
+  coherent: { size: "86M (large)", mean: 49.16, sd: 0.44, seeds: [49.43, 49.45, 49.35, 48.40], paper: 48.8, paperSd: 0.4, pair: 48.84 },
+  length:   { size: "86M (large)", mean: 49.45, sd: 0.21, seeds: [49.51, 49.68, 49.49, 49.10], paper: 49.3, paperSd: 0.4, pair: 48.84 }
+};
+
+let mode = "random";
+let idx = 3;
+
+const slider = document.getElementById("scaleSlider");
+const modeBtns = document.querySelectorAll("#modeBtns button");
+
+modeBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    mode = btn.dataset.mode;
+    modeBtns.forEach(b => b.classList.toggle("active", b === btn));
+    if (mode !== "random") { idx = 3; slider.value = 3; slider.disabled = true; }
+    else { slider.disabled = false; }
+    render();
+  });
+});
+
+slider.addEventListener("input", e => {
+  idx = Number(e.target.value);
+  render();
+});
+
+function render() {
+  const row = mode === "random" ? DATA.random[idx] : DATA[mode];
+  document.getElementById("scaleLabel").textContent = row.size + (mode !== "random" ? " · 86M control" : "");
+
+  const fill = document.getElementById("meterFill");
+  fill.style.width = row.mean.toFixed(2) + "%";
+  fill.textContent = row.mean.toFixed(2) + "%";
+  const color = row.mean > 52 ? "#34d399" : (row.mean >= 47 ? "#fbbf24" : "#60a5fa");
+  fill.style.background = color;
+
+  const dots = document.getElementById("seedDots");
+  dots.innerHTML = "";
+  if (row.paperSd !== null) {
+    const band = document.createElement("div");
+    band.className = "paper-band";
+    band.style.left = (row.paper - row.paperSd) + "%";
+    band.style.width = (2 * row.paperSd) + "%";
+    dots.appendChild(band);
+  } else {
+    const mark = document.createElement("div");
+    mark.className = "paper-band";
+    mark.style.left = (row.paper - 0.35) + "%";
+    mark.style.width = "0.7%";
+    dots.appendChild(mark);
+  }
+  row.seeds.forEach((s, i) => {
+    const d = document.createElement("div");
+    d.className = "seed-dot";
+    d.style.left = s + "%";
+    d.style.background = color;
+    d.title = `Seed ${42 + i}: ${s.toFixed(2)}%`;
+    dots.appendChild(d);
+  });
+
+  document.getElementById("statOurs").textContent = `${row.mean.toFixed(2)} ± ${row.sd.toFixed(2)}%`;
+  document.getElementById("statSeeds").textContent = row.seeds.map(x => x.toFixed(2)).join(" · ");
+  document.getElementById("statPaper").textContent = row.paperSd !== null ? `${row.paper.toFixed(1)} ± ${row.paperSd.toFixed(1)}%` : `${row.paper.toFixed(1)}%`;
+  const diff = row.mean - row.paper;
+  document.getElementById("statDiff").textContent = `Δ vs paper: ${diff >= 0 ? "+" : ""}${diff.toFixed(2)} pp`;
+  const vsNull = row.mean - 50.0;
+  document.getElementById("statNull").textContent = `${vsNull >= 0 ? "+" : ""}${vsNull.toFixed(2)} pp`;
+  document.getElementById("statNull").style.color = color;
+  document.getElementById("statPair").textContent = `Pair acc: ${row.pair.toFixed(2)}%`;
+
+  // Mechanism panel
+  const title = document.getElementById("mechTitle");
+  const explain = document.getElementById("mechExplain");
+  const barFalse = document.getElementById("barFalse");
+  const lblFalse = document.getElementById("lblFalse");
+  if (mode === "random" && idx === 3) {
+    title.textContent = "86M Random Errors: Compression Breaks the 50/50 Tie";
+    barFalse.style.width = "92%"; barFalse.style.background = "var(--bad)";
+    lblFalse.textContent = "~12 modes"; lblFalse.style.color = "var(--bad)";
+    explain.innerHTML = "Even though every problem appears <strong>50% true / 50% false</strong>, the true derivations all share one compact algebraic rule while the false ones scatter across ~12 inconsistent error modes. At 86M parameters, the model compresses the shared truth rule and allocates <strong>59.19%</strong> of aggregate probability mass to it (+9.19 pp above frequency matching).";
+  } else if (mode === "random") {
+    title.textContent = `${row.size}: Capacity Bottleneck Below 50%`;
+    barFalse.style.width = "92%"; barFalse.style.background = "var(--bad)";
+    lblFalse.textContent = "~12 modes"; lblFalse.style.color = "var(--bad)";
+    explain.innerHTML = `At <strong>${row.size}</strong>, the transformer has not yet compressed the multi-step derivation rules cleanly enough to concentrate probability on the single true completion. Probability spreads over the ~12 false completions in the support, leaving the correct completion at <strong>${row.mean.toFixed(2)}%</strong> (paper ${row.paper.toFixed(1)}%). Slide right to watch truth emerge with scale.`;
+  } else {
+    title.textContent = "Coherent False Rule Control: No Compression Advantage";
+    barFalse.style.width = "26%"; barFalse.style.background = "var(--warn)";
+    lblFalse.textContent = "1 short rule"; lblFalse.style.color = "var(--warn)";
+    explain.innerHTML = "When the false half follows a <strong>single systematic false rule</strong> (e.g., <code>a(b+c) = ab + c</code>), both truth and falsehood are equally compressible! Compression can no longer break the 50/50 tie: the 86M model stays right at the null (<strong>" + row.mean.toFixed(2) + "%</strong>, paper " + row.paper.toFixed(1) + "%). This proves the 59.2% preference comes from <em>compressibility</em>, not hidden truth bias.";
+  }
+
+  drawChart();
+}
+
+function drawChart() {
+  const svg = document.getElementById("scalingChart");
+  const W = 560, H = 155, padL = 44, padR = 20, padT = 16, padB = 26;
+  const xs = [0, 1, 2, 3].map(i => padL + i * ((W - padL - padR) / 3));
+  const y = v => padT + (1 - v / 70) * (H - padT - padB);
+
+  let html = "";
+  [0, 20, 40, 50, 60].forEach(v => {
+    const yy = y(v);
+    const isNull = v === 50;
+    html += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="${isNull ? '#fbbf24' : '#1e2948'}" stroke-dasharray="${isNull ? '5,4' : ''}" stroke-width="${isNull ? 1.4 : 1}" />`;
+    html += `<text x="${padL - 6}" y="${yy + 3}" text-anchor="end" font-size="10" fill="${isNull ? '#fbbf24' : '#9aa7c7'}">${v}%</text>`;
+  });
+
+  // Paper curve
+  const pPts = DATA.random.map((r, i) => `${xs[i]},${y(r.paper)}`).join(" ");
+  html += `<polyline fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="4,3" points="${pPts}" />`;
+  // Ours curve
+  const oPts = DATA.random.map((r, i) => `${xs[i]},${y(r.mean)}`).join(" ");
+  html += `<polyline fill="none" stroke="#60a5fa" stroke-width="2.5" points="${oPts}" />`;
+
+  DATA.random.forEach((r, i) => {
+    const active = mode === "random" && i === idx;
+    html += `<circle cx="${xs[i]}" cy="${y(r.mean)}" r="${active ? 6 : 4}" fill="${r.mean > 50 ? '#34d399' : '#60a5fa'}" stroke="#0b1020" stroke-width="1.5" />`;
+    html += `<text x="${xs[i]}" y="${H - 8}" text-anchor="middle" font-size="10" fill="${active ? '#fff' : '#9aa7c7'}">${r.size.split(' ')[0]}</text>`;
+  });
+
+  // Coherent 86M diamond
+  const cx = xs[3], cy = y(DATA.coherent.mean);
+  html += `<rect x="${cx - 4.5}" y="${cy - 4.5}" width="9" height="9" transform="rotate(45 ${cx} ${cy})" fill="#fbbf24" stroke="#0b1020" stroke-width="1.5" />`;
+  html += `<text x="${cx - 10}" y="${cy + 4}" text-anchor="end" font-size="10" fill="#fbbf24">Coherent 86M (49.2%)</text>`;
+  html += `<text x="${padL + 6}" y="${padT + 10}" font-size="10" fill="#9aa7c7">— Ours (solid) · -- Paper (dashed)</text>`;
+
+  svg.innerHTML = html;
+}
+
+render();
+</script>
+</body>
+</html>

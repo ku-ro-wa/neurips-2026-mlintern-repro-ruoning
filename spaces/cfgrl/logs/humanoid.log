@@ -1,0 +1,20 @@
+I1126 03:40:54.435845 130622233618240 ctypesloader.py:70] Failed to load library ( 'libOpenGL.so.0' ): libOpenGL.so.0: cannot open shared object file: No such file or directory
+I1126 03:40:54.440881 130622233618240 acceleratesupport.py:24] No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'
+I1126 03:40:54.460718 130622233618240 ctypesloader.py:70] Failed to load library ( 'libOpenGL.so.0' ): libOpenGL.so.0: cannot open shared object file: No such file or directory
+Downloading dataset from: https://rail.eecs.berkeley.edu/datasets/ogbench/humanoidmaze-medium-navigate-v0.npz
+humanoidmaze-medium-navigate-v0.npz: 100%|██████████| 1.00G/1.00G [03:19<00:00, 5.38MB/s]
+Downloading dataset from: https://rail.eecs.berkeley.edu/datasets/ogbench/humanoidmaze-medium-navigate-v0-val.npz
+humanoidmaze-medium-navigate-v0-val.npz: 100%|██████████| 102M/102M [01:20<00:00, 1.34MB/s]
+100%|█████████▉| 19983/20000 [00:56<00:00, 335.70it/s]
+  0%|          | 0/1 [00:00<?, ?it/s][A
+
+  0%|          | 0/3 [00:00<?, ?it/s][A[A
+
+100%|█████████▉| 19983/20000 [01:11<00:00, 335.70it/s]
+
+ 67%|██████▋   | 2/3 [00:23<00:11, 11.89s/it][A[A
+
+100%|██████████| 3/3 [00:34<00:00, 11.50s/it]
+
+100%|██████████| 1/1 [00:34<00:00, 34.50s/it]
+100%|██████████| 20000/20000 [01:30<00:00, 219.85it/s]

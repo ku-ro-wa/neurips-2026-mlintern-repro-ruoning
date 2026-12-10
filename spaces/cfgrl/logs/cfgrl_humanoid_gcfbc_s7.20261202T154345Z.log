@@ -1,0 +1,57 @@
+# job: cfgrl_humanoid_gcfbc_s7
+# cmd: bash spaces/cfgrl/run.sh humanoidmaze-medium gcfbc 7
+# start: 2026-12-02T15:43:46Z
+NVIDIA GeForce RTX 3080, 621.40, 2051 MiB
+upstream 14bd57b53bea27a3951687387520f11fbbe44abb
+I1202 23:43:49.176521 124148015040320 ctypesloader.py:70] Failed to load library ( 'libOpenGL.so.0' ): libOpenGL.so.0: cannot open shared object file: No such file or directory
+I1202 23:43:49.178136 124148015040320 acceleratesupport.py:24] No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'
+I1202 23:43:49.187076 124148015040320 ctypesloader.py:70] Failed to load library ( 'libOpenGL.so.0' ): libOpenGL.so.0: cannot open shared object file: No such file or directory
+100%|██████████| 1000000/1000000 [49:39<00:00, 335.68it/s]
+Saved to /home/user/runs-work/cfgrl/humanoidmaze-medium/gcfbc/seed7/cfgrl/claim/sd007_20261202_234349/params_100000.pkl
+Saved to /home/user/runs-work/cfgrl/humanoidmaze-medium/gcfbc/seed7/cfgrl/claim/sd007_20261202_234349/params_200000.pkl
+Saved to /home/user/runs-work/cfgrl/humanoidmaze-medium/gcfbc/seed7/cfgrl/claim/sd007_20261202_234349/params_300000.pkl
+Saved to /home/user/runs-work/cfgrl/humanoidmaze-medium/gcfbc/seed7/cfgrl/claim/sd007_20261202_234349/params_400000.pkl
+Saved to /home/user/runs-work/cfgrl/humanoidmaze-medium/gcfbc/seed7/cfgrl/claim/sd007_20261202_234349/params_500000.pkl
+Saved to /home/user/runs-work/cfgrl/humanoidmaze-medium/gcfbc/seed7/cfgrl/claim/sd007_20261202_234349/params_600000.pkl
+Saved to /home/user/runs-work/cfgrl/humanoidmaze-medium/gcfbc/seed7/cfgrl/claim/sd007_20261202_234349/params_700000.pkl
+Saved to /home/user/runs-work/cfgrl/humanoidmaze-medium/gcfbc/seed7/cfgrl/claim/sd007_20261202_234349/params_800000.pkl
+Saved to /home/user/runs-work/cfgrl/humanoidmaze-medium/gcfbc/seed7/cfgrl/claim/sd007_20261202_234349/params_900000.pkl
+Saved to /home/user/runs-work/cfgrl/humanoidmaze-medium/gcfbc/seed7/cfgrl/claim/sd007_20261202_234349/params_1000000.pkl
+Restored from /home/user/runs-work/cfgrl/humanoidmaze-medium/gcfbc/seed7/cfgrl/claim/sd007_20261202_234349//params_800000.pkl
+100%|██████████| 50/50 [07:47<00:00,  9.34s/it]
+epoch 800000 task1: success 0.040
+100%|██████████| 50/50 [07:56<00:00,  9.54s/it]
+epoch 800000 task2: success 0.020
+100%|██████████| 50/50 [08:00<00:00,  9.62s/it]
+epoch 800000 task3: success 0.020
+100%|██████████| 50/50 [09:11<00:00, 11.03s/it]
+epoch 800000 task4: success 0.000
+100%|██████████| 50/50 [09:02<00:00, 10.85s/it]
+epoch 800000 task5: success 0.080
+epoch 800000 overall success 0.0320 (2521s)
+Restored from /home/user/runs-work/cfgrl/humanoidmaze-medium/gcfbc/seed7/cfgrl/claim/sd007_20261202_234349//params_900000.pkl
+100%|██████████| 50/50 [09:05<00:00, 10.91s/it]
+epoch 900000 task1: success 0.020
+100%|██████████| 50/50 [09:10<00:00, 11.01s/it]
+epoch 900000 task2: success 0.080
+100%|██████████| 50/50 [08:59<00:00, 10.80s/it]
+epoch 900000 task3: success 0.140
+100%|██████████| 50/50 [09:21<00:00, 11.24s/it]
+epoch 900000 task4: success 0.000
+100%|██████████| 50/50 [08:52<00:00, 10.65s/it]
+epoch 900000 task5: success 0.180
+epoch 900000 overall success 0.0840 (2731s)
+Restored from /home/user/runs-work/cfgrl/humanoidmaze-medium/gcfbc/seed7/cfgrl/claim/sd007_20261202_234349//params_1000000.pkl
+100%|██████████| 50/50 [09:27<00:00, 11.36s/it]
+epoch 1000000 task1: success 0.100
+100%|██████████| 50/50 [09:17<00:00, 11.15s/it]
+epoch 1000000 task2: success 0.060
+100%|██████████| 50/50 [09:10<00:00, 11.00s/it]
+epoch 1000000 task3: success 0.060
+100%|██████████| 50/50 [09:15<00:00, 11.12s/it]
+epoch 1000000 task4: success 0.000
+100%|██████████| 50/50 [08:59<00:00, 10.78s/it]
+epoch 1000000 task5: success 0.080
+epoch 1000000 overall success 0.0600 (2772s)
+final success (mean of 3 checkpoints): 0.0587
+# exit: 0  elapsed: 11031s  end: 2026-12-02T18:47:37Z

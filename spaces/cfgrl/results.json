@@ -1,0 +1,700 @@
+{
+  "claim_id": "2505.23458/table-3",
+  "arxiv_id": "2505.23458",
+  "paper_title": "Diffusion Guidance Is a Controllable Policy Improvement Operator",
+  "verdict": "verified",
+  "entrypoint": "run.sh",
+  "hardware": "1x NVIDIA RTX 3080 (10 GB VRAM)",
+  "runtime_min": 2160,
+  "paper_reported": {
+    "pointmaze_giant_cfgrl_pct": 30.0,
+    "pointmaze_giant_gcfbc_pct": 4.0,
+    "pointmaze_giant_gcbc_pct": 2.0,
+    "humanoidmaze_medium_cfgrl_pct": 19.0,
+    "humanoidmaze_medium_gcfbc_pct": 8.0
+  },
+  "ours_measured": {
+    "pointmaze_giant_cfgrl_pct": 32.1667,
+    "pointmaze_giant_gcfbc_pct": 5.6333,
+    "pointmaze_giant_gcbc_pct": 1.65,
+    "humanoidmaze_medium_cfgrl_pct": 17.8167,
+    "humanoidmaze_medium_gcfbc_pct": 7.0
+  },
+  "details": {
+    "paper": "2505.23458",
+    "title": "Diffusion Guidance Is a Controllable Policy Improvement Operator",
+    "upstream_commit": "14bd57b53bea27a3951687387520f11fbbe44abb",
+    "n_runs": 40,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "eval_protocol": "OGBench protocol: 5 goals x 50 episodes at 800K, 900K, and 1M steps (750 episodes/seed)",
+    "sd_convention": "sample SD across 8 seeds (population SD also stored)",
+    "cells": {
+      "pointmaze-giant/cfgrl": {
+        "task": "pointmaze-giant",
+        "method": "cfgrl",
+        "label": "CFGRL (w=3)",
+        "success_pct": {
+          "n": 8,
+          "mean": 32.1667,
+          "sample_sd": 7.9381,
+          "pop_sd": 7.4254,
+          "min": 16.6667,
+          "max": 41.2
+        },
+        "by_epoch_pct": {
+          "800000": {
+            "n": 8,
+            "mean": 30.9,
+            "sample_sd": 6.3164,
+            "pop_sd": 5.9085,
+            "min": 22.0,
+            "max": 38.4
+          },
+          "900000": {
+            "n": 8,
+            "mean": 32.15,
+            "sample_sd": 12.4247,
+            "pop_sd": 11.6223,
+            "min": 9.6,
+            "max": 48.0
+          },
+          "1000000": {
+            "n": 8,
+            "mean": 33.45,
+            "sample_sd": 11.5949,
+            "pop_sd": 10.8461,
+            "min": 14.4,
+            "max": 43.6
+          }
+        },
+        "per_seed": {
+          "0": {
+            "mean_800k_900k_1m_pct": 37.3333,
+            "epochs_pct": {
+              "800000": 38.4,
+              "900000": 33.6,
+              "1000000": 40.0
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": 3.0
+          },
+          "1": {
+            "mean_800k_900k_1m_pct": 24.5333,
+            "epochs_pct": {
+              "800000": 22.0,
+              "900000": 17.6,
+              "1000000": 34.0
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": 3.0
+          },
+          "2": {
+            "mean_800k_900k_1m_pct": 16.6667,
+            "epochs_pct": {
+              "800000": 26.0,
+              "900000": 9.6,
+              "1000000": 14.4
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": 3.0
+          },
+          "3": {
+            "mean_800k_900k_1m_pct": 41.2,
+            "epochs_pct": {
+              "800000": 32.0,
+              "900000": 48.0,
+              "1000000": 43.6
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": 3.0
+          },
+          "4": {
+            "mean_800k_900k_1m_pct": 36.2667,
+            "epochs_pct": {
+              "800000": 29.6,
+              "900000": 36.4,
+              "1000000": 42.8
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": 3.0
+          },
+          "5": {
+            "mean_800k_900k_1m_pct": 31.3333,
+            "epochs_pct": {
+              "800000": 37.6,
+              "900000": 39.6,
+              "1000000": 16.8
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": 3.0
+          },
+          "6": {
+            "mean_800k_900k_1m_pct": 34.4,
+            "epochs_pct": {
+              "800000": 24.8,
+              "900000": 36.8,
+              "1000000": 41.6
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": 3.0
+          },
+          "7": {
+            "mean_800k_900k_1m_pct": 35.6,
+            "epochs_pct": {
+              "800000": 36.8,
+              "900000": 35.6,
+              "1000000": 34.4
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": 3.0
+          }
+        },
+        "paper": {
+          "mean": 30.0,
+          "sd": 10.0
+        }
+      },
+      "pointmaze-giant/gcfbc": {
+        "task": "pointmaze-giant",
+        "method": "gcfbc",
+        "label": "Flow GCBC",
+        "success_pct": {
+          "n": 8,
+          "mean": 5.6333,
+          "sample_sd": 1.6816,
+          "pop_sd": 1.573,
+          "min": 4.0,
+          "max": 8.8
+        },
+        "by_epoch_pct": {
+          "800000": {
+            "n": 8,
+            "mean": 4.8,
+            "sample_sd": 2.636,
+            "pop_sd": 2.4658,
+            "min": 2.0,
+            "max": 8.8
+          },
+          "900000": {
+            "n": 8,
+            "mean": 7.2,
+            "sample_sd": 3.3054,
+            "pop_sd": 3.0919,
+            "min": 2.0,
+            "max": 11.6
+          },
+          "1000000": {
+            "n": 8,
+            "mean": 4.9,
+            "sample_sd": 1.9332,
+            "pop_sd": 1.8083,
+            "min": 2.8,
+            "max": 8.0
+          }
+        },
+        "per_seed": {
+          "0": {
+            "mean_800k_900k_1m_pct": 6.6667,
+            "epochs_pct": {
+              "800000": 5.6,
+              "900000": 11.6,
+              "1000000": 2.8
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": null
+          },
+          "1": {
+            "mean_800k_900k_1m_pct": 4.0,
+            "epochs_pct": {
+              "800000": 2.0,
+              "900000": 6.0,
+              "1000000": 4.0
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": null
+          },
+          "2": {
+            "mean_800k_900k_1m_pct": 4.4,
+            "epochs_pct": {
+              "800000": 4.8,
+              "900000": 2.0,
+              "1000000": 6.4
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": null
+          },
+          "3": {
+            "mean_800k_900k_1m_pct": 4.5333,
+            "epochs_pct": {
+              "800000": 2.8,
+              "900000": 6.4,
+              "1000000": 4.4
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": null
+          },
+          "4": {
+            "mean_800k_900k_1m_pct": 8.8,
+            "epochs_pct": {
+              "800000": 8.4,
+              "900000": 11.2,
+              "1000000": 6.8
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": null
+          },
+          "5": {
+            "mean_800k_900k_1m_pct": 5.3333,
+            "epochs_pct": {
+              "800000": 8.8,
+              "900000": 4.4,
+              "1000000": 2.8
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": null
+          },
+          "6": {
+            "mean_800k_900k_1m_pct": 6.9333,
+            "epochs_pct": {
+              "800000": 3.6,
+              "900000": 9.2,
+              "1000000": 8.0
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": null
+          },
+          "7": {
+            "mean_800k_900k_1m_pct": 4.4,
+            "epochs_pct": {
+              "800000": 2.4,
+              "900000": 6.8,
+              "1000000": 4.0
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": null
+          }
+        },
+        "paper": {
+          "mean": 4.0,
+          "sd": 2.0
+        }
+      },
+      "pointmaze-giant/gcbc": {
+        "task": "pointmaze-giant",
+        "method": "gcbc",
+        "label": "Gaussian GCBC",
+        "success_pct": {
+          "n": 8,
+          "mean": 1.65,
+          "sample_sd": 1.5185,
+          "pop_sd": 1.4204,
+          "min": 0.1333,
+          "max": 4.1333
+        },
+        "by_epoch_pct": {
+          "800000": {
+            "n": 8,
+            "mean": 1.85,
+            "sample_sd": 3.4472,
+            "pop_sd": 3.2245,
+            "min": 0.0,
+            "max": 10.0
+          },
+          "900000": {
+            "n": 8,
+            "mean": 1.1,
+            "sample_sd": 1.1662,
+            "pop_sd": 1.0909,
+            "min": 0.0,
+            "max": 3.2
+          },
+          "1000000": {
+            "n": 8,
+            "mean": 2.0,
+            "sample_sd": 2.8041,
+            "pop_sd": 2.623,
+            "min": 0.0,
+            "max": 8.4
+          }
+        },
+        "per_seed": {
+          "0": {
+            "mean_800k_900k_1m_pct": 0.6667,
+            "epochs_pct": {
+              "800000": 0.0,
+              "900000": 0.4,
+              "1000000": 1.6
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": null
+          },
+          "1": {
+            "mean_800k_900k_1m_pct": 0.1333,
+            "epochs_pct": {
+              "800000": 0.0,
+              "900000": 0.4,
+              "1000000": 0.0
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": null
+          },
+          "2": {
+            "mean_800k_900k_1m_pct": 2.9333,
+            "epochs_pct": {
+              "800000": 2.8,
+              "900000": 3.2,
+              "1000000": 2.8
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": null
+          },
+          "3": {
+            "mean_800k_900k_1m_pct": 4.1333,
+            "epochs_pct": {
+              "800000": 10.0,
+              "900000": 0.0,
+              "1000000": 2.4
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": null
+          },
+          "4": {
+            "mean_800k_900k_1m_pct": 0.8,
+            "epochs_pct": {
+              "800000": 0.0,
+              "900000": 2.4,
+              "1000000": 0.0
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": null
+          },
+          "5": {
+            "mean_800k_900k_1m_pct": 0.6667,
+            "epochs_pct": {
+              "800000": 1.6,
+              "900000": 0.0,
+              "1000000": 0.4
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": null
+          },
+          "6": {
+            "mean_800k_900k_1m_pct": 3.2,
+            "epochs_pct": {
+              "800000": 0.0,
+              "900000": 1.2,
+              "1000000": 8.4
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": null
+          },
+          "7": {
+            "mean_800k_900k_1m_pct": 0.6667,
+            "epochs_pct": {
+              "800000": 0.4,
+              "900000": 1.2,
+              "1000000": 0.4
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": null
+          }
+        },
+        "paper": {
+          "mean": 2.0,
+          "sd": 2.0
+        }
+      },
+      "humanoidmaze-medium/cfgrl": {
+        "task": "humanoidmaze-medium",
+        "method": "cfgrl",
+        "label": "CFGRL (w=3)",
+        "success_pct": {
+          "n": 8,
+          "mean": 17.8167,
+          "sample_sd": 1.3179,
+          "pop_sd": 1.2328,
+          "min": 15.8667,
+          "max": 19.0667
+        },
+        "by_epoch_pct": {
+          "800000": {
+            "n": 8,
+            "mean": 19.15,
+            "sample_sd": 1.953,
+            "pop_sd": 1.8269,
+            "min": 17.2,
+            "max": 22.0
+          },
+          "900000": {
+            "n": 8,
+            "mean": 16.95,
+            "sample_sd": 2.6785,
+            "pop_sd": 2.5055,
+            "min": 11.6,
+            "max": 20.0
+          },
+          "1000000": {
+            "n": 8,
+            "mean": 17.35,
+            "sample_sd": 2.5917,
+            "pop_sd": 2.4244,
+            "min": 12.4,
+            "max": 20.0
+          }
+        },
+        "per_seed": {
+          "0": {
+            "mean_800k_900k_1m_pct": 19.0667,
+            "epochs_pct": {
+              "800000": 17.2,
+              "900000": 20.0,
+              "1000000": 20.0
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": 3.0
+          },
+          "1": {
+            "mean_800k_900k_1m_pct": 17.3333,
+            "epochs_pct": {
+              "800000": 17.6,
+              "900000": 18.4,
+              "1000000": 16.0
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": 3.0
+          },
+          "2": {
+            "mean_800k_900k_1m_pct": 17.2,
+            "epochs_pct": {
+              "800000": 17.2,
+              "900000": 17.6,
+              "1000000": 16.8
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": 3.0
+          },
+          "3": {
+            "mean_800k_900k_1m_pct": 19.0667,
+            "epochs_pct": {
+              "800000": 17.6,
+              "900000": 19.6,
+              "1000000": 20.0
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": 3.0
+          },
+          "4": {
+            "mean_800k_900k_1m_pct": 18.9333,
+            "epochs_pct": {
+              "800000": 20.8,
+              "900000": 16.8,
+              "1000000": 19.2
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": 3.0
+          },
+          "5": {
+            "mean_800k_900k_1m_pct": 16.2667,
+            "epochs_pct": {
+              "800000": 20.8,
+              "900000": 15.6,
+              "1000000": 12.4
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": 3.0
+          },
+          "6": {
+            "mean_800k_900k_1m_pct": 15.8667,
+            "epochs_pct": {
+              "800000": 20.0,
+              "900000": 11.6,
+              "1000000": 16.0
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": 3.0
+          },
+          "7": {
+            "mean_800k_900k_1m_pct": 18.8,
+            "epochs_pct": {
+              "800000": 22.0,
+              "900000": 16.0,
+              "1000000": 18.4
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": 3.0
+          }
+        },
+        "paper": {
+          "mean": 19.0,
+          "sd": 6.0
+        }
+      },
+      "humanoidmaze-medium/gcfbc": {
+        "task": "humanoidmaze-medium",
+        "method": "gcfbc",
+        "label": "Flow GCBC",
+        "success_pct": {
+          "n": 8,
+          "mean": 7.0,
+          "sample_sd": 0.8095,
+          "pop_sd": 0.7572,
+          "min": 5.8667,
+          "max": 8.1333
+        },
+        "by_epoch_pct": {
+          "800000": {
+            "n": 8,
+            "mean": 7.25,
+            "sample_sd": 1.7296,
+            "pop_sd": 1.6179,
+            "min": 3.2,
+            "max": 8.8
+          },
+          "900000": {
+            "n": 8,
+            "mean": 7.4,
+            "sample_sd": 2.5388,
+            "pop_sd": 2.3749,
+            "min": 3.2,
+            "max": 11.6
+          },
+          "1000000": {
+            "n": 8,
+            "mean": 6.35,
+            "sample_sd": 1.3928,
+            "pop_sd": 1.3029,
+            "min": 4.0,
+            "max": 8.8
+          }
+        },
+        "per_seed": {
+          "0": {
+            "mean_800k_900k_1m_pct": 6.1333,
+            "epochs_pct": {
+              "800000": 7.2,
+              "900000": 7.2,
+              "1000000": 4.0
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": null
+          },
+          "1": {
+            "mean_800k_900k_1m_pct": 7.6,
+            "epochs_pct": {
+              "800000": 7.2,
+              "900000": 8.8,
+              "1000000": 6.8
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": null
+          },
+          "2": {
+            "mean_800k_900k_1m_pct": 7.2,
+            "epochs_pct": {
+              "800000": 8.4,
+              "900000": 6.4,
+              "1000000": 6.8
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": null
+          },
+          "3": {
+            "mean_800k_900k_1m_pct": 6.2667,
+            "epochs_pct": {
+              "800000": 8.8,
+              "900000": 3.2,
+              "1000000": 6.8
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": null
+          },
+          "4": {
+            "mean_800k_900k_1m_pct": 8.1333,
+            "epochs_pct": {
+              "800000": 7.6,
+              "900000": 11.6,
+              "1000000": 5.2
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": null
+          },
+          "5": {
+            "mean_800k_900k_1m_pct": 7.3333,
+            "epochs_pct": {
+              "800000": 8.0,
+              "900000": 5.2,
+              "1000000": 8.8
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": null
+          },
+          "6": {
+            "mean_800k_900k_1m_pct": 7.4667,
+            "epochs_pct": {
+              "800000": 7.6,
+              "900000": 8.4,
+              "1000000": 6.4
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": null
+          },
+          "7": {
+            "mean_800k_900k_1m_pct": 5.8667,
+            "epochs_pct": {
+              "800000": 3.2,
+              "900000": 8.4,
+              "1000000": 6.0
+            },
+            "episodes_per_goal": 50,
+            "cfg_weight": null
+          }
+        },
+        "paper": {
+          "mean": 8.0,
+          "sd": 3.0
+        }
+      }
+    },
+    "welch_tests": {
+      "pointmaze_cfgrl_vs_gcfbc": {
+        "diff_mean_pp": 26.5333,
+        "t_stat": 9.2489,
+        "df": 7.627,
+        "p_two_sided": 2.0710988129679192e-05
+      },
+      "pointmaze_cfgrl_vs_gcbc": {
+        "diff_mean_pp": 30.5167,
+        "t_stat": 10.6798,
+        "df": 7.5116,
+        "p_two_sided": 8.307050282799275e-06
+      },
+      "humanoid_cfgrl_vs_gcfbc": {
+        "diff_mean_pp": 10.8167,
+        "t_stat": 19.7813,
+        "df": 11.6235,
+        "p_two_sided": 2.605539890459318e-10
+      }
+    },
+    "checks": {
+      "pointmaze_cfgrl_exceeds_gcfbc_by_gt_1sd": true,
+      "pointmaze_cfgrl_above_15pct": true,
+      "pointmaze_cfgrl_beats_gcbc": true,
+      "pointmaze_welch_p_below_001": true,
+      "humanoid_cfgrl_above_gcfbc": true,
+      "humanoid_cfgrl_exceeds_gcfbc_by_gt_1sd": true,
+      "humanoid_welch_p_below_001": true,
+      "all_5_cells_within_1_paper_sd": true
+    },
+    "verdict": "verified",
+    "verdict_note": "All 5/5 cells (40 runs, 8 seeds each) reproduce within 1 paper SD: pointmaze-giant CFGRL 32.2 \u00b1 7.9% vs. flow GCBC 5.6 \u00b1 1.7% (Welch p=2.07e-05) and Gaussian GCBC 1.6 \u00b1 1.5% (paper 30\u00b110 / 4\u00b12 / 2\u00b12); humanoidmaze-medium CFGRL 17.8 \u00b1 1.3% vs. flow GCBC 7.0 \u00b1 0.8% (Welch p=2.61e-10; paper 19\u00b16 / 8\u00b13)."
+  }
+}

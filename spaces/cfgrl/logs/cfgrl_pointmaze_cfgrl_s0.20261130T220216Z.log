@@ -1,0 +1,23 @@
+# job: cfgrl_pointmaze_cfgrl_s0
+# cmd: bash spaces/cfgrl/run.sh pointmaze-giant cfgrl 0
+# start: 2026-11-30T22:02:16Z
+NVIDIA GeForce RTX 3080, 621.40, 195 MiB
+upstream 14bd57b53bea27a3951687387520f11fbbe44abb
+I1201 06:02:22.547691 131301682427712 ctypesloader.py:70] Failed to load library ( 'libOpenGL.so.0' ): libOpenGL.so.0: cannot open shared object file: No such file or directory
+I1201 06:02:22.555788 131301682427712 acceleratesupport.py:24] No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'
+I1201 06:02:22.602851 131301682427712 ctypesloader.py:70] Failed to load library ( 'libOpenGL.so.0' ): libOpenGL.so.0: cannot open shared object file: No such file or directory
+100%|██████████| 1000000/1000000 [36:07<00:00, 461.41it/s]
+Saved to /home/user/runs-work/cfgrl/pointmaze-giant/cfgrl/seed0/cfgrl/claim/sd000_20261201_060222/params_100000.pkl
+Saved to /home/user/runs-work/cfgrl/pointmaze-giant/cfgrl/seed0/cfgrl/claim/sd000_20261201_060222/params_200000.pkl
+Saved to /home/user/runs-work/cfgrl/pointmaze-giant/cfgrl/seed0/cfgrl/claim/sd000_20261201_060222/params_300000.pkl
+Saved to /home/user/runs-work/cfgrl/pointmaze-giant/cfgrl/seed0/cfgrl/claim/sd000_20261201_060222/params_400000.pkl
+Saved to /home/user/runs-work/cfgrl/pointmaze-giant/cfgrl/seed0/cfgrl/claim/sd000_20261201_060222/params_500000.pkl
+Saved to /home/user/runs-work/cfgrl/pointmaze-giant/cfgrl/seed0/cfgrl/claim/sd000_20261201_060222/params_600000.pkl
+Saved to /home/user/runs-work/cfgrl/pointmaze-giant/cfgrl/seed0/cfgrl/claim/sd000_20261201_060222/params_700000.pkl
+Saved to /home/user/runs-work/cfgrl/pointmaze-giant/cfgrl/seed0/cfgrl/claim/sd000_20261201_060222/params_800000.pkl
+Saved to /home/user/runs-work/cfgrl/pointmaze-giant/cfgrl/seed0/cfgrl/claim/sd000_20261201_060222/params_900000.pkl
+Saved to /home/user/runs-work/cfgrl/pointmaze-giant/cfgrl/seed0/cfgrl/claim/sd000_20261201_060222/params_1000000.pkl
+Restored from /home/user/runs-work/cfgrl/pointmaze-giant/cfgrl/seed0/cfgrl/claim/sd000_20261201_060222/params_800000.pkl
+100%|██████████| 50/50 [03:21<00:00,  4.04s/it]
+epoch 800000 task1: success 0.000
+ 24%|██▍       | 12/50 [00:47<02:29,  3.94s/it]

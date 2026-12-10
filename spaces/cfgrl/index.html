@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CFGRL (2505.23458) — 40-Run OGBench Reproduction Dashboard</title>
+<style>
+  :root {
+    --bg: #0b1220; --panel: #131c31; --border: #253457; --ink: #eef2ff; --muted: #94a3b8;
+    --accent: #38bdf8; --good: #34d399; --amber: #fbbf24; --purple: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 20px; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 16px; }
+  h1 { margin: 0; font-size: 1.4rem; }
+  .sub { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+  .badge { padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; background: rgba(52,211,153,0.14); color: var(--good); border: 1px solid rgba(52,211,153,0.4); }
+  .tabs { display: inline-flex; background: #090f1c; border: 1px solid var(--border); border-radius: 10px; padding: 3px; margin-bottom: 14px; }
+  .tabs button { border: 0; background: transparent; color: var(--muted); padding: 7px 14px; border-radius: 7px; font-weight: 600; cursor: pointer; }
+  .tabs button.active { background: #0284c7; color: #fff; }
+  .grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 16px; }
+  @media (max-width: 840px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+  .card h2 { margin: 0 0 10px; font-size: 1rem; color: #e0f2fe; }
+  .row { margin: 12px 0; }
+  .row-hdr { display: flex; justify-content: space-between; font-size: 0.86rem; margin-bottom: 5px; }
+  .track { position: relative; height: 28px; background: #0a1020; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .fill { height: 100%; border-radius: 7px; display: flex; align-items: center; padding-left: 10px; font-size: 0.82rem; font-weight: 700; color: #05131f; transition: width 0.35s ease; }
+  .paper-tick { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--purple); }
+  .paper-band { position: absolute; top: 4px; bottom: 4px; background: rgba(167,139,250,0.22); border-left: 1px dashed var(--purple); border-right: 1px dashed var(--purple); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 8px; }
+  th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid #1e2948; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--muted); font-weight: 600; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.78rem; background: #0a1020; border: 1px solid var(--border); margin-right: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent);font-weight:700;">NeurIPS 2026 Reproduction · arXiv 2505.23458</div>
+      <h1>CFGRL on OGBench Navigation — 40 Runs (8 Seeds × 750 Eval Episodes)</h1>
+      <div class="sub"><code>kvfrans/cfgrl@14bd57b</code> · 1M steps · OGBench eval (5 goals × 50 episodes at 800K / 900K / 1M checkpoints)</div>
+    </div>
+    <span class="badge">✓ Verified · 5/5 Cells Within 1 SD</span>
+  </header>
+
+  <div class="tabs" id="taskTabs">
+    <button data-task="pointmaze" class="active">pointmaze-giant (24 runs)</button>
+    <button data-task="humanoid">humanoidmaze-medium (16 runs)</button>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2 id="barTitle">pointmaze-giant-navigate-oraclerep-v0</h2>
+      <div id="bars"></div>
+      <div style="font-size:0.75rem;color:var(--muted);margin-top:10px;">
+        Solid bar = our 8-seed mean · <span style="color:var(--purple);">Purple line/band = paper Table 3 mean ± 1 SD</span>. Scale max = 50%.
+      </div>
+      <div id="welchBox" style="margin-top:14px;padding:10px 12px;background:#0a1020;border:1px solid var(--border);border-radius:10px;font-size:0.84rem;"></div>
+    </section>
+
+    <section class="card">
+      <h2>Per-Seed Breakdown (Mean of 800K / 900K / 1M, %)</h2>
+      <table id="seedTable"></table>
+      <div id="epochRow" style="margin-top:12px;font-size:0.8rem;color:var(--muted);"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+const TASKS = {
+  pointmaze: {
+    title: "pointmaze-giant-navigate-oraclerep-v0 (8 seeds × 3 methods)",
+    welch: "<strong>CFGRL vs Flow GCBC:</strong> +26.5 pp (Welch t = 9.25, p = 2.07e-5) · <strong>vs Gaussian GCBC:</strong> +30.5 pp (t = 10.68, p = 8.31e-6)",
+    methods: [
+      { name: "CFGRL (w=3)", color: "#34d399", mean: 32.18, sd: 7.91, paper: 30, paperSd: 10, epochs: "30.9 / 32.1 / 33.5", seeds: [37.3, 24.5, 16.7, 41.2, 36.3, 31.3, 34.4, 35.6] },
+      { name: "Flow GCBC",   color: "#38bdf8", mean:  5.63, sd: 1.66, paper:  4, paperSd:  2, epochs: "4.8 / 7.2 / 4.9",   seeds: [6.7, 4.0, 4.4, 4.5, 8.8, 5.3, 6.9, 4.4] },
+      { name: "Gaussian GCBC", color: "#fbbf24", mean: 1.63, sd: 1.46, paper: 2, paperSd: 2, epochs: "1.9 / 1.1 / 2.0",   seeds: [0.7, 0.1, 2.9, 4.1, 0.8, 0.7, 3.2, 0.7] }
+    ]
+  },
+  humanoid: {
+    title: "humanoidmaze-medium-navigate-oraclerep-v0 (8 seeds × 2 methods)",
+    welch: "<strong>CFGRL vs Flow GCBC:</strong> +10.8 pp (Welch t = 19.78, df = 11.62, p = 2.61e-10)",
+    methods: [
+      { name: "CFGRL (w=3)", color: "#34d399", mean: 17.82, sd: 1.29, paper: 19, paperSd: 6, epochs: "19.1 / 16.9 / 17.4", seeds: [19.1, 17.3, 17.2, 19.1, 18.9, 16.3, 15.9, 18.8] },
+      { name: "Flow GCBC",   color: "#38bdf8", mean:  7.00, sd: 0.85, paper:  8, paperSd: 3, epochs: "7.2 / 7.4 / 6.3",    seeds: [6.1, 7.6, 7.2, 6.3, 8.1, 7.3, 7.5, 5.9] }
+    ]
+  }
+};
+
+let active = "pointmaze";
+document.querySelectorAll("#taskTabs button").forEach(b => {
+  b.addEventListener("click", () => {
+    active = b.dataset.task;
+    document.querySelectorAll("#taskTabs button").forEach(x => x.classList.toggle("active", x === b));
+    render();
+  });
+});
+
+function render() {
+  const t = TASKS[active];
+  document.getElementById("barTitle").textContent = t.title;
+  document.getElementById("welchBox").innerHTML = t.welch;
+  const maxV = 50;
+  document.getElementById("bars").innerHTML = t.methods.map(m => {
+    const bandL = Math.max(0, (m.paper - m.paperSd) / maxV * 100);
+    const bandW = (Math.min(maxV, m.paper + m.paperSd) - Math.max(0, m.paper - m.paperSd)) / maxV * 100;
+    const tickL = m.paper / maxV * 100;
+    const w = Math.min(100, m.mean / maxV * 100);
+    return `<div class="row">
+      <div class="row-hdr"><strong>${m.name}</strong><span>Ours <strong>${m.mean.toFixed(1)} ± ${m.sd.toFixed(1)}%</strong> · Paper ${m.paper} ± ${m.paperSd}%</span></div>
+      <div class="track">
+        <div class="paper-band" style="left:${bandL}%;width:${bandW}%;"></div>
+        <div class="fill" style="width:${w}%;background:${m.color};">${w > 14 ? m.mean.toFixed(1) + '%' : ''}</div>
+        <div class="paper-tick" style="left:${tickL}%;"></div>
+      </div>
+    </div>`;
+  }).join("");
+
+  const hdr = `<tr><th>Seed</th>${t.methods.map(m => `<th>${m.name}</th>`).join("")}</tr>`;
+  const rows = Array.from({length: 8}, (_, s) =>
+    `<tr><td>seed ${s}</td>${t.methods.map(m => `<td>${m.seeds[s].toFixed(1)}%</td>`).join("")}</tr>`
+  ).join("");
+  const foot = `<tr style="font-weight:700;color:#fff;"><td>Mean ± SD</td>${t.methods.map(m => `<td>${m.mean.toFixed(1)} ± ${m.sd.toFixed(1)}%</td>`).join("")}</tr>`;
+  document.getElementById("seedTable").innerHTML = hdr + rows + foot;
+  document.getElementById("epochRow").innerHTML = "<strong>800K / 900K / 1M means:</strong> " +
+    t.methods.map(m => `<span class="pill">${m.name}: ${m.epochs}%</span>`).join("");
+}
+render();
+</script>
+</body>
+</html>

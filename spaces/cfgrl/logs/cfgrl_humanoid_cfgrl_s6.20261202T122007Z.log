@@ -1,0 +1,448 @@
+# job: cfgrl_humanoid_cfgrl_s6
+# cmd: bash spaces/cfgrl/run.sh humanoidmaze-medium cfgrl 6
+# start: 2026-12-02T12:20:07Z
+NVIDIA GeForce RTX 3080, 621.40, 1430 MiB
+upstream 14bd57b53bea27a3951687387520f11fbbe44abb
+I1202 20:20:10.352588 136088392906560 ctypesloader.py:70] Failed to load library ( 'libOpenGL.so.0' ): libOpenGL.so.0: cannot open shared object file: No such file or directory
+I1202 20:20:10.353932 136088392906560 acceleratesupport.py:24] No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'
+I1202 20:20:10.362645 136088392906560 ctypesloader.py:70] Failed to load library ( 'libOpenGL.so.0' ): libOpenGL.so.0: cannot open shared object file: No such file or directory
+100%|██████████| 1000000/1000000 [44:26<00:00, 374.99it/s]
+Saved to /home/user/runs-work/cfgrl/humanoidmaze-medium/cfgrl/seed6/cfgrl/claim/sd006_20261202_202010/params_100000.pkl
+Saved to /home/user/runs-work/cfgrl/humanoidmaze-medium/cfgrl/seed6/cfgrl/claim/sd006_20261202_202010/params_200000.pkl
+Saved to /home/user/runs-work/cfgrl/humanoidmaze-medium/cfgrl/seed6/cfgrl/claim/sd006_20261202_202010/params_300000.pkl
+Saved to /home/user/runs-work/cfgrl/humanoidmaze-medium/cfgrl/seed6/cfgrl/claim/sd006_20261202_202010/params_400000.pkl
+Saved to /home/user/runs-work/cfgrl/humanoidmaze-medium/cfgrl/seed6/cfgrl/claim/sd006_20261202_202010/params_500000.pkl
+Saved to /home/user/runs-work/cfgrl/humanoidmaze-medium/cfgrl/seed6/cfgrl/claim/sd006_20261202_202010/params_600000.pkl
+Saved to /home/user/runs-work/cfgrl/humanoidmaze-medium/cfgrl/seed6/cfgrl/claim/sd006_20261202_202010/params_700000.pkl
+Saved to /home/user/runs-work/cfgrl/humanoidmaze-medium/cfgrl/seed6/cfgrl/claim/sd006_20261202_202010/params_800000.pkl
+Saved to /home/user/runs-work/cfgrl/humanoidmaze-medium/cfgrl/seed6/cfgrl/claim/sd006_20261202_202010/params_900000.pkl
+Saved to /home/user/runs-work/cfgrl/humanoidmaze-medium/cfgrl/seed6/cfgrl/claim/sd006_20261202_202010/params_1000000.pkl
+Restored from /home/user/runs-work/cfgrl/humanoidmaze-medium/cfgrl/seed6/cfgrl/claim/sd006_20261202_202010//params_800000.pkl
+100%|██████████| 50/50 [05:59<00:00,  7.19s/it]
+epoch 800000 task1: success 0.420
+100%|██████████| 50/50 [06:07<00:00,  7.36s/it]
+epoch 800000 task2: success 0.360
+100%|██████████| 50/50 [06:21<00:00,  7.63s/it]
+epoch 800000 task3: success 0.180
+100%|██████████| 50/50 [06:48<00:00,  8.17s/it]
+epoch 800000 task4: success 0.000
+100%|██████████| 50/50 [06:27<00:00,  7.76s/it]
+epoch 800000 task5: success 0.160
+epoch 800000 overall success 0.2240 (1906s)
+Restored from /home/user/runs-work/cfgrl/humanoidmaze-medium/cfgrl/seed6/cfgrl/claim/sd006_20261202_202010//params_900000.pkl
+100%|██████████| 50/50 [05:59<00:00,  7.18s/it]
+epoch 900000 task1: success 0.220
+ 44%|████▍     | 22/50 [02:51<03:38,  7.81s/it]
+Traceback (most recent call last):
+  File "/home/user/projects/neurips-2026-mlintern-repro-ruoning/spaces/cfgrl/eval_ckpt.py", line 61, in <module>
+    info, _, _ = evaluate(agent=agent, env=env, task_id=task_id, config=config,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/projects/neurips-2026-mlintern-repro-ruoning/repos/cfgrl/ogbench/utils/evaluation.py", line 81, in evaluate
+    action = np.array(action)
+             ^^^^^^^^^^^^^^^^
+  File "/home/user/projects/neurips-2026-mlintern-repro-ruoning/repos/cfgrl/.venv/lib/python3.11/site-packages/jax/_src/array.py", line 414, in __array__
+    return np.asarray(self._value, dtype=dtype, **kwds)  # pyrefly: ignore[no-matching-overload]
+                      ^^^^^^^^^^^
+  File "/home/user/projects/neurips-2026-mlintern-repro-ruoning/repos/cfgrl/.venv/lib/python3.11/site-packages/jax/_src/profiler.py", line 420, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/projects/neurips-2026-mlintern-repro-ruoning/repos/cfgrl/.venv/lib/python3.11/site-packages/jax/_src/array.py", line 623, in _value
+    npy_value, did_copy = self._single_device_array_to_np_array_did_copy()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jax.errors.JaxRuntimeError: INTERNAL: CUDA error: Failed to check stream capturing status: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.934036  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a713860ba0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.936249  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a719908880; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.936537  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71a45a730; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.936783  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a7193d8fd0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.937016  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71a945ba0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.938146  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71b248430; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.938501  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a7192e0790; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.938753  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71b686bc0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.938979  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71a50f660; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.939214  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71bbec290; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.940111  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71bd579e0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.941996  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a7151b6530; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.942959  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a7172bd4b0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.943762  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a717936fa0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.944392  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71a0a8720; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.944706  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a719c4b630; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.944899  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a719ad7d90; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.945138  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71765abf0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.945353  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a7191b4d90; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.945854  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a717c49750; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.946585  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71b396660; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.947051  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71508d090; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.947414  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a7197a03c0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.947685  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a7195397b0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.947983  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71ac02ea0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.948220  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a719dbb370; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.948607  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a7177bb790; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.949426  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71b0df8b0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.950168  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a717d2f870; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.950487  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a7105a6040; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.950823  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71501cac0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.957124  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71d5c9230; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.957797  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c0453b0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.957811  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71af75f60; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.957824  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71a219650; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.957836  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a7151eafe0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.957847  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a7116d2f40; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.957858  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a7116b8a80; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.957885  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a711688ba0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.957904  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a7116936b0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.957914  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a711662330; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.957923  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c580ee0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.957937  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c8588c0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.957948  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c87b900; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.957983  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c827780; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.957996  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c80e310; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958006  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c7f61d0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958016  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c7c5e20; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958027  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c7dcd60; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958056  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c77c180; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958064  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c765240; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958073  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c713970; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958085  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c6fa280; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958093  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c613be0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958102  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c62e8c0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958112  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5e02f0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958125  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c595410; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958136  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c3af2c0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958145  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c7ac9b0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958154  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5c8b80; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958163  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c608040; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958172  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c606140; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958182  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5f4490; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958193  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5e81b0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958203  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5dd520; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958212  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5db620; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958225  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5c3140; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958233  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5b8ca0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958242  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a717b87440; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958250  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c3cea20; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958260  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c595dc0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958269  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c445230; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958278  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c89e7f0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958288  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c3aa7d0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958300  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c4ce0e0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958309  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c6931d0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958320  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c6aa140; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958333  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c6c1020; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958342  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c6c1790; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958352  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c6c1f00; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958361  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c6c2670; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958369  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c6c3ef0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958378  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c6c52f0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958387  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c6e1820; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958398  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c6f7df0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958406  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c6f8560; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958414  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c6f8cd0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958427  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c6f9440; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958436  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c72ff80; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958444  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c7306f0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958453  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c730e60; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958462  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c732e50; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958470  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c763250; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958479  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c793600; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958488  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c7c2f50; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958496  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c7c3e30; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958504  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c7f3300; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958514  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c825020; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958526  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c82bb20; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958534  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c891ea0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958547  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c39a2a0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958556  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c4435f0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958564  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5c6e60; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958572  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c445980; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958581  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5fa1d0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958590  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5f7300; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958598  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5c75d0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958608  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c6601c0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958620  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c6610a0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958629  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c690300; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958637  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c461c60; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958646  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5a0050; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958654  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5c5040; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958663  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c729300; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958671  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c794b70; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958682  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c7c53a0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958691  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c7f5750; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958700  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c446e20; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958710  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c3c15c0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958722  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c4a5250; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958732  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71cb22db0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958742  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5b1db0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958752  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5bc2f0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958761  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5d1a00; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958770  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5ea870; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958784  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5fdf80; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958793  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5b6380; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958801  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c63cfe0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958810  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c65b4a0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958819  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c4b21f0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958829  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c67d640; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958839  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c688680; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958849  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c6a4a30; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958858  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c6c69e0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958895  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c6e36d0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958921  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c6edab0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958938  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c6309f0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958952  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c72b210; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958961  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c869cc0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958971  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c756020; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958983  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c757f20; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.958994  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c76c690; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959003  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c7a0d50; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959013  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c7bab10; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959024  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c7c74e0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959034  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c7d3f80; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959043  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c811110; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959053  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c82f960; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959062  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c6d29a0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959071  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c3cda60; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959090  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c3937c0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959099  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c3a1b10; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959109  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c584bc0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959119  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5879f0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959128  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c589a40; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959137  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c58d840; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959147  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c58ef80; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959156  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c590e80; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959166  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c597c80; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959175  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5993c0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959185  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c59ca10; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959198  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c59e150; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959209  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c59f890; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959219  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5a2720; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959246  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5a4620; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959262  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5a74b0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959271  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5a8430; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959280  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5aa7d0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959289  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5b0670; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959301  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5b2d30; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959310  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c54a5b0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959323  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5babb0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959332  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5bbb30; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959343  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5c1a00; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959353  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5c4880; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959372  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5c9d30; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959381  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5c1240; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959391  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5d02c0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959400  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5d2980; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959409  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5d50d0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959417  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c8fe7a0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959426  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5da6a0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959440  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5dae60; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959449  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5e1c60; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959458  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5e3b60; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959467  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5e52a0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959478  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5e9130; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959486  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5ea0b0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959497  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5ed780; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959505  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5eeec0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959515  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5f2d50; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959523  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71ebf5fb0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959534  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5fb100; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959543  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5fc840; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959553  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c6003b0; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959561  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c602a70; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959571  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c605980; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959580  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c608800; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959588  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c60b710; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959596  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c5ac690; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959610  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c615970; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:33.959619  159549 cuda_executor.cc:278] [0] failed to unload module 0x61a71c618030; leaking: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.626813  159549 local_device_state.cc:167] Error when closing device: INTERNAL: CUDA error: Could not synchronize CUDA stream: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629119  159549 cuda_stream.cc:316] stream not idle on destroy: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629251  159549 cuda_stream.cc:321] failed to destroy CUDA stream for executor 0x70ffe8001640: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629305  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629324  159549 cuda_stream.cc:316] stream not idle on destroy: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629329  159549 cuda_stream.cc:321] failed to destroy CUDA stream for executor 0x70ffe8001640: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629335  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629345  159549 cuda_stream.cc:316] stream not idle on destroy: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629350  159549 cuda_stream.cc:321] failed to destroy CUDA stream for executor 0x70ffe8001640: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629355  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629363  159549 cuda_stream.cc:316] stream not idle on destroy: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629368  159549 cuda_stream.cc:321] failed to destroy CUDA stream for executor 0x70ffe8001640: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629372  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629381  159549 cuda_stream.cc:316] stream not idle on destroy: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629385  159549 cuda_stream.cc:321] failed to destroy CUDA stream for executor 0x70ffe8001640: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629390  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629399  159549 cuda_stream.cc:316] stream not idle on destroy: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629403  159549 cuda_stream.cc:321] failed to destroy CUDA stream for executor 0x70ffe8001640: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629408  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629417  159549 cuda_stream.cc:316] stream not idle on destroy: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629421  159549 cuda_stream.cc:321] failed to destroy CUDA stream for executor 0x70ffe8001640: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629426  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629435  159549 cuda_stream.cc:316] stream not idle on destroy: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629439  159549 cuda_stream.cc:321] failed to destroy CUDA stream for executor 0x70ffe8001640: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629444  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629453  159549 cuda_stream.cc:316] stream not idle on destroy: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629560  159549 cuda_stream.cc:321] failed to destroy CUDA stream for executor 0x70ffe8001640: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629586  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629598  159549 cuda_stream.cc:316] stream not idle on destroy: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629603  159549 cuda_stream.cc:321] failed to destroy CUDA stream for executor 0x70ffe8001640: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629608  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629617  159549 cuda_stream.cc:316] stream not idle on destroy: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629622  159549 cuda_stream.cc:321] failed to destroy CUDA stream for executor 0x70ffe8001640: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629627  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629635  159549 cuda_stream.cc:316] stream not idle on destroy: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629640  159549 cuda_stream.cc:321] failed to destroy CUDA stream for executor 0x70ffe8001640: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629645  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629652  159549 cuda_stream.cc:316] stream not idle on destroy: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629657  159549 cuda_stream.cc:321] failed to destroy CUDA stream for executor 0x70ffe8001640: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629662  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629670  159549 cuda_stream.cc:316] stream not idle on destroy: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629675  159549 cuda_stream.cc:321] failed to destroy CUDA stream for executor 0x70ffe8001640: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629680  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629688  159549 cuda_stream.cc:316] stream not idle on destroy: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629692  159549 cuda_stream.cc:321] failed to destroy CUDA stream for executor 0x70ffe8001640: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629697  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629705  159549 cuda_stream.cc:316] stream not idle on destroy: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629710  159549 cuda_stream.cc:321] failed to destroy CUDA stream for executor 0x70ffe8001640: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629715  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629724  159549 cuda_stream.cc:316] stream not idle on destroy: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629729  159549 cuda_stream.cc:321] failed to destroy CUDA stream for executor 0x70ffe8001640: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629734  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629743  159549 cuda_stream.cc:316] stream not idle on destroy: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629747  159549 cuda_stream.cc:321] failed to destroy CUDA stream for executor 0x70ffe8001640: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629752  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629767  159549 cuda_stream.cc:316] stream not idle on destroy: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629771  159549 cuda_stream.cc:321] failed to destroy CUDA stream for executor 0x70ffe8001640: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629776  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629786  159549 cuda_stream.cc:316] stream not idle on destroy: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629790  159549 cuda_stream.cc:321] failed to destroy CUDA stream for executor 0x70ffe8001640: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629796  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629805  159549 cuda_stream.cc:316] stream not idle on destroy: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629809  159549 cuda_stream.cc:321] failed to destroy CUDA stream for executor 0x70ffe8001640: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629815  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629822  159549 cuda_stream.cc:316] stream not idle on destroy: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629827  159549 cuda_stream.cc:321] failed to destroy CUDA stream for executor 0x70ffe8001640: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.629832  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630170  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630180  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630271  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630278  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630285  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630293  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630298  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630307  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630312  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630321  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630332  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630337  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630342  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630347  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630352  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630383  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630391  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630396  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630400  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630405  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630433  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630446  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630452  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630458  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630464  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630470  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630476  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630481  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630504  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630513  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630524  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630528  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630534  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630538  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630543  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630549  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630557  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630563  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630568  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630572  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630577  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630582  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630587  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630595  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630600  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630606  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630611  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630616  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630628  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630634  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630640  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630645  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630650  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630666  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630671  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630678  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630683  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630689  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630696  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630701  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630706  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630711  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630716  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630723  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630729  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630735  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630739  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630745  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630750  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630755  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630760  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630767  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630772  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630777  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630781  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630786  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630791  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630795  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630803  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630808  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630813  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630818  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630826  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630832  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630838  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630843  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630851  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630857  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630862  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630867  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630873  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630877  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630882  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630890  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630898  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630904  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630909  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630915  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630921  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630928  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630933  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630939  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630945  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630949  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630955  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630960  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630965  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630978  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630983  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630989  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.630995  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.631000  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.631006  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.631011  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.631016  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.631023  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.631030  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.631037  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.631043  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.631048  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.631059  159549 cuda_event.cc:50] CUDA error: Error destroying CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.631074  159549 cuda_device_allocator.cc:302] [0] Failed to synchronize before device memory deallocation at 0xb00000000: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.632283  159549 cuda_device_allocator.cc:302] [0] Failed to synchronize before device memory deallocation at 0xb02000000: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.633224  159549 cuda_device_allocator.cc:302] [0] Failed to synchronize before device memory deallocation at 0xb04000000: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.634234  159549 cuda_host_allocator.cc:107] [0] Failed to free host memory at 0x204600000: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+E1202 21:45:34.634291  159549 cuda_host_allocator.cc:107] [0] Failed to free host memory at 0x204800000: INTERNAL: CUDA error: : CUDA_ERROR_UNKNOWN: unknown error
+# exit: 1  elapsed: 5127s  end: 2026-12-02T13:45:34Z
