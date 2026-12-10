@@ -1,0 +1,104 @@
+{
+  "claim_id": "2606.10829/table-19",
+  "arxiv_id": "2606.10829",
+  "paper_title": "Attention-Discounted Adaptive Sampler for Masked Diffusion Language Models",
+  "verdict": "verified",
+  "entrypoint": "run.sh",
+  "hardware": "1x H200 (7 arms) + 1x H100 (gsm8k_adas arm)",
+  "runtime_min": 280,
+  "upstream_commit": "ba936d2839e04cf5483706bbaf5d64f59d8fe3b9",
+  "minimal_upstream_patch": "eval_llada.py:479 gamma=self.gamma -> dbes_gamma=self.gamma",
+  "paper_reported": {
+    "humaneval_topk_to_adas_pct": [
+      5.49,
+      20.12
+    ],
+    "mbpp_topk_to_adas_pct": [
+      7.0,
+      25.2
+    ],
+    "math500_topk_to_adas_pct": [
+      3.4,
+      19.2
+    ],
+    "gsm8k_topk_to_adas_pct": [
+      22.67,
+      42.46
+    ]
+  },
+  "ours_measured": {
+    "humaneval_topk_to_adas_pct": [
+      6.1,
+      16.46
+    ],
+    "mbpp_topk_to_adas_pct": [
+      6.6,
+      25.6
+    ],
+    "math500_topk_to_adas_pct": [
+      2.4,
+      17.8
+    ],
+    "gsm8k_flexible_topk_to_adas_pct": [
+      23.05,
+      39.27
+    ],
+    "gsm8k_strict_topk_to_adas_pct": [
+      22.06,
+      39.73
+    ]
+  },
+  "benchmarks": {
+    "humaneval": {
+      "metric": "Pass@1",
+      "n": 164,
+      "nfe_topk": 64.0,
+      "nfe_adas": 64.0,
+      "ours_topk": 6.1,
+      "ours_adas": 16.46,
+      "ours_gain_pp": 10.37,
+      "paper_topk": 5.49,
+      "paper_adas": 20.12,
+      "paper_gain_pp": 14.63
+    },
+    "mbpp": {
+      "metric": "Pass@1",
+      "n": 500,
+      "nfe_topk": 64.0,
+      "nfe_adas": 64.0,
+      "ours_topk": 6.6,
+      "ours_adas": 25.6,
+      "ours_gain_pp": 19.0,
+      "paper_topk": 7.0,
+      "paper_adas": 25.2,
+      "paper_gain_pp": 18.2
+    },
+    "math500": {
+      "metric": "Exact Match",
+      "n": 500,
+      "nfe_topk": 64.0,
+      "nfe_adas": 64.0,
+      "ours_topk": 2.4,
+      "ours_adas": 17.8,
+      "ours_gain_pp": 15.4,
+      "paper_topk": 3.4,
+      "paper_adas": 19.2,
+      "paper_gain_pp": 15.8
+    },
+    "gsm8k": {
+      "metric": "Exact Match",
+      "n": 1319,
+      "nfe_topk": 32.0,
+      "nfe_adas": 32.0,
+      "ours_topk": 23.05,
+      "ours_adas": 39.27,
+      "ours_gain_pp": 16.22,
+      "ours_topk_strict": 22.06,
+      "ours_adas_strict": 39.73,
+      "ours_gain_strict_pp": 17.67,
+      "paper_topk": 22.67,
+      "paper_adas": 42.46,
+      "paper_gain_pp": 19.79
+    }
+  }
+}

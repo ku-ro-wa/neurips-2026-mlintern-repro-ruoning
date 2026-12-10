@@ -1,0 +1,21 @@
+2026-12-08:16:40:44,297 INFO     [lm_eval.__main__:307] Including path: lm_eval_tasks
+2026-12-08:16:40:56,516 INFO     [lm_eval.__main__:379] Selected Tasks: ['math500']
+2026-12-08:16:40:56,517 INFO     [lm_eval.evaluator:169] Setting random seed to 0 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-12-08:16:40:56,517 INFO     [lm_eval.evaluator:206] Initializing llada_dist model, with arguments: {'model_path': 'GSAI-ML/LLaDA-8B-Base', 'max_length': 4096, 'gen_length': 512, 'block_length': 512, 'steps': 64, 'sampler': 'attention_discounted', 'sampler_variant': 'attention_discounted', 'attention_discount_alpha': 40, 'attention_discount_mode': 'candidate_to_selected', 'attention_discount_score_rule': 'additive', 'attention_discount_selected_uncertainty': 'confidence_gap', 'attention_discount_aggregation': 'sequential', 'attention_capture_aggregation': 'last_layer_mean', 'is_check_greedy': False, 'pad_to_max_seq_len': False, 'generation_batch_size': 1, 'generation_stats_path': '/root/adas-work/out/math500_adas_stats.json'}
+2026-12-08:16:40:56,622 WARNING  [accelerate.utils.other:349] Detected kernel version 4.19.0, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards: 100%|██████████| 6/6 [00:00<00:00,  8.78it/s]
+2026-12-08:16:41:06,367 WARNING  [lm_eval.api.task:327] [Task: math500] has_training_docs and has_validation_docs are False, using test_docs as fewshot_docs but this is not recommended.
+2026-12-08:16:41:06,368 WARNING  [lm_eval.api.task:327] [Task: math500] has_training_docs and has_validation_docs are False, using test_docs as fewshot_docs but this is not recommended.
+2026-12-08:16:41:06,382 INFO     [lm_eval.evaluator:271] num_fewshot has been set to 0 for math500 in its config. Manual configuration will be ignored.
+2026-12-08:16:41:06,383 INFO     [lm_eval.api.task:420] Building contexts for math500 on rank 0...
+100%|██████████| 500/500 [00:00<00:00, 89248.11it/s]
+2026-12-08:16:41:06,401 INFO     [lm_eval.evaluator:517] Running generate_until requests
+Generating...: 100%|██████████| 500/500 [25:40<00:00,  3.08s/it]
+2026-12-08:17:06:48,107 INFO     [lm_eval.loggers.evaluation_tracker:209] Saving results aggregated
+2026-12-08:17:06:48,109 INFO     [lm_eval.loggers.evaluation_tracker:290] Saving per-sample results for: math500
+llada_dist (model_path=GSAI-ML/LLaDA-8B-Base,max_length=4096,gen_length=512,block_length=512,steps=64,sampler=attention_discounted,sampler_variant=attention_discounted,attention_discount_alpha=40,attention_discount_mode=candidate_to_selected,attention_discount_score_rule=additive,attention_discount_selected_uncertainty=confidence_gap,attention_discount_aggregation=sequential,attention_capture_aggregation=last_layer_mean,is_check_greedy=false,pad_to_max_seq_len=false,generation_batch_size=1,generation_stats_path=/root/adas-work/out/math500_adas_stats.json), gen_kwargs: (None), limit: None, num_fewshot: 0, batch_size: 1
+| Tasks |Version|Filter|n-shot|  Metric   |   |Value|   |Stderr|
+|-------|------:|------|-----:|-----------|---|----:|---|-----:|
+|math500|      1|none  |     0|exact_match|↑  |0.178|±  |0.0171|
+

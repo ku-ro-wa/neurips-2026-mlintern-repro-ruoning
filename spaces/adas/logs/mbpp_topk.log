@@ -1,0 +1,23 @@
+2026-12-08:14:54:44,410 INFO     [lm_eval.__main__:307] Including path: lm_eval_tasks
+2026-12-08:14:54:56,454 INFO     [lm_eval.__main__:379] Selected Tasks: ['mbpp']
+2026-12-08:14:54:56,455 INFO     [lm_eval.evaluator:169] Setting random seed to 0 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-12-08:14:54:56,455 INFO     [lm_eval.evaluator:206] Initializing llada_dist model, with arguments: {'model_path': 'GSAI-ML/LLaDA-8B-Base', 'max_length': 4096, 'gen_length': 512, 'block_length': 512, 'steps': 64, 'sampler': 'attention_discounted', 'sampler_variant': 'confidence_topk', 'attention_discount_alpha': 40, 'attention_discount_mode': 'candidate_to_selected', 'attention_discount_score_rule': 'additive', 'attention_discount_selected_uncertainty': 'confidence_gap', 'attention_discount_aggregation': 'sequential', 'attention_capture_aggregation': 'last_layer_mean', 'is_check_greedy': False, 'pad_to_max_seq_len': False, 'generation_batch_size': 1, 'generation_stats_path': '/root/adas-work/out/mbpp_topk_stats.json'}
+2026-12-08:14:54:56,545 WARNING  [accelerate.utils.other:349] Detected kernel version 4.19.0, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards: 100%|██████████| 6/6 [00:00<00:00, 107.66it/s]
+Generating train split: 100%|██████████| 374/374 [00:00<00:00, 30281.45 examples/s]
+Generating test split: 100%|██████████| 500/500 [00:00<00:00, 123419.96 examples/s]
+Generating validation split: 100%|██████████| 90/90 [00:00<00:00, 41887.19 examples/s]
+Generating prompt split: 100%|██████████| 10/10 [00:00<00:00, 5195.47 examples/s]
+2026-12-08:14:55:07,040 WARNING  [lm_eval.evaluator:275] Overwriting default num_fewshot of mbpp from 3 to 3
+2026-12-08:14:55:07,041 INFO     [lm_eval.api.task:420] Building contexts for mbpp on rank 0...
+100%|██████████| 500/500 [00:02<00:00, 170.18it/s]
+2026-12-08:14:55:09,993 INFO     [lm_eval.evaluator:517] Running generate_until requests
+Generating...: 100%|██████████| 500/500 [25:29<00:00,  3.06s/it]
+2026-12-08:15:21:56,307 INFO     [lm_eval.loggers.evaluation_tracker:209] Saving results aggregated
+2026-12-08:15:21:56,309 INFO     [lm_eval.loggers.evaluation_tracker:290] Saving per-sample results for: mbpp
+llada_dist (model_path=GSAI-ML/LLaDA-8B-Base,max_length=4096,gen_length=512,block_length=512,steps=64,sampler=attention_discounted,sampler_variant=confidence_topk,attention_discount_alpha=40,attention_discount_mode=candidate_to_selected,attention_discount_score_rule=additive,attention_discount_selected_uncertainty=confidence_gap,attention_discount_aggregation=sequential,attention_capture_aggregation=last_layer_mean,is_check_greedy=false,pad_to_max_seq_len=false,generation_batch_size=1,generation_stats_path=/root/adas-work/out/mbpp_topk_stats.json), gen_kwargs: (None), limit: None, num_fewshot: 3, batch_size: 1
+|Tasks|Version|Filter|n-shot| Metric  |   |Value|   |Stderr|
+|-----|------:|------|-----:|---------|---|----:|---|-----:|
+|mbpp |      1|none  |     3|pass_at_1|↑  |0.066|±  |0.0111|
+

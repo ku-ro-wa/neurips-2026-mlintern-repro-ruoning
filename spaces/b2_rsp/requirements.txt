@@ -1,0 +1,4 @@
+vllm==0.34.0
+datasets==3.6.0
+sympy==1.13.3
+math-verify[antlr4_13_2]==0.7.0

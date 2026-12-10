@@ -1,0 +1,127 @@
+{
+  "claim_id": "2605.11936/table-2",
+  "arxiv_id": "2605.11936",
+  "paper_title": "From Noise to Diversity: Random Embedding Injection in LLM Reasoning",
+  "verdict": "verified",
+  "entrypoint": "run.sh",
+  "hardware": "1x RTX 3080 (1.5B, $0) + 1x H100 80GB (7B, 12m 14s, $1.08)",
+  "runtime_min": 55,
+  "paper_reported": {
+    "1.5B_math500_base_to_rsp_pct": [
+      34.4,
+      48.8
+    ],
+    "1.5B_gsm8k_base_to_rsp_pct": [
+      37.45,
+      50.24
+    ],
+    "7B_math500_base_to_rsp_pct": [
+      52.2,
+      69.4
+    ],
+    "7B_gsm8k_base_to_rsp_pct": [
+      58.3,
+      75.88
+    ]
+  },
+  "ours_measured": {
+    "1.5B_math500_base_to_rsp_pct": [
+      33.8,
+      47.12
+    ],
+    "1.5B_gsm8k_base_to_rsp_pct": [
+      40.56,
+      51.34
+    ],
+    "7B_math500_base_to_rsp_pct": [
+      52.2,
+      70.12
+    ],
+    "7B_gsm8k_base_to_rsp_pct": [
+      60.12,
+      77.57
+    ]
+  },
+  "cells": {
+    "1.5B_math500": {
+      "ours_base_pct": 33.8,
+      "ours_rsp_mean_pct": 47.12,
+      "ours_rsp_sd_pct": 1.04,
+      "ours_rsp_seeds_pct": [
+        48.2,
+        46.6,
+        47.8,
+        45.6,
+        47.4
+      ],
+      "ours_gain_pp": 13.32,
+      "paper_base_pct": 34.4,
+      "paper_table2_mean_pct": 48.8,
+      "paper_table2_sd_pct": 2.09,
+      "paper_claim_1seed_pct": 51.0,
+      "truncation_base_count": 209,
+      "truncation_rsp_mean_count": 68,
+      "n_problems": 500
+    },
+    "1.5B_gsm8k": {
+      "ours_base_pct": 40.56,
+      "ours_rsp_mean_pct": 51.34,
+      "ours_rsp_sd_pct": 1.28,
+      "ours_rsp_seeds_pct": [
+        50.72,
+        49.43,
+        51.93,
+        52.69,
+        51.93
+      ],
+      "ours_gain_pp": 10.78,
+      "paper_base_pct": 37.45,
+      "paper_table2_mean_pct": 50.24,
+      "paper_table2_sd_pct": 2.09,
+      "paper_claim_1seed_pct": 50.64,
+      "truncation_base_count": 620,
+      "truncation_rsp_mean_count": 107,
+      "n_problems": 1319
+    },
+    "7B_math500": {
+      "ours_base_pct": 52.2,
+      "ours_rsp_mean_pct": 70.12,
+      "ours_rsp_sd_pct": 0.83,
+      "ours_rsp_seeds_pct": [
+        69.4,
+        69.2,
+        70.2,
+        70.6,
+        71.2
+      ],
+      "ours_gain_pp": 17.92,
+      "paper_base_pct": 52.2,
+      "paper_table2_mean_pct": 69.4,
+      "paper_table2_sd_pct": 1.03,
+      "paper_claim_1seed_pct": 70.4,
+      "truncation_base_count": 92,
+      "truncation_rsp_mean_count": 19,
+      "n_problems": 500
+    },
+    "7B_gsm8k": {
+      "ours_base_pct": 60.12,
+      "ours_rsp_mean_pct": 77.57,
+      "ours_rsp_sd_pct": 0.85,
+      "ours_rsp_seeds_pct": [
+        77.26,
+        79.0,
+        77.56,
+        76.72,
+        77.33
+      ],
+      "ours_gain_pp": 17.45,
+      "paper_base_pct": 58.3,
+      "paper_table2_mean_pct": 75.88,
+      "paper_table2_sd_pct": 0.36,
+      "paper_claim_1seed_pct": 75.97,
+      "truncation_base_count": 233,
+      "truncation_rsp_mean_count": 71,
+      "n_problems": 1319
+    }
+  }
+}

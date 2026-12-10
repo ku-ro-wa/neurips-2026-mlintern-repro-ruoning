@@ -1,0 +1,19 @@
+2026-12-08:15:46:20,553 INFO     [lm_eval.__main__:307] Including path: lm_eval_tasks
+2026-12-08:15:46:32,507 INFO     [lm_eval.__main__:379] Selected Tasks: ['mbpp']
+2026-12-08:15:46:32,509 INFO     [lm_eval.evaluator:169] Setting random seed to 0 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-12-08:15:46:32,509 INFO     [lm_eval.evaluator:206] Initializing llada_dist model, with arguments: {'model_path': 'GSAI-ML/LLaDA-8B-Base', 'max_length': 4096, 'gen_length': 512, 'block_length': 512, 'steps': 64, 'sampler': 'attention_discounted', 'sampler_variant': 'attention_discounted', 'attention_discount_alpha': 40, 'attention_discount_mode': 'candidate_to_selected', 'attention_discount_score_rule': 'additive', 'attention_discount_selected_uncertainty': 'confidence_gap', 'attention_discount_aggregation': 'sequential', 'attention_capture_aggregation': 'last_layer_mean', 'is_check_greedy': False, 'pad_to_max_seq_len': False, 'generation_batch_size': 1, 'generation_stats_path': '/root/adas-work/out/mbpp_adas_stats.json'}
+2026-12-08:15:46:32,609 WARNING  [accelerate.utils.other:349] Detected kernel version 4.19.0, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards: 100%|██████████| 6/6 [00:00<00:00,  8.80it/s]
+2026-12-08:15:46:43,377 WARNING  [lm_eval.evaluator:275] Overwriting default num_fewshot of mbpp from 3 to 3
+2026-12-08:15:46:43,378 INFO     [lm_eval.api.task:420] Building contexts for mbpp on rank 0...
+100%|██████████| 500/500 [00:02<00:00, 170.97it/s]
+2026-12-08:15:46:46,316 INFO     [lm_eval.evaluator:517] Running generate_until requests
+Generating...: 100%|██████████| 500/500 [26:32<00:00,  3.18s/it]
+2026-12-08:16:14:43,890 INFO     [lm_eval.loggers.evaluation_tracker:209] Saving results aggregated
+2026-12-08:16:14:43,892 INFO     [lm_eval.loggers.evaluation_tracker:290] Saving per-sample results for: mbpp
+llada_dist (model_path=GSAI-ML/LLaDA-8B-Base,max_length=4096,gen_length=512,block_length=512,steps=64,sampler=attention_discounted,sampler_variant=attention_discounted,attention_discount_alpha=40,attention_discount_mode=candidate_to_selected,attention_discount_score_rule=additive,attention_discount_selected_uncertainty=confidence_gap,attention_discount_aggregation=sequential,attention_capture_aggregation=last_layer_mean,is_check_greedy=false,pad_to_max_seq_len=false,generation_batch_size=1,generation_stats_path=/root/adas-work/out/mbpp_adas_stats.json), gen_kwargs: (None), limit: None, num_fewshot: 3, batch_size: 1
+|Tasks|Version|Filter|n-shot| Metric  |   |Value|   |Stderr|
+|-----|------:|------|-----:|---------|---|----:|---|-----:|
+|mbpp |      1|none  |     3|pass_at_1|↑  |0.256|±  |0.0195|
+

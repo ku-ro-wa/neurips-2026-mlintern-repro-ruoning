@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Random Soft Prompts (2605.11936) — Interactive Explainer</title>
+<style>
+  :root {
+    --bg: #0e0b1a; --panel: #17132b; --border: #2e2652; --ink: #f3f0ff; --muted: #a59ec9;
+    --accent: #c084fc; --pink: #f472b6; --good: #34d399; --bad: #fb7185; --amber: #fbbf24;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(1100px 550px at 85% -15%, #3b0764 0%, var(--bg) 55%);
+    color: var(--ink); line-height: 1.45;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 20px 26px; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 16px; }
+  h1 { margin: 0; font-size: 1.42rem; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); font-size: 0.89rem; margin-top: 4px; }
+  .badge { padding: 5px 12px; border-radius: 999px; font-size: 0.77rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; background: rgba(52,211,153,0.14); color: var(--good); border: 1px solid rgba(52,211,153,0.4); }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; align-items: center; }
+  .seg { display: inline-flex; background: #0a0814; border: 1px solid var(--border); border-radius: 10px; padding: 3px; }
+  .seg button { border: 0; background: transparent; color: var(--muted); padding: 7px 14px; border-radius: 7px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+  .seg button.active { background: #7e22ce; color: #fff; }
+  .grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 16px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: linear-gradient(180deg, var(--panel) 0%, #120e22 100%); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+  .kicker { font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; }
+  .card h2 { margin: 3px 0 10px; font-size: 1.02rem; }
+  .bar-group { margin: 12px 0; }
+  .bar-hdr { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 5px; }
+  .track { position: relative; height: 32px; background: #0a0814; border: 1px solid var(--border); border-radius: 9px; overflow: hidden; }
+  .fill { height: 100%; display: flex; align-items: center; padding-left: 10px; font-weight: 800; font-size: 0.86rem; color: #090612; transition: width 0.35s ease; }
+  .seed-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .seed-chip { background: #0c0918; border: 1px solid var(--border); border-radius: 8px; padding: 5px 9px; font-size: 0.78rem; }
+  .prompt-viz { background: #0a0814; border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; line-height: 1.55; margin: 10px 0; }
+  .tok-sys { color: #94a3b8; }
+  .tok-q { color: #e2e8f0; }
+  .tok-noise { display: inline-block; padding: 1px 6px; border-radius: 5px; background: rgba(244,114,182,0.22); border: 1px solid rgba(244,114,182,0.55); color: #fbcfe8; font-weight: 700; }
+  .trunc-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .tbox { background: #0b0816; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+  .tbox .k { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .tbox .v { font-size: 1.28rem; font-weight: 800; margin-top: 2px; }
+  .tbox .s { font-size: 0.77rem; color: var(--muted); }
+  .footer { margin-top: 14px; font-size: 0.78rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="kicker">NeurIPS 2026 Clean-Room Reproduction &amp; Explainer · arXiv 2605.11936</div>
+      <h1>How 20 Vectors of Pure Gaussian Noise Boost Greedy Math Accuracy by +18 Points</h1>
+      <div class="sub">Base <code>Qwen2.5-Math-{1.5B, 7B}</code> wrapped in a mismatched ChatML template: random embedding injection breaks 3,072-token rambling loops.</div>
+    </div>
+    <span class="badge">✓ Verified · 4/4 Cells × 5 Seeds</span>
+  </header>
+
+  <div class="controls">
+    <div class="seg" id="modelSeg">
+      <button data-model="1.5B">Qwen2.5-Math-1.5B</button>
+      <button data-model="7B" class="active">Qwen2.5-Math-7B</button>
+    </div>
+    <div class="seg" id="benchSeg">
+      <button data-bench="math500" class="active">MATH-500 (N=500)</button>
+      <button data-bench="gsm8k">GSM8K (N=1,319)</button>
+    </div>
+    <button id="rerollBtn" style="margin-left:auto;background:#1e1638;color:#f5d0fe;border:1px solid #6b21a8;border-radius:9px;padding:7px 13px;font-weight:700;font-size:0.82rem;cursor:pointer;">🎲 Highlight Next Random Draw (s0–s4)</button>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <div class="kicker">Measured Accuracy (Greedy Decoding, 3,072 Max Tokens)</div>
+      <h2 id="cellTitle">Qwen2.5-Math-7B · MATH-500</h2>
+
+      <div class="bar-group">
+        <div class="bar-hdr"><span>Baseline (no noise, ChatML template)</span><strong id="baseVal">52.20%</strong></div>
+        <div class="track"><div class="fill" id="baseBar" style="width:52.2%;background:#94a3b8;">52.20%</div></div>
+      </div>
+
+      <div class="bar-group">
+        <div class="bar-hdr"><span>+ Random Soft Prompt (<code>L=20</code>, 5-seed mean ± SD)</span><strong id="rspVal" style="color:var(--good);">70.12 ± 0.83% (+17.92 pp)</strong></div>
+        <div class="track"><div class="fill" id="rspBar" style="width:70.12%;background:linear-gradient(90deg,#c084fc,#34d399);">70.12%</div></div>
+      </div>
+
+      <div class="bar-group">
+        <div class="bar-hdr"><span>Paper Table 2 reference (5-seed mean ± SD)</span><strong id="paperVal" style="color:var(--accent);">52.20% → 69.40 ± 1.03%</strong></div>
+        <div class="track"><div class="fill" id="paperBar" style="width:69.4%;background:#7c3aed;color:#fff;">69.40%</div></div>
+      </div>
+
+      <div style="font-size:0.77rem;color:var(--muted);margin-top:10px;">All 5 independent random Gaussian draws (zero cherry-picking):</div>
+      <div class="seed-row" id="seedRow"></div>
+    </section>
+
+    <section class="card">
+      <div class="kicker">Why Does Pure Noise Help?</div>
+      <h2>The Format-Mismatch Rambling Mechanism</h2>
+
+      <div class="prompt-viz">
+        <span class="tok-sys">&lt;|im_start|&gt;system\nPlease reason step by step, put answer in \boxed{}.&lt;|im_end|&gt;\n</span>
+        <span class="tok-sys">&lt;|im_start|&gt;user\n</span><span class="tok-q">{math problem}</span>
+        <span class="tok-noise" id="noiseBadge">[RSP: 20 vectors ~ N(μ_E, σ_E²)]</span>
+        <span class="tok-sys">&lt;|im_end|&gt;\n&lt;|im_start|&gt;assistant\n</span>
+      </div>
+
+      <p style="font-size:0.84rem;color:#d8d3ef;margin:8px 0;">
+        A <strong>base</strong> (non-instruct) model was never trained on ChatML tags. Under greedy decoding, it frequently falls into repetitive rambling loops and hits the <strong>3,072-token limit</strong> without ever writing a final answer. Appending 20 random embedding vectors drawn from the model's own embedding distribution <code>N(μ_E, σ_E²)</code> perturbs early attention states just enough to knock it out of degenerate loops:
+      </p>
+
+      <div class="trunc-split">
+        <div class="tbox">
+          <div class="k">Baseline 3,072-Tok Truncations</div>
+          <div class="v" id="truncBase" style="color:var(--bad);">92 / 500</div>
+          <div class="s" id="truncBasePct">18.4% of problems hit cap</div>
+        </div>
+        <div class="tbox">
+          <div class="k">With RSP (5-Seed Mean)</div>
+          <div class="v" id="truncRsp" style="color:var(--good);">19 / 500</div>
+          <div class="s" id="truncDrop">−79% fewer truncated rollouts</div>
+        </div>
+      </div>
+
+      <div style="margin-top:10px;padding:9px 11px;background:#0a0814;border:1px solid var(--border);border-radius:9px;font-size:0.79rem;color:var(--muted);">
+        <strong style="color:#fff;">Clean-room artifact:</strong> Paper released no code. Reimplemented in <code>rsp_probe.py</code> (vLLM <code>prompt_embeds</code> + <code>math_verify</code>) across <strong>24 runs / 21,828 rollouts</strong> (1.5B on local RTX 3080, 7B on 1×H100 for $1.08).
+      </div>
+    </section>
+  </div>
+
+  <div class="footer">
+    <span>ArXiv 2605.11936 · Clean-room Open Artifact &amp; Explainer</span>
+    <span>See <code>README.md</code>, <code>rsp_probe.py</code>, <code>results.json</code>, and <code>logs/</code> in Files.</span>
+  </div>
+</div>
+
+<script>
+const CELLS = {
+  "1.5B:math500": { base: 33.80, mean: 47.12, sd: 1.04, seeds: [48.20, 46.60, 47.80, 45.60, 47.40], pBase: 34.40, pMean: 48.80, pSd: 2.09, tBase: 209, tRsp: 68, n: 500 },
+  "1.5B:gsm8k":   { base: 40.56, mean: 51.34, sd: 1.28, seeds: [50.72, 49.43, 51.93, 52.69, 51.93], pBase: 37.45, pMean: 50.24, pSd: 2.09, tBase: 620, tRsp: 107, n: 1319 },
+  "7B:math500":   { base: 52.20, mean: 70.12, sd: 0.83, seeds: [69.40, 69.20, 70.20, 70.60, 71.20], pBase: 52.20, pMean: 69.40, pSd: 1.03, tBase: 92, tRsp: 19, n: 500 },
+  "7B:gsm8k":     { base: 60.12, mean: 77.57, sd: 0.85, seeds: [77.26, 79.00, 77.56, 76.72, 77.33], pBase: 58.30, pMean: 75.88, pSd: 0.36, tBase: 233, tRsp: 71, n: 1319 }
+};
+
+let model = "7B", bench = "math500", hiSeed = 0;
+
+document.querySelectorAll("#modelSeg button").forEach(b => b.addEventListener("click", () => {
+  model = b.dataset.model;
+  document.querySelectorAll("#modelSeg button").forEach(x => x.classList.toggle("active", x === b));
+  render();
+}));
+document.querySelectorAll("#benchSeg button").forEach(b => b.addEventListener("click", () => {
+  bench = b.dataset.bench;
+  document.querySelectorAll("#benchSeg button").forEach(x => x.classList.toggle("active", x === b));
+  render();
+}));
+document.getElementById("rerollBtn").addEventListener("click", () => {
+  hiSeed = (hiSeed + 1) % 5;
+  render();
+});
+
+function render() {
+  const c = CELLS[`${model}:${bench}`];
+  const gain = c.mean - c.base;
+  document.getElementById("cellTitle").textContent = `Qwen2.5-Math-${model} · ${bench.toUpperCase()} (N=${c.n})`;
+  document.getElementById("baseVal").textContent = `${c.base.toFixed(2)}%`;
+  document.getElementById("baseBar").style.width = `${c.base}%`;
+  document.getElementById("baseBar").textContent = `${c.base.toFixed(2)}%`;
+
+  document.getElementById("rspVal").textContent = `${c.mean.toFixed(2)} ± ${c.sd.toFixed(2)}% (+${gain.toFixed(2)} pp)`;
+  document.getElementById("rspBar").style.width = `${c.mean}%`;
+  document.getElementById("rspBar").textContent = `${c.mean.toFixed(2)}%`;
+
+  document.getElementById("paperVal").textContent = `${c.pBase.toFixed(2)}% → ${c.pMean.toFixed(2)} ± ${c.pSd.toFixed(2)}%`;
+  document.getElementById("paperBar").style.width = `${c.pMean}%`;
+  document.getElementById("paperBar").textContent = `${c.pMean.toFixed(2)}%`;
+
+  document.getElementById("seedRow").innerHTML = c.seeds.map((v, i) => {
+    const active = i === hiSeed;
+    return `<span class="seed-chip" style="${active ? 'border-color:#f472b6;background:rgba(244,114,182,0.16);color:#fff;' : ''}">s${i}: <strong>${v.toFixed(2)}%</strong> (+${(v - c.base).toFixed(1)})</span>`;
+  }).join("");
+  document.getElementById("noiseBadge").textContent = `[RSP s${hiSeed}: 20 vectors ~ N(μ_E, σ_E²) → ${c.seeds[hiSeed].toFixed(2)}%]`;
+
+  const basePct = (c.tBase / c.n * 100).toFixed(1);
+  const dropPct = Math.round((1 - c.tRsp / c.tBase) * 100);
+  document.getElementById("truncBase").textContent = `${c.tBase} / ${c.n}`;
+  document.getElementById("truncBasePct").textContent = `${basePct}% of problems hit 3,072-token cap`;
+  document.getElementById("truncRsp").textContent = `${c.tRsp} / ${c.n}`;
+  document.getElementById("truncDrop").textContent = `−${dropPct}% fewer truncated rollouts`;
+}
+render();
+</script>
+</body>
+</html>

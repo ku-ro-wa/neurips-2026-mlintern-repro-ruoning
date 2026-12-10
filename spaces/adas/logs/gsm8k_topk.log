@@ -1,0 +1,22 @@
+2026-12-08:17:07:55,286 INFO     [lm_eval.__main__:307] Including path: lm_eval_tasks
+2026-12-08:17:08:07,339 INFO     [lm_eval.__main__:379] Selected Tasks: ['gsm8k']
+2026-12-08:17:08:07,341 INFO     [lm_eval.evaluator:169] Setting random seed to 0 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-12-08:17:08:07,341 INFO     [lm_eval.evaluator:206] Initializing llada_dist model, with arguments: {'model_path': 'GSAI-ML/LLaDA-8B-Base', 'max_length': 4096, 'gen_length': 256, 'block_length': 256, 'steps': 32, 'sampler': 'attention_discounted', 'sampler_variant': 'confidence_topk', 'attention_discount_alpha': 40, 'attention_discount_mode': 'candidate_to_selected', 'attention_discount_score_rule': 'additive', 'attention_discount_selected_uncertainty': 'confidence_gap', 'attention_discount_aggregation': 'sequential', 'attention_capture_aggregation': 'last_layer_mean', 'is_check_greedy': False, 'pad_to_max_seq_len': False, 'generation_batch_size': 1, 'generation_stats_path': '/root/adas-work/out/gsm8k_topk_stats.json'}
+2026-12-08:17:08:07,552 WARNING  [accelerate.utils.other:349] Detected kernel version 4.19.0, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards: 100%|██████████| 6/6 [00:00<00:00,  8.98it/s]
+Generating train split: 100%|██████████| 7473/7473 [00:00<00:00, 390171.46 examples/s]
+Generating test split: 100%|██████████| 1319/1319 [00:00<00:00, 209405.62 examples/s]
+2026-12-08:17:08:18,831 WARNING  [lm_eval.evaluator:275] Overwriting default num_fewshot of gsm8k from 5 to 8
+2026-12-08:17:08:18,831 INFO     [lm_eval.api.task:420] Building contexts for gsm8k on rank 0...
+100%|██████████| 1319/1319 [00:05<00:00, 228.45it/s]
+2026-12-08:17:08:24,622 INFO     [lm_eval.evaluator:517] Running generate_until requests
+Generating...: 100%|██████████| 1319/1319 [49:42<00:00,  2.26s/it]
+2026-12-08:17:58:09,399 INFO     [lm_eval.loggers.evaluation_tracker:209] Saving results aggregated
+2026-12-08:17:58:09,402 INFO     [lm_eval.loggers.evaluation_tracker:290] Saving per-sample results for: gsm8k
+llada_dist (model_path=GSAI-ML/LLaDA-8B-Base,max_length=4096,gen_length=256,block_length=256,steps=32,sampler=attention_discounted,sampler_variant=confidence_topk,attention_discount_alpha=40,attention_discount_mode=candidate_to_selected,attention_discount_score_rule=additive,attention_discount_selected_uncertainty=confidence_gap,attention_discount_aggregation=sequential,attention_capture_aggregation=last_layer_mean,is_check_greedy=false,pad_to_max_seq_len=false,generation_batch_size=1,generation_stats_path=/root/adas-work/out/gsm8k_topk_stats.json), gen_kwargs: (None), limit: None, num_fewshot: 8, batch_size: 1
+|Tasks|Version|     Filter     |n-shot|  Metric   |   |Value |   |Stderr|
+|-----|------:|----------------|-----:|-----------|---|-----:|---|-----:|
+|gsm8k|      3|flexible-extract|     8|exact_match|↑  |0.2305|±  |0.0116|
+|     |       |strict-match    |     8|exact_match|↑  |0.2206|±  |0.0114|
+

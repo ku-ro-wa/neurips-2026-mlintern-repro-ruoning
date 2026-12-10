@@ -1,0 +1,60 @@
+{
+ "args": {
+  "model": "Qwen/Qwen2.5-Math-7B",
+  "bench": "math500",
+  "seeds": [
+   -1,
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "L": 20,
+  "limit": 0,
+  "max_new": 3072,
+  "gpu_util": 0.85,
+  "out": "/root/b2-work/out",
+  "skip_existing": true
+ },
+ "mu_E": -2.5748367988853715e-05,
+ "sigma_E": 0.018415886908769608,
+ "results": {
+  "baseline": {
+   "acc": 52.2,
+   "n": 500,
+   "secs": 37.8,
+   "gen_tokens": 541786
+  },
+  "rsp_L20_s0": {
+   "acc": 69.4,
+   "n": 500,
+   "secs": 28.3,
+   "gen_tokens": 330447
+  },
+  "rsp_L20_s1": {
+   "acc": 69.2,
+   "n": 500,
+   "secs": 27.8,
+   "gen_tokens": 323228
+  },
+  "rsp_L20_s2": {
+   "acc": 70.2,
+   "n": 500,
+   "secs": 28.5,
+   "gen_tokens": 337605
+  },
+  "rsp_L20_s3": {
+   "acc": 70.6,
+   "n": 500,
+   "secs": 28.3,
+   "gen_tokens": 333671
+  },
+  "rsp_L20_s4": {
+   "acc": 71.2,
+   "n": 500,
+   "secs": 28.8,
+   "gen_tokens": 347591
+  }
+ }
+}
