@@ -112,10 +112,13 @@ next action.
   4. **Truth Compression (`2603.11749`)** — **`verified`** (20/20 runs, 0 scope caveats).
   5. **CFGRL (`2505.23458`)** — **`verified`** (40/40 runs across 2 OGBench mazes; optional fast `w=1` eval on saved checkpoints on 3080 desktop).
   *(Dropped from final 5: Gambling `2509.22818`, KGO `2611.04760`, DP-LoRA `2510.01137`.)*
-- **Build entries plan ($0 compute, before Dec 13 23:59 AoE):**
-  1. **Best Falsification ($1k Lor) on RaPO:** falsification/diagnostic script (`prep/rapo/` + `grpo_cfg.json` + KL=0 run) + 7-run HF dataset (`Ruo-ning/rapo-repro-runs`) + upstream code audit.
-  2. **Second build entry on B2 RSP (Open Artifact +/or Interactive Explainer):** clean-room RSP code + full 24-run / 21,828-rollout HF dataset (upload per-problem `.jsonl`s from 3080 desktop `runs/b2_probe/` & `runs/b2_7b/`) + interactive truncation/rambling explorer Space (with user-written README section).
-- **Next action:** Write missing `collect.py` scripts (`spaces/truth/`, `spaces/cfgrl/`), scrub & assemble all 5 public HF Spaces + the 2 build entries + agent-trace HF datasets, and draft skeletons/prompts for user-written takeaways before **Dec 13 23:59 AoE**.
+- **Build entries plan ($0 compute, before Dec 13 23:59 AoE; submission form enforces >=1 award category per submitted Space):**
+  1. **RaPO (`2605.09640`):** **Best Falsification ($1k Lor)** (`prep/rapo/` falsification/diagnostic scripts + `grpo_cfg.json` + KL=0 run + upstream code audit) + **Open Artifact** (public `Ruo-ning/rapo-repro-runs` 7-run dataset).
+  2. **B2 RSP (`2605.11936`):** **Open Artifact** (clean-room RSP code + full 24-run / 21,828-rollout HF dataset from 3080 desktop `runs/b2_probe/` & `runs/b2_7b/`) + **Best Explainer** (single-page interactive truncation/rambling explorer Space, with user-written README section).
+  3. **ADAS (`2606.10829`):** **Open Artifact** (patched LLaDA-8B eval harness + `check_batch_equiv.py` left-padding diagnostic + 8-arm per-sample JSONLs & NFE dataset).
+  4. **Truth Compression (`2603.11749`):** **Best Explainer** (single-page interactive scaling & random-vs-coherent probability-mass explorer, with user-written README section) and/or **Open Artifact** (20-run dataset).
+  5. **CFGRL (`2505.23458`):** **Open Artifact** (reusable OGBench `eval_ckpt.py` harness + 40-run per-goal/per-checkpoint success dataset).
+- **Next action:** Scrub & assemble all 5 public HF Spaces (each with `run.sh`, pinned env/`uv.lock`, `results.json` + README table, `logs/`, verdict, raw `format:agent-traces` HF dataset) + build entries + skeletons/prompts for user-written takeaways before **Dec 13 23:59 AoE**. Submission form (`Neurips-2026-MLIntern-Repro/neurips26-submission-form`) is live (also an MCP server).
 - **Completed Lor/cloud execution log (2026-12-08–10):**
   1. ~~**B2 (`2605.11936`, Random Soft Prompts):**~~ **DONE & VERIFIED** (`runs/b2_results.md`; 1.5B local $0 + 7B Lor 1×H100 **$1.08**, 12m 14s).
   2. ~~**ADAS (`2606.10829`, Diffusion LLM Sampler):**~~ **DONE & VERIFIED** (`runs/adas_results.md`; all 4 benchmarks × 2 arms at `k=8`, `bs=1` on Lor 1×H200/H100, ~$22.60; HumanEval 6.10→16.46%, MBPP 6.60→25.60%, MATH500 2.40→17.80%, GSM8K 23.05→39.27% flex / 22.06→39.73% strict; NFE identically matched 64/64 and 32/32).
