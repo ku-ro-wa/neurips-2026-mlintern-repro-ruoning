@@ -48,6 +48,8 @@ GENERIC = [
     (re.compile(r"\bDESKTOP-[A-Z0-9]{5,}\b"), "<host>"),
     (re.compile(r"/mnt/c/Users/([A-Za-z0-9._-]{2,})/"), lambda m: m.group(0) if m.group(1).lower() in HOME_OK else "/mnt/c/Users/user/"),
     (re.compile(r"(?:/Users|/home)/([A-Za-z0-9._-]{2,})/"), lambda m: m.group(0) if m.group(1).lower() in HOME_OK else "/home/user/"),
+    (re.compile(r"## User profile\n.*?(?=\n## Environment)", re.S), "## User profile\n\n<redacted>"),
+    (re.compile(r"## User profile\\n.*?(?=\\n## Environment)"), "## User profile\\n\\n<redacted>"),
 ]
 
 
