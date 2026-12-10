@@ -20,7 +20,7 @@ tags:
 - **Upstream repository:** `Rai220/compression-drives-truth` @ `7e359d192ce00774f4f6cca3fdfc06894ea8d2f2`
 - **Verdict:** **`VERIFIED`**
 - **Hardware & cost:** Local 1× NVIDIA RTX 3080 (10 GB VRAM), ~5 hours total for all 20 runs ($0 cloud compute)
-- **Agent trace:** `https://huggingface.co/datasets/Ruo-ning/neurips26-repro-traces/tree/main/truth-compression` *(pending upload)*
+- **Agent trace:** `https://huggingface.co/datasets/Ruo-ning/neurips26-repro-traces`
 
 ## Results (Ours vs. Paper Table 1)
 

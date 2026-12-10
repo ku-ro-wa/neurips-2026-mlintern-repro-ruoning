@@ -21,10 +21,10 @@ tags:
 - **Official code:** **None released** — this is a **clean-room reimplementation** (`rsp_probe.py`) written directly from the paper's appendix using vLLM `0.34.0` `prompt_embeds` and `math_verify` symbolic grading.
 - **Verdict:** **`VERIFIED`**
 - **Award entries:**
-  - **Open Artifact:** Standalone clean-room RSP implementation (`rsp_probe.py`) + 24-run / 21,828-rollout benchmark outputs (`runs/` + full `.jsonl` rollout dataset).
+  - **Open Artifact:** Standalone clean-room RSP implementation (`rsp_probe.py`) + public 24-run / 21,828-rollout dataset ([`Ruo-ning/b2-rsp-repro-runs`](https://huggingface.co/datasets/Ruo-ning/b2-rsp-repro-runs)).
   - **Best Explainer:** Single-page interactive Space (`index.html`) showing *why* injecting pure Gaussian noise boosts greedy math accuracy by +10.8 to +17.9 pp by breaking 3,072-token ChatML rambling loops.
 - **Hardware & cost:** `1.5B` on local 1× RTX 3080 ($0); `7B` on Lor 1× H100 80GB (`12m 14s`, `$1.08`).
-- **Agent trace:** `https://huggingface.co/datasets/Ruo-ning/neurips26-repro-traces/tree/main/b2-rsp` *(pending upload)*
+- **Agent trace:** `https://huggingface.co/datasets/Ruo-ning/neurips26-repro-traces`
 
 ## Results (Ours vs. Paper Table 2)
 

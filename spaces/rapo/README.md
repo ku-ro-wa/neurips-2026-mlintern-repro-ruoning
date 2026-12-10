@@ -23,7 +23,7 @@ tags:
 - **Falsification script:** `falsify_rapo.py` (offline verification on all 7 runs + CTAN bug proof in `<1s`; `--run-live` runs full GPU reproduction via `run.sh`)
 - **Falsification kind:** *The result doesn't hold under the paper's own setup* (plus upstream code-vs-paper discrepancies documented below)
 - **Open Artifact dataset (full raw logs, `experiment_log.jsonl`, `generations.log`, `pip_freeze.txt`):** `https://huggingface.co/datasets/Ruo-ning/rapo-repro-runs`
-- **Agent trace:** `https://huggingface.co/datasets/Ruo-ning/neurips26-repro-traces/tree/main/rapo` *(pending upload)*
+- **Agent trace:** `https://huggingface.co/datasets/Ruo-ning/neurips26-repro-traces`
 
 ## Headline Results (Ours vs. Paper Table 1 & Table 8)
 

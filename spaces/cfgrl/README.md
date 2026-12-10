@@ -21,7 +21,7 @@ tags:
 - **Verdict:** **`VERIFIED`**
 - **Award entry (Open Artifact):** Reusable OGBench checkpoint evaluator (`eval_ckpt.py`, 5 goals × 50 episodes across 800K/900K/1M checkpoints), offline W&B-free launcher (`run_nowandb.py`), and complete 40-run per-seed / per-checkpoint dataset (`results.json` + `logs/`).
 - **Hardware & cost:** Local 1× NVIDIA RTX 3080 (10 GB VRAM), ~36 GPU-hours across 40 runs ($0 cloud compute)
-- **Agent trace:** `https://huggingface.co/datasets/Ruo-ning/neurips26-repro-traces/tree/main/cfgrl` *(pending upload)*
+- **Agent trace:** `https://huggingface.co/datasets/Ruo-ning/neurips26-repro-traces`
 
 ## Results (Ours vs. Paper Table 3)
 

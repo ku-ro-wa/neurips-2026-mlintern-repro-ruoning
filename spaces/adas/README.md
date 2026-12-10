@@ -19,9 +19,9 @@ tags:
 - **Claim source:** Table 19 (`GSAI-ML/LLaDA-8B-Base`, fixed Top-`k=8`, `temperature=0`, `generation_batch_size=1`, `alpha=40`, matched NFE: `64` on HumanEval/MBPP/MATH-500 and `32` on GSM8K)
 - **Upstream repository:** `yusufsahin99/ADAS` @ `ba936d2839e04cf5483706bbaf5d64f59d8fe3b9` (MIT) + minimal documented 1-line fix (`eval_llada.py:479`: `gamma=self.gamma` → `dbes_gamma=self.gamma`)
 - **Verdict:** **`VERIFIED`**
-- **Award entry (Open Artifact):** Patched end-to-end LLaDA-8B evaluation driver (`run.sh` + `run_adas_h100.sh`), standalone left-padding batch-equivalence diagnostic (`check_batch_equiv.py`), and all 8 benchmark arm summaries, logs, and exact NFE measurements.
+- **Award entry (Open Artifact):** Patched end-to-end LLaDA-8B evaluation driver (`run.sh` + `run_adas_h100.sh`), standalone left-padding batch-equivalence diagnostic (`check_batch_equiv.py`), and public 8-arm per-sample JSONL, NFE stats, and results dataset ([`Ruo-ning/adas-repro-runs`](https://huggingface.co/datasets/Ruo-ning/adas-repro-runs)).
 - **Hardware & cost:** Lor 1× H200 (first 7 arms) + Lor 1× H100 (final `gsm8k_adas` arm), ~$22.60 total.
-- **Agent trace:** `https://huggingface.co/datasets/Ruo-ning/neurips26-repro-traces/tree/main/adas` *(pending upload)*
+- **Agent trace:** `https://huggingface.co/datasets/Ruo-ning/neurips26-repro-traces`
 
 ## Results (Ours vs. Paper Table 19)
 
