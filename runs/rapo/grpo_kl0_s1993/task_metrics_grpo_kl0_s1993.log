@@ -1,0 +1,10 @@
+{"task": 1, "last_acc": 90.8766, "average_acc": 90.8766, "last_acc_details": {"task1": 90.8766}, "forgetting_rate": null}
+{"task": 2, "last_acc": 92.7688, "average_acc": 91.8227, "last_acc_details": {"task1": 95.5277, "task2": 89.6341}, "forgetting_rate": 0.0}
+{"task": 3, "last_acc": 93.0194, "average_acc": 92.2216, "last_acc_details": {"task1": 93.0233, "task2": 94.1057, "task3": 92.3077}, "forgetting_rate": 1.2522}
+{"task": 4, "last_acc": 92.6477, "average_acc": 92.3281, "last_acc_details": {"task1": 92.3077, "task2": 93.4959, "task3": 94.0318, "task4": 90.5844}, "forgetting_rate": 1.2766}
+{"task": 5, "last_acc": 91.6667, "average_acc": 92.1958, "last_acc_details": {"task1": 88.7299, "task2": 92.2764, "task3": 93.2361, "task4": 90.9091, "task5": 92.6829}, "forgetting_rate": 2.3557}
+{"task": 6, "last_acc": 90.757, "average_acc": 91.956, "last_acc_details": {"task1": 88.551, "task2": 92.0732, "task3": 89.6552, "task4": 90.7468, "task5": 92.3577, "task6": 91.6497}, "forgetting_rate": 2.7747}
+{"task": 7, "last_acc": 87.3883, "average_acc": 91.3035, "last_acc_details": {"task1": 77.6386, "task2": 87.8049, "task3": 83.4218, "task4": 87.1753, "task5": 91.0569, "task6": 91.0387, "task7": 94.4444}, "forgetting_rate": 6.7951}
+{"task": 8, "last_acc": 79.5802, "average_acc": 89.8381, "last_acc_details": {"task1": 58.4973, "task2": 80.4878, "task3": 65.7825, "task4": 77.7597, "task5": 87.3171, "task6": 87.169, "task7": 92.9739, "task8": 90.2946}, "forgetting_rate": 14.7663}
+{"task": 9, "last_acc": 79.269, "average_acc": 88.6637, "last_acc_details": {"task1": 62.6118, "task2": 73.1707, "task3": 65.1194, "task4": 73.3766, "task5": 85.6911, "task6": 84.7251, "task7": 89.2157, "task8": 88.9081, "task9": 92.7302}, "forgetting_rate": 15.1034}
+{"task": 10, "last_acc": 84.4167, "average_acc": 88.239, "last_acc_details": {"task1": 72.2719, "task2": 77.8455, "task3": 77.9841, "task4": 83.7662, "task5": 81.4634, "task6": 85.5397, "task7": 88.8889, "task8": 88.7348, "task9": 92.2456, "task10": 94.1353}, "forgetting_rate": 9.7373}
