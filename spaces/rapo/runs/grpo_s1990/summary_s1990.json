@@ -1,0 +1,309 @@
+{
+ "paper": "2605.09640 RaPO",
+ "repo": "LMMMEng/RaPO@b6f76fe",
+ "arm": "grpo",
+ "class_order_seed": 1990,
+ "setting": "inr (ImageNet-R) 5-shot CIL, 10 tasks x 20 classes, Qwen2-VL-2B-Instruct",
+ "arm_config": "prep/rapo/grpo_cfg.json: ctan.enable=false, retention_reward.enable=false, anchor_ref.activate_from_task=999 (sequential GRPO through image_cls_cil_rapo; no upstream GRPO launcher)",
+ "hardware": "Lor 1xH100 80GB, 8 vCPU, 96 GiB RAM ($4.906/h), VM 91491e3f",
+ "deviations": [
+  "NUM_GPUS=1 (paper scripts default 4)",
+  "worker.rollout.gpu_memory_utilization=0.55",
+  "dep pins: xgrammar==0.1.17, pyarrow==20.0.0, omegaconf==2.3.0, setuptools<80",
+  "--save_task_ckpt none"
+ ],
+ "final": {
+  "last_acc": 78.1833,
+  "average_acc": 86.6072,
+  "forgetting_rate": 14.623
+ },
+ "paper_table1_grpo_inr_10task": {
+  "last_acc": "74.67 +- 1.27",
+  "forgetting_rate": "20.02 +- 4.91",
+  "note": "paper: mean +- std over 3 class orders; ours is 1 seed"
+ },
+ "paired_vs_rapo_s1990": {
+  "rapo_final": {
+   "last_acc": 84.1833,
+   "average_acc": 87.5911,
+   "forgetting_rate": 8.3339
+  },
+  "rapo_minus_grpo": {
+   "last_acc": 6.0,
+   "average_acc": 0.9839,
+   "forgetting_rate": -6.2891
+  },
+  "paper_rapo_minus_grpo": {
+   "last_acc": 11.25,
+   "forgetting_rate": -15.33
+  }
+ },
+ "tasks": [
+  {
+   "task": 1,
+   "last_acc": 91.6168,
+   "average_acc": 91.6168,
+   "forgetting_rate": null,
+   "per_task_acc": {
+    "task1": 91.6168
+   },
+   "wall_s": 484,
+   "train_s": 205.8,
+   "eval_and_other_s": 278.2,
+   "train_steps": 24,
+   "resp_len_max": 505.0,
+   "resp_len_mean": 74.6,
+   "resp_clip_ratio_max": 0.0,
+   "prompt_len_max": 278.0,
+   "prompt_clip_ratio_max": 0.0,
+   "peak_host_ram_used_mib": 51513,
+   "peak_vram_used_mib": 93550,
+   "peak_torch_reserved_gb": 58.13
+  },
+  {
+   "task": 2,
+   "last_acc": 92.0524,
+   "average_acc": 91.8346,
+   "forgetting_rate": 0.0,
+   "per_task_acc": {
+    "task1": 94.2116,
+    "task2": 90.3727
+   },
+   "wall_s": 387,
+   "train_s": 176.4,
+   "eval_and_other_s": 210.6,
+   "train_steps": 24,
+   "resp_len_max": 431.0,
+   "resp_len_mean": 82.5,
+   "resp_clip_ratio_max": 0.0,
+   "prompt_len_max": 342.0,
+   "prompt_clip_ratio_max": 0.0,
+   "peak_host_ram_used_mib": 53297,
+   "peak_vram_used_mib": 93646,
+   "peak_torch_reserved_gb": 63.28
+  },
+  {
+   "task": 3,
+   "last_acc": 91.8891,
+   "average_acc": 91.8527,
+   "forgetting_rate": 0.0,
+   "per_task_acc": {
+    "task1": 94.6108,
+    "task2": 91.4596,
+    "task3": 90.47
+   },
+   "wall_s": 443,
+   "train_s": 185.1,
+   "eval_and_other_s": 257.9,
+   "train_steps": 24,
+   "resp_len_max": 840.0,
+   "resp_len_mean": 70.3,
+   "resp_clip_ratio_max": 0.0,
+   "prompt_len_max": 394.0,
+   "prompt_clip_ratio_max": 0.0,
+   "peak_host_ram_used_mib": 53627,
+   "peak_vram_used_mib": 95074,
+   "peak_torch_reserved_gb": 63.28
+  },
+  {
+   "task": 4,
+   "last_acc": 90.9947,
+   "average_acc": 91.6382,
+   "forgetting_rate": 1.7956,
+   "per_task_acc": {
+    "task1": 89.8204,
+    "task2": 90.9938,
+    "task3": 90.3394,
+    "task4": 93.0451
+   },
+   "wall_s": 697,
+   "train_s": 211.3,
+   "eval_and_other_s": 485.7,
+   "train_steps": 24,
+   "resp_len_max": 1153.0,
+   "resp_len_mean": 156.6,
+   "resp_clip_ratio_max": 0.0,
+   "prompt_len_max": 456.0,
+   "prompt_clip_ratio_max": 0.0,
+   "peak_host_ram_used_mib": 54215,
+   "peak_vram_used_mib": 93406,
+   "peak_torch_reserved_gb": 69.01
+  },
+  {
+   "task": 5,
+   "last_acc": 88.5792,
+   "average_acc": 91.0264,
+   "forgetting_rate": 3.968,
+   "per_task_acc": {
+    "task1": 82.2355,
+    "task2": 90.6832,
+    "task3": 89.8172,
+    "task4": 90.9774,
+    "task5": 87.7756
+   },
+   "wall_s": 857,
+   "train_s": 276.5,
+   "eval_and_other_s": 580.5,
+   "train_steps": 24,
+   "resp_len_max": 2048.0,
+   "resp_len_mean": 237.8,
+   "resp_clip_ratio_max": 0.015625,
+   "prompt_len_max": 517.0,
+   "prompt_clip_ratio_max": 0.0,
+   "peak_host_ram_used_mib": 54117,
+   "peak_vram_used_mib": 95074,
+   "peak_torch_reserved_gb": 69.01
+  },
+  {
+   "task": 6,
+   "last_acc": 88.5747,
+   "average_acc": 90.6178,
+   "forgetting_rate": 3.9157,
+   "per_task_acc": {
+    "task1": 81.4371,
+    "task2": 90.0621,
+    "task3": 89.0339,
+    "task4": 89.4737,
+    "task5": 90.1804,
+    "task6": 90.2357
+   },
+   "wall_s": 946,
+   "train_s": 278.3,
+   "eval_and_other_s": 667.7,
+   "train_steps": 24,
+   "resp_len_max": 2048.0,
+   "resp_len_mean": 230.4,
+   "resp_clip_ratio_max": 0.03125,
+   "prompt_len_max": 580.0,
+   "prompt_clip_ratio_max": 0.0,
+   "peak_host_ram_used_mib": 54208,
+   "peak_vram_used_mib": 93406,
+   "peak_torch_reserved_gb": 69.21
+  },
+  {
+   "task": 7,
+   "last_acc": 85.5041,
+   "average_acc": 89.8873,
+   "forgetting_rate": 8.1173,
+   "per_task_acc": {
+    "task1": 63.2735,
+    "task2": 84.9379,
+    "task3": 88.2507,
+    "task4": 87.594,
+    "task5": 87.1743,
+    "task6": 90.0673,
+    "task7": 93.2787
+   },
+   "wall_s": 1215,
+   "train_s": 303.6,
+   "eval_and_other_s": 911.4,
+   "train_steps": 24,
+   "resp_len_max": 2048.0,
+   "resp_len_mean": 253.0,
+   "resp_clip_ratio_max": 0.03125,
+   "prompt_len_max": 643.0,
+   "prompt_clip_ratio_max": 0.0,
+   "peak_host_ram_used_mib": 54463,
+   "peak_vram_used_mib": 93408,
+   "peak_torch_reserved_gb": 74.03
+  },
+  {
+   "task": 8,
+   "last_acc": 81.1971,
+   "average_acc": 88.801,
+   "forgetting_rate": 11.5634,
+   "per_task_acc": {
+    "task1": 54.8902,
+    "task2": 78.1056,
+    "task3": 81.9843,
+    "task4": 82.5188,
+    "task5": 83.1663,
+    "task6": 88.7205,
+    "task7": 92.9508,
+    "task8": 83.3333
+   },
+   "wall_s": 1388,
+   "train_s": 297.0,
+   "eval_and_other_s": 1091.0,
+   "train_steps": 24,
+   "resp_len_max": 2048.0,
+   "resp_len_mean": 184.6,
+   "resp_clip_ratio_max": 0.015625,
+   "prompt_len_max": 705.0,
+   "prompt_clip_ratio_max": 0.0,
+   "peak_host_ram_used_mib": 54810,
+   "peak_vram_used_mib": 93912,
+   "peak_torch_reserved_gb": 74.02
+  },
+  {
+   "task": 9,
+   "last_acc": 77.4807,
+   "average_acc": 87.5432,
+   "forgetting_rate": 14.6256,
+   "per_task_acc": {
+    "task1": 51.497,
+    "task2": 66.4596,
+    "task3": 79.6345,
+    "task4": 74.0602,
+    "task5": 80.3607,
+    "task6": 82.4916,
+    "task7": 92.459,
+    "task8": 82.646,
+    "task9": 83.8765
+   },
+   "wall_s": 1494,
+   "train_s": 290.5,
+   "eval_and_other_s": 1203.5,
+   "train_steps": 24,
+   "resp_len_max": 1191.0,
+   "resp_len_mean": 185.3,
+   "resp_clip_ratio_max": 0.0,
+   "prompt_len_max": 770.0,
+   "prompt_clip_ratio_max": 0.0,
+   "peak_host_ram_used_mib": 55594,
+   "peak_vram_used_mib": 93408,
+   "peak_torch_reserved_gb": 74.02
+  },
+  {
+   "task": 10,
+   "last_acc": 78.1833,
+   "average_acc": 86.6072,
+   "forgetting_rate": 14.623,
+   "per_task_acc": {
+    "task1": 47.3054,
+    "task2": 53.5714,
+    "task3": 77.5457,
+    "task4": 73.4962,
+    "task5": 77.7555,
+    "task6": 88.7205,
+    "task7": 93.4426,
+    "task8": 83.5052,
+    "task9": 88.3362,
+    "task10": 92.598
+   },
+   "wall_s": 1503,
+   "train_s": 315.0,
+   "eval_and_other_s": 1188.0,
+   "train_steps": 24,
+   "resp_len_max": 1408.0,
+   "resp_len_mean": 170.0,
+   "resp_clip_ratio_max": 0.0,
+   "prompt_len_max": 836.0,
+   "prompt_clip_ratio_max": 0.0,
+   "peak_host_ram_used_mib": 55155,
+   "peak_vram_used_mib": 94762,
+   "peak_torch_reserved_gb": 74.02
+  }
+ ],
+ "timings_s": {
+  "env_install": 63,
+  "dataset_prep": 68,
+  "model_download": 15,
+  "run_total": 9420,
+  "script_total": 9567
+ },
+ "peak_host_ram_used_mib": 55594,
+ "peak_vram_used_mib": 95074,
+ "vm_running_hours": 2.98,
+ "vm_cost_usd": 14.62
+}

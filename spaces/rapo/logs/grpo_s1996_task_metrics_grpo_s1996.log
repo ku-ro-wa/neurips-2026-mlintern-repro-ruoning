@@ -1,0 +1,10 @@
+{"task": 1, "last_acc": 92.4188, "average_acc": 92.4188, "last_acc_details": {"task1": 92.4188}, "forgetting_rate": null}
+{"task": 2, "last_acc": 92.7524, "average_acc": 92.5856, "last_acc_details": {"task1": 95.8484, "task2": 89.9174}, "forgetting_rate": 0.0}
+{"task": 3, "last_acc": 92.9477, "average_acc": 92.7063, "last_acc_details": {"task1": 93.8628, "task2": 92.8926, "task3": 92.2256}, "forgetting_rate": 0.9928}
+{"task": 4, "last_acc": 92.8154, "average_acc": 92.7335, "last_acc_details": {"task1": 92.9603, "task2": 92.2314, "task3": 92.378, "task4": 93.7824}, "forgetting_rate": 1.1831}
+{"task": 5, "last_acc": 91.1486, "average_acc": 92.4166, "last_acc_details": {"task1": 90.0722, "task2": 91.7355, "task3": 92.6829, "task4": 93.9551, "task5": 86.9258}, "forgetting_rate": 1.7333}
+{"task": 6, "last_acc": 90.5317, "average_acc": 92.1024, "last_acc_details": {"task1": 87.9061, "task2": 90.0826, "task3": 91.1585, "task4": 93.437, "task5": 87.9859, "task6": 92.4596}, "forgetting_rate": 2.5589}
+{"task": 7, "last_acc": 90.0358, "average_acc": 91.8072, "last_acc_details": {"task1": 84.4765, "task2": 89.2562, "task3": 90.8537, "task4": 92.7461, "task5": 87.6325, "task6": 93.3573, "task7": 91.4671}, "forgetting_rate": 3.0666}
+{"task": 8, "last_acc": 88.7508, "average_acc": 91.4251, "last_acc_details": {"task1": 82.3105, "task2": 85.7851, "task3": 89.4817, "task4": 92.4007, "task5": 85.8657, "task6": 92.4596, "task7": 90.7186, "task8": 90.5694}, "forgetting_rate": 4.1668}
+{"task": 9, "last_acc": 86.1271, "average_acc": 90.8365, "last_acc_details": {"task1": 75.2708, "task2": 76.1983, "task3": 86.4329, "task4": 90.8463, "task5": 84.0989, "task6": 91.7415, "task7": 90.4192, "task8": 89.1459, "task9": 90.0307}, "forgetting_rate": 6.8256}
+{"task": 10, "last_acc": 81.1167, "average_acc": 89.8645, "last_acc_details": {"task1": 55.7762, "task2": 62.8099, "task3": 80.7927, "task4": 86.7012, "task5": 77.3852, "task6": 88.5099, "task7": 86.8263, "task8": 87.5445, "task9": 90.4908, "task10": 92.0133}, "forgetting_rate": 12.4903}

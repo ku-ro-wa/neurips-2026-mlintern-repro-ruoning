@@ -1,0 +1,46 @@
+{
+ "paper": "2605.09640 RaPO",
+ "repo": "LMMMEng/RaPO@b6f76fe",
+ "setting": "inr 10-task (20 classes/task), 5-shot, Qwen2-VL-2B-Instruct, class_order_seed=1990, tasks 1-2 only",
+ "hardware": "Lor 1xH100 80GB, 8 vCPU, 96 GiB RAM ($4.906/h)",
+ "deviations": [
+  "NUM_GPUS=1 (paper scripts default 4)",
+  "worker.rollout.gpu_memory_utilization=0.55 (default 0.8 OOMs on 1 GPU in Task 2)",
+  "dep pins: xgrammar==0.1.17, pyarrow==20.0.0, omegaconf==2.3.0, setuptools<80",
+  "task count capped at 2 via prep/rapo/limit_tasks.py"
+ ],
+ "results": {
+  "task1": {
+   "last_acc": 92.6148,
+   "forgetting_rate": null
+  },
+  "task2": {
+   "last_acc": 91.8777,
+   "average_acc": 92.2462,
+   "T1": 94.4112,
+   "T2": 89.9068,
+   "forgetting_rate": 0.0
+  }
+ },
+ "attempt2_task1_last_acc": 92.02,
+ "timings_s": {
+  "env_install_cold": 77,
+  "dataset_prep_cold": 121,
+  "model_download": 34,
+  "run_init_ray_vllm_anchor": 118,
+  "task1_total": 298,
+  "task1_train_24_steps": 201.1,
+  "task1_eval_1200_samples": 97,
+  "task2_total": 344,
+  "task2_train_24_steps": 200.7,
+  "task2_eval_2400_samples": 143,
+  "run_total": 764
+ },
+ "peak_vram_mib": 62072,
+ "peak_host_ram_used_mib": 58595,
+ "vm_cost_usd": {
+  "vm1_48GiB_lost": 2.75,
+  "vm2_96GiB": 3.3,
+  "total": 6.05
+ }
+}

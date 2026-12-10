@@ -1,0 +1,325 @@
+{
+  "claim_id": "2605.09640/table-1",
+  "arxiv_id": "2605.09640",
+  "paper_title": "Overcoming Catastrophic Forgetting in Visual Continual Learning with Retention-Aware Policy Optimization",
+  "verdict": "falsified",
+  "falsification_script": "falsify_rapo.py",
+  "falsification_kind": "The result doesn't hold under the paper's own setup",
+  "entrypoint": "run.sh",
+  "hardware": "1x H100/H200 (s1990) + 1x A100-80GB (s1993, s1996, grpo_kl0_s1993)",
+  "runtime_min": 1160,
+  "paper_reported": {
+    "rapo_last_acc_pct": 85.92,
+    "rapo_last_acc_sd": 1.82,
+    "rapo_forgetting_rate_pct": 4.69,
+    "grpo_last_acc_pct": 74.67,
+    "grpo_last_acc_sd": 1.27,
+    "grpo_forgetting_rate_pct": 20.02,
+    "gap_last_acc_pp": 11.25,
+    "gap_forgetting_pp": -15.33,
+    "grpo_wo_kl_last_acc_pct": 73.63
+  },
+  "ours_measured": {
+    "rapo_last_acc_pct": 85.1389,
+    "rapo_last_acc_sd": 1.35,
+    "rapo_forgetting_rate_pct": 6.1316,
+    "grpo_last_acc_pct": 82.3167,
+    "grpo_last_acc_sd": 4.8461,
+    "grpo_forgetting_rate_pct": 10.6937,
+    "paired_gap_last_acc_pp": 2.8222,
+    "paired_gap_last_acc_sd": 3.5233,
+    "paired_gap_last_acc_p": 0.2997,
+    "paired_gap_forgetting_pp": -4.5622,
+    "paired_gap_forgetting_p": 0.1617,
+    "grpo_wo_kl_s1993_last_acc_pct": 84.4167
+  },
+  "details": {
+    "paper": "2605.09640 RaPO",
+    "repo": "LMMMEng/RaPO@b6f76fe",
+    "setting": "ImageNet-R 5-shot rehearsal-free CIL, 10 tasks x 20 classes, Qwen2-VL-2B-Instruct",
+    "seeds": [
+      1990,
+      1993,
+      1996
+    ],
+    "paper_reference": {
+      "table1_rapo": {
+        "last_acc": 85.92,
+        "last_acc_sd": 1.82,
+        "forgetting_rate": 4.69,
+        "fr_sd": 1.71
+      },
+      "table1_grpo": {
+        "last_acc": 74.67,
+        "last_acc_sd": 1.27,
+        "forgetting_rate": 20.02,
+        "fr_sd": 4.91
+      },
+      "table8_grpo_wo_kl": {
+        "last_acc": 73.63,
+        "last_acc_sd": 1.73,
+        "forgetting_rate": 22.87,
+        "fr_sd": 4.37
+      }
+    },
+    "three_seed_stats": {
+      "last_acc": {
+        "rapo": {
+          "values": [
+            84.1833,
+            86.6833,
+            84.55
+          ],
+          "mean": 85.1389,
+          "sample_sd": 1.35,
+          "pop_sd": 1.1023
+        },
+        "grpo": {
+          "values": [
+            78.1833,
+            87.65,
+            81.1167
+          ],
+          "mean": 82.3167,
+          "sample_sd": 4.8461,
+          "pop_sd": 3.9568
+        },
+        "paired_rapo_minus_grpo": {
+          "mean": 2.8222,
+          "sample_sd": 3.5233,
+          "pop_sd": 2.8768,
+          "t_df2": 1.3874,
+          "p_two_sided": 0.2997
+        }
+      },
+      "forgetting_rate": {
+        "rapo": {
+          "values": [
+            8.3339,
+            4.5813,
+            5.4795
+          ],
+          "mean": 6.1316,
+          "sample_sd": 1.9594,
+          "pop_sd": 1.5999
+        },
+        "grpo": {
+          "values": [
+            14.623,
+            4.9679,
+            12.4903
+          ],
+          "mean": 10.6937,
+          "sample_sd": 5.0721,
+          "pop_sd": 4.1413
+        },
+        "paired_rapo_minus_grpo": {
+          "mean": -4.5622,
+          "sample_sd": 3.6341,
+          "pop_sd": 2.9672,
+          "t_df2": -2.1744,
+          "p_two_sided": 0.1617
+        }
+      },
+      "average_acc": {
+        "rapo": {
+          "values": [
+            87.5911,
+            89.8761,
+            88.249
+          ],
+          "mean": 88.5721,
+          "sample_sd": 1.1763,
+          "pop_sd": 0.9604
+        },
+        "grpo": {
+          "values": [
+            86.6072,
+            90.5665,
+            89.8645
+          ],
+          "mean": 89.0127,
+          "sample_sd": 2.1126,
+          "pop_sd": 1.7249
+        },
+        "paired_rapo_minus_grpo": {
+          "mean": -0.4407,
+          "sample_sd": 1.3176,
+          "pop_sd": 1.0758,
+          "t_df2": -0.5793,
+          "p_two_sided": 0.6209
+        }
+      }
+    },
+    "per_seed": {
+      "1990": {
+        "rapo": {
+          "last_acc": 84.1833,
+          "average_acc": 87.5911,
+          "forgetting_rate": 8.3339
+        },
+        "grpo": {
+          "last_acc": 78.1833,
+          "average_acc": 86.6072,
+          "forgetting_rate": 14.623
+        },
+        "diff_rapo_minus_grpo": {
+          "last_acc": 6.0,
+          "forgetting_rate": -6.2891,
+          "average_acc": 0.9839
+        },
+        "rapo_resp_len_t10_mean": 604.7,
+        "grpo_resp_len_t10_mean": 170.0
+      },
+      "1993": {
+        "rapo": {
+          "last_acc": 86.6833,
+          "average_acc": 89.8761,
+          "forgetting_rate": 4.5813
+        },
+        "grpo": {
+          "last_acc": 87.65,
+          "average_acc": 90.5665,
+          "forgetting_rate": 4.9679
+        },
+        "diff_rapo_minus_grpo": {
+          "last_acc": -0.9667,
+          "forgetting_rate": -0.3866,
+          "average_acc": -0.6904
+        },
+        "rapo_resp_len_t10_mean": 56.4,
+        "grpo_resp_len_t10_mean": 34.3
+      },
+      "1996": {
+        "rapo": {
+          "last_acc": 84.55,
+          "average_acc": 88.249,
+          "forgetting_rate": 5.4795
+        },
+        "grpo": {
+          "last_acc": 81.1167,
+          "average_acc": 89.8645,
+          "forgetting_rate": 12.4903
+        },
+        "diff_rapo_minus_grpo": {
+          "last_acc": 3.4333,
+          "forgetting_rate": -7.0108,
+          "average_acc": -1.6155
+        },
+        "rapo_resp_len_t10_mean": 126.5,
+        "grpo_resp_len_t10_mean": 47.9
+      }
+    },
+    "per_task_3seed_trajectory": [
+      {
+        "task": 1,
+        "rapo_last_acc_mean": 91.43,
+        "grpo_last_acc_mean": 92.11,
+        "diff_last_acc_mean": -0.68,
+        "rapo_fr_mean": null,
+        "grpo_fr_mean": null
+      },
+      {
+        "task": 2,
+        "rapo_last_acc_mean": 90.69,
+        "grpo_last_acc_mean": 92.37,
+        "diff_last_acc_mean": -1.67,
+        "rapo_fr_mean": 0.0,
+        "grpo_fr_mean": 0.0
+      },
+      {
+        "task": 3,
+        "rapo_last_acc_mean": 90.12,
+        "grpo_last_acc_mean": 92.25,
+        "diff_last_acc_mean": -2.13,
+        "rapo_fr_mean": 0.0,
+        "grpo_fr_mean": 0.33
+      },
+      {
+        "task": 4,
+        "rapo_last_acc_mean": 90.58,
+        "grpo_last_acc_mean": 91.78,
+        "diff_last_acc_mean": -1.21,
+        "rapo_fr_mean": 0.45,
+        "grpo_fr_mean": 1.28
+      },
+      {
+        "task": 5,
+        "rapo_last_acc_mean": 90.19,
+        "grpo_last_acc_mean": 90.4,
+        "diff_last_acc_mean": -0.2,
+        "rapo_fr_mean": 0.94,
+        "grpo_fr_mean": 2.22
+      },
+      {
+        "task": 6,
+        "rapo_last_acc_mean": 89.2,
+        "grpo_last_acc_mean": 89.92,
+        "diff_last_acc_mean": -0.72,
+        "rapo_fr_mean": 2.08,
+        "grpo_fr_mean": 2.71
+      },
+      {
+        "task": 7,
+        "rapo_last_acc_mean": 88.01,
+        "grpo_last_acc_mean": 88.22,
+        "diff_last_acc_mean": -0.21,
+        "rapo_fr_mean": 3.85,
+        "grpo_fr_mean": 4.97
+      },
+      {
+        "task": 8,
+        "rapo_last_acc_mean": 85.71,
+        "grpo_last_acc_mean": 86.44,
+        "diff_last_acc_mean": -0.74,
+        "rapo_fr_mean": 5.9,
+        "grpo_fr_mean": 6.23
+      },
+      {
+        "task": 9,
+        "rapo_last_acc_mean": 84.65,
+        "grpo_last_acc_mean": 84.32,
+        "diff_last_acc_mean": 0.33,
+        "rapo_fr_mean": 6.72,
+        "grpo_fr_mean": 8.19
+      },
+      {
+        "task": 10,
+        "rapo_last_acc_mean": 85.14,
+        "grpo_last_acc_mean": 82.32,
+        "diff_last_acc_mean": 2.82,
+        "rapo_fr_mean": 6.13,
+        "grpo_fr_mean": 10.69
+      }
+    ],
+    "diagnostic_grpo_kl0_s1993": {
+      "final": {
+        "last_acc": 84.4167,
+        "average_acc": 88.239,
+        "forgetting_rate": 9.7373
+      },
+      "vs_rapo_s1993_last_acc_diff": 2.2666,
+      "vs_grpo_kl_s1993_last_acc_diff": 3.2333,
+      "vs_paper_table8_last_acc_diff": 10.7867,
+      "resp_len_t10_mean": 23.2,
+      "job_cost_usd": 4.34
+    },
+    "checks": {
+      "rapo_within_1sd_paper_last_acc": true,
+      "rapo_within_1sd_paper_fr": true,
+      "paired_last_acc_gap_above_2pp": true,
+      "paired_last_acc_gap_exceeds_1sd": false,
+      "paired_last_acc_p_below_005": false,
+      "rapo_lower_fr_all_3_seeds": true,
+      "rapo_higher_last_acc_all_3_seeds": false
+    },
+    "verdict": "falsified",
+    "verdict_note": "Nuanced falsification of Table 1's headline claim (+11.25 pp last_acc / -15.33 pp FR over sequential GRPO): RaPO reproduces Table 1 within 1 SD (85.14 \u00b1 1.35% / 6.13 \u00b1 1.96% FR), but vanilla sequential GRPO under the unmodified released codebase does not collapse (82.32 \u00b1 4.85% / 10.69 \u00b1 5.07% FR, +7.65 pp above Table 1; and 84.42% / 9.74% FR even with KL completely disabled vs Table 8's 73.63%). The paired RaPO - GRPO gap shrinks ~4x to +2.82 \u00b1 3.52 pp (t_2=1.39, p=0.30, within 1 SD of 0), reverses on s1993 (-0.97 pp), and disappears on average_acc (-0.44 pp). RaPO shows lower run-to-run variance and directionally lower FR on 3/3 seeds (-4.56 \u00b1 3.63 pp, p=0.16), which we disclose alongside upstream code-audit findings (missing GRPO baseline script / persistent-worker rewrite, CTAN task-boundary reseed bug + guard-rail fallbacks, and reversible T1-T4 accuracy bounceback on grpo_kl0_s1993).",
+    "code_audit_findings": {
+      "num_gpus_math_equivalent": "dp_actor.py:287 scales microbatch loss by world_size / total_response_tokens, canceling FSDP averaging; global_batch_size=64, ppo_epochs=1, lr=1e-6 (constant), 24 steps/task are identical on 1 vs 4 GPUs.",
+      "missing_baseline_scripts": "LMMMEng/RaPO@b6f76fe ships no train_grpo.sh or SFT/L2/EWC/LwF scripts; image_cls_cil_rapo.py is a refactored persistent-worker rewrite.",
+      "ctan_reseed_bug": "_rapo_components.py:267-275 overwrites accumulated ema_std with single-batch last_batch_reward_std at the start of every task >= 2, triggering undocumented guard_abs_max=5.0 fallback to vanilla GRPO 14x (s1993) and 34x (s1996).",
+      "reversible_late_task_drops": "On grpo_kl0_s1993 without replay, T1/T3/T4 dropped at T8-T9 (T1 77.6->58.5%) then recovered at T10 (+13.8 / +12.9 / +10.4 pp, overall 79.27->84.42%), indicating reversible prompt-recency/output drift rather than irreversible erasure."
+    }
+  }
+}

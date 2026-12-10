@@ -1,0 +1,10 @@
+{"task": 1, "last_acc": 92.3077, "average_acc": 92.3077, "last_acc_details": {"task1": 92.3077}, "forgetting_rate": null}
+{"task": 2, "last_acc": 92.2931, "average_acc": 92.3004, "last_acc_details": {"task1": 95.1699, "task2": 89.0244}, "forgetting_rate": 0.0}
+{"task": 3, "last_acc": 91.9114, "average_acc": 92.1707, "last_acc_details": {"task1": 95.3488, "task2": 93.2927, "task3": 88.4615}, "forgetting_rate": 0.0}
+{"task": 4, "last_acc": 91.5324, "average_acc": 92.0111, "last_acc_details": {"task1": 93.5599, "task2": 92.4797, "task3": 91.5119, "task4": 88.961}, "forgetting_rate": 0.8673}
+{"task": 5, "last_acc": 91.469, "average_acc": 91.9027, "last_acc_details": {"task1": 92.1288, "task2": 92.6829, "task3": 92.1751, "task4": 89.6104, "task5": 90.8943}, "forgetting_rate": 0.9574}
+{"task": 6, "last_acc": 90.6436, "average_acc": 91.6929, "last_acc_details": {"task1": 88.3721, "task2": 93.0894, "task3": 91.2467, "task4": 89.4481, "task5": 91.8699, "task6": 89.8167}, "forgetting_rate": 1.6541}
+{"task": 7, "last_acc": 89.1278, "average_acc": 91.3264, "last_acc_details": {"task1": 80.322, "task2": 91.6667, "task3": 88.5942, "task4": 87.5, "task5": 92.1951, "task6": 91.446, "task7": 92.4837}, "forgetting_rate": 3.724}
+{"task": 8, "last_acc": 89.3766, "average_acc": 91.0827, "last_acc_details": {"task1": 85.1521, "task2": 90.8537, "task3": 87.931, "task4": 86.526, "task5": 91.7073, "task6": 91.2424, "task7": 93.7908, "task8": 88.3882}, "forgetting_rate": 2.9508}
+{"task": 9, "last_acc": 89.3533, "average_acc": 90.8905, "last_acc_details": {"task1": 86.7621, "task2": 89.2276, "task3": 88.0637, "task4": 86.3636, "task5": 90.5691, "task6": 90.4277, "task7": 92.3203, "task8": 87.5217, "task9": 93.0533}, "forgetting_rate": 3.1239}
+{"task": 10, "last_acc": 87.65, "average_acc": 90.5665, "last_acc_details": {"task1": 84.0787, "task2": 88.2114, "task3": 83.8196, "task4": 84.7403, "task5": 85.5285, "task6": 87.5764, "task7": 90.3595, "task8": 87.8683, "task9": 92.4071, "task10": 92.1805}, "forgetting_rate": 4.9679}

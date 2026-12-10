@@ -1,0 +1,10 @@
+{"task": 1, "last_acc": 90.9747, "average_acc": 90.9747, "last_acc_details": {"task1": 90.9747}, "forgetting_rate": null}
+{"task": 2, "last_acc": 90.0777, "average_acc": 90.5262, "last_acc_details": {"task1": 92.9603, "task2": 87.438}, "forgetting_rate": 0.0}
+{"task": 3, "last_acc": 89.8072, "average_acc": 90.2865, "last_acc_details": {"task1": 94.0433, "task2": 89.2562, "task3": 86.7378}, "forgetting_rate": 0.0}
+{"task": 4, "last_acc": 90.6015, "average_acc": 90.3653, "last_acc_details": {"task1": 92.2383, "task2": 90.4132, "task3": 89.1768, "task4": 90.8463}, "forgetting_rate": 0.6017}
+{"task": 5, "last_acc": 89.6959, "average_acc": 90.2314, "last_acc_details": {"task1": 91.5162, "task2": 89.9174, "task3": 90.8537, "task4": 91.1917, "task5": 84.8057}, "forgetting_rate": 0.7557}
+{"task": 6, "last_acc": 88.9394, "average_acc": 90.0161, "last_acc_details": {"task1": 89.1697, "task2": 89.4215, "task3": 88.7195, "task4": 90.3282, "task5": 85.8657, "task6": 90.1257}, "forgetting_rate": 1.7726}
+{"task": 7, "last_acc": 89.0084, "average_acc": 89.8721, "last_acc_details": {"task1": 87.7256, "task2": 87.438, "task3": 89.1768, "task4": 89.81, "task5": 86.2191, "task6": 92.6391, "task7": 89.9701}, "forgetting_rate": 2.0586}
+{"task": 8, "last_acc": 84.7272, "average_acc": 89.229, "last_acc_details": {"task1": 79.0614, "task2": 81.3223, "task3": 84.2988, "task4": 86.1831, "task5": 83.0389, "task6": 87.9713, "task7": 88.7725, "task8": 86.6548}, "forgetting_rate": 6.3832}
+{"task": 9, "last_acc": 84.1082, "average_acc": 88.66, "last_acc_details": {"task1": 79.2419, "task2": 78.6777, "task3": 82.0122, "task4": 87.3921, "task5": 83.2155, "task6": 89.4075, "task7": 86.8263, "task8": 84.3416, "task9": 85.7362}, "forgetting_rate": 6.3588}
+{"task": 10, "last_acc": 84.55, "average_acc": 88.249, "last_acc_details": {"task1": 81.4079, "task2": 76.6942, "task3": 84.9085, "task4": 87.3921, "task5": 82.5088, "task6": 87.0736, "task7": 87.2754, "task8": 85.4093, "task9": 86.3497, "task10": 86.0233}, "forgetting_rate": 5.4795}
