@@ -3,88 +3,407 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>ADAS (2606.10829) — LLaDA-8B-Base Reproduction Dashboard</title>
+<title>ADAS (2606.10829): LLaDA-8B-Base Table 19 reproduction</title>
 <style>
   :root {
-    --bg: #08121c; --panel: #101e2e; --border: #1e354d; --ink: #ecfeff; --muted: #8fb0c9;
-    --topk: #64748b; --adas: #22d3ee; --good: #34d399; --paper: #a78bfa; --warn: #fbbf24;
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --ink: #1b1b19;
+    --muted: #5d5b55;
+    --rule: #e2dfd7;
+    --subtle: #f3f1eb;
+    --topk: #94a3b8;
+    --adas: #0f766e;
+    --paper: #6d28d9;
+    --good: #15803d;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.45; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 20px; }
-  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 16px; }
-  h1 { margin: 0; font-size: 1.4rem; }
-  .sub { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
-  .badge { padding: 5px 12px; border-radius: 999px; font-size: 0.77rem; font-weight: 800; text-transform: uppercase; background: rgba(52,211,153,0.14); color: var(--good); border: 1px solid rgba(52,211,153,0.4); }
-  .grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
-  @media (max-width: 840px) { .grid { grid-template-columns: 1fr; } }
-  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
-  .card h2 { margin: 0 0 10px; font-size: 1rem; color: #cffafe; }
-  .bench { margin: 12px 0; padding: 10px 12px; background: #0a1623; border: 1px solid var(--border); border-radius: 10px; }
-  .bhdr { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 6px; }
-  .bar-row { display: flex; align-items: center; gap: 8px; margin: 4px 0; font-size: 0.78rem; }
-  .bar-row .lbl { width: 78px; color: var(--muted); }
-  .track { flex: 1; height: 20px; background: #06101a; border-radius: 6px; overflow: hidden; position: relative; }
-  .fill { height: 100%; border-radius: 6px; display: flex; align-items: center; padding-left: 7px; font-weight: 700; color: #05131f; }
-  .ptick { position: absolute; top: 0; bottom: 0; width: 2.5px; background: var(--paper); }
-  .note { background: #0a1623; border-left: 3px solid var(--adas); border-radius: 8px; padding: 9px 11px; margin-bottom: 9px; font-size: 0.82rem; color: #cbd5e1; }
-  .note strong { color: #fff; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+    font-size: 15px;
+  }
+  .page { max-width: 960px; margin: 0 auto; padding: 32px 22px 44px; }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 24px;
+  }
+  .meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; }
+  h1 {
+    margin: 0 0 8px;
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: 1.65rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .lead { margin: 0; color: var(--muted); max-width: 66ch; font-size: 0.93rem; }
+  .stamp {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 3px;
+    border: 1px solid #b7dfc5;
+    background: #f0faf3;
+    color: var(--good);
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.86em;
+    background: var(--subtle);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  h2 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: 1.18rem;
+    font-weight: 600;
+    margin: 0 0 10px;
+  }
+  .figure {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 20px 22px;
+    margin-bottom: 24px;
+  }
+  .fig-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .leg-item { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 11px; height: 11px; border-radius: 2px; display: inline-block; }
+  .swatch-tick { width: 3px; height: 13px; background: var(--paper); display: inline-block; }
+  .toggle {
+    display: inline-flex;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    background: var(--bg);
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .toggle button {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    padding: 5px 11px;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+  .toggle button.active {
+    background: var(--ink);
+    color: #fff;
+  }
+  .bench-list { display: flex; flex-direction: column; gap: 14px; }
+  .bench {
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+  }
+  .bench:first-child { padding-top: 0; border-top: 0; }
+  .bench-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 0.88rem;
+  }
+  .bench-name { font-weight: 600; }
+  .bench-meta {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.82rem;
+  }
+  .gain { color: var(--good); font-weight: 600; margin-right: 8px; }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 74px 1fr 112px;
+    align-items: center;
+    gap: 10px;
+    margin: 4px 0;
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .bar-row .lbl { color: var(--muted); }
+  .track {
+    position: relative;
+    height: 18px;
+    background: var(--subtle);
+    border-radius: 2px;
+  }
+  .grid-tick {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: #e5e2da;
+    pointer-events: none;
+  }
+  .fill {
+    position: relative;
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.25s ease;
+  }
+  .ptick {
+    position: absolute;
+    top: -2px;
+    bottom: -2px;
+    width: 2.5px;
+    background: var(--paper);
+  }
+  .val { text-align: right; color: var(--ink); }
+  .val small { color: var(--muted); font-size: 0.76rem; }
+  .axis-row {
+    display: grid;
+    grid-template-columns: 74px 1fr 112px;
+    gap: 10px;
+    margin-top: 10px;
+    font-size: 0.74rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .axis-ticks { display: flex; justify-content: space-between; }
+  .caption {
+    margin: 12px 0 0;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    font-variant-numeric: tabular-nums;
+    margin-top: 12px;
+  }
+  th, td {
+    text-align: right;
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+  th:first-child, td:first-child,
+  th:nth-child(2), td:nth-child(2) { text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: 0.78rem; }
+  .audit-list {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0;
+    counter-reset: item;
+  }
+  .audit-list li {
+    counter-increment: item;
+    padding: 11px 0;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 8px;
+    font-size: 0.9rem;
+  }
+  .audit-list li::before {
+    content: counter(item) ".";
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+  footer {
+    margin-top: 28px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    font-size: 0.8rem;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  @media (max-width: 640px) {
+    .bar-row { grid-template-columns: 64px 1fr 94px; }
+    .axis-row { grid-template-columns: 64px 1fr 94px; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="page">
   <header>
     <div>
-      <div style="font-size:0.73rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--adas);font-weight:700;">NeurIPS 2026 Reproduction · Open Artifact · arXiv 2606.10829</div>
-      <h1>ADAS on LLaDA-8B-Base (Table 19, k=8): Matched-NFE Gains Across All 4 Benchmarks</h1>
-      <div class="sub"><code>GSAI-ML/LLaDA-8B-Base</code> · exact <code>bs=1</code>, <code>T=0</code>, <code>α=40</code> · <code>yusufsahin99/ADAS@ba936d2</code> + 1-line kwarg patch</div>
+      <div class="meta">arXiv:2606.10829 / NeurIPS 2026 reproduction / Open artifact</div>
+      <h1>Attention-discounted unmasking on LLaDA-8B-Base (Table 19)</h1>
+      <p class="lead">
+        All four Table 19 benchmarks evaluated on <code>GSAI-ML/LLaDA-8B-Base</code> at fixed <code>k=8</code>, <code>temperature=0</code>, <code>alpha=40</code>, and <code>generation_batch_size=1</code> using <code>yusufsahin99/ADAS@ba936d2</code> with a one-line keyword fix.
+      </p>
     </div>
-    <span class="badge">✓ Verified · 4/4 Benchmarks</span>
+    <span class="stamp">Verified (4/4 benchmarks)</span>
   </header>
 
-  <div class="grid">
-    <section class="card">
-      <h2>Top-k vs. Top-k + Attention Discounting (Matched NFE)</h2>
-      <div id="benches"></div>
-      <div style="font-size:0.75rem;color:var(--muted);margin-top:8px;">
-        Bars scaled to 50% max · <span style="color:var(--paper);">Purple tick = Paper Table 19 target</span>. GSM8K strict-match: 22.06% → 39.73% (+17.67 pp).
+  <section class="figure">
+    <div class="fig-top">
+      <h2>Top-k vs. Top-k+AD at matched NFE</h2>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch" style="background:var(--topk);"></span>Ours: Top-k</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--adas);"></span>Ours: Top-k+AD</span>
+        <span class="leg-item"><span class="swatch-tick"></span>Paper Table 19</span>
       </div>
-    </section>
+    </div>
 
-    <section class="card">
-      <h2>Engineering &amp; Reproducibility Audit</h2>
-      <div class="note">
-        <strong>1. Upstream 1-Line Kwarg Fix (<code>eval_llada.py:479</code>):</strong> Commit <code>ba936d2</code> passes <code>gamma=self.gamma</code> into <code>generate_attention_discounted()</code>, which expects <code>dbes_gamma</code>. Fixed cleanly in <code>run_adas_h100.sh</code>.
-      </div>
-      <div class="note" style="border-left-color:var(--warn);">
-        <strong>2. Left-Padding Batching Audit (<code>check_batch_equiv.py</code>):</strong> Tested <code>bs=4</code> vs. <code>bs=1</code> on LLaDA-8B-Base and caught output divergence (only <strong>1/4 exact matches</strong>). All 8 benchmark arms therefore ran at exact paper <code>generation_batch_size=1</code>.
-      </div>
-      <div class="note" style="border-left-color:var(--good);">
-        <strong>3. Exact NFE Matching Verified:</strong> Every sample logged exact diffusion steps: <strong>64.0 / 64.0</strong> on HumanEval (164), MBPP (500), MATH-500 (500), and <strong>32.0 / 32.0</strong> on GSM8K (1,319).
-      </div>
-      <div class="note" style="border-left-color:var(--paper);">
-        <strong>4. MATH-500 Prompt Check:</strong> Upstream <code>math500.yaml</code> hardcodes the 4-shot Minerva prefix in <code>doc_to_text</code>, so <code>--num_fewshot 0</code> avoids duplicate few-shot prepending.
-      </div>
-    </section>
-  </div>
+    <div class="toggle" id="gsmToggle" role="group" aria-label="GSM8K grading mode">
+      <button data-mode="flex" class="active">GSM8K flexible match (default)</button>
+      <button data-mode="strict">GSM8K strict match</button>
+    </div>
+
+    <div class="bench-list" id="benches"></div>
+
+    <div class="axis-row">
+      <span></span>
+      <div class="axis-ticks"><span>0%</span><span>10%</span><span>20%</span><span>30%</span><span>40%</span><span>50%</span></div>
+      <span></span>
+    </div>
+
+    <p class="caption">
+      Horizontal bars show our measured accuracy on a 0% to 50% scale. Purple vertical ticks mark the paper's Table 19 values. Diffusion steps (NFE) matched exactly on every sample: 64.0 on HumanEval, MBPP, and MATH-500, and 32.0 on GSM8K.
+    </p>
+  </section>
+
+  <section class="figure">
+    <h2>Summary table</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Benchmark</th>
+          <th>Metric</th>
+          <th>N</th>
+          <th>NFE</th>
+          <th>Ours Top-k</th>
+          <th>Ours Top-k+AD</th>
+          <th>Ours gain</th>
+          <th>Paper Table 19</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>HumanEval</td><td>Pass@1</td><td>164</td><td>64.0 / 64.0</td>
+          <td>6.10%</td><td>16.46%</td><td>+10.37 pp</td><td>5.49% to 20.12%</td>
+        </tr>
+        <tr>
+          <td>MBPP</td><td>Pass@1</td><td>500</td><td>64.0 / 64.0</td>
+          <td>6.60%</td><td>25.60%</td><td>+19.00 pp</td><td>7.00% to 25.20%</td>
+        </tr>
+        <tr>
+          <td>MATH-500</td><td>Exact Match</td><td>500</td><td>64.0 / 64.0</td>
+          <td>2.40%</td><td>17.80%</td><td>+15.40 pp</td><td>3.40% to 19.20%</td>
+        </tr>
+        <tr>
+          <td>GSM8K (flexible)</td><td>Exact Match</td><td>1,319</td><td>32.0 / 32.0</td>
+          <td>23.05%</td><td>39.27%</td><td>+16.22 pp</td><td>22.67% to 42.46%</td>
+        </tr>
+        <tr>
+          <td>GSM8K (strict)</td><td>Exact Match</td><td>1,319</td><td>32.0 / 32.0</td>
+          <td>22.06%</td><td>39.73%</td><td>+17.67 pp</td><td>22.67% to 42.46%</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Engineering and reproducibility audit</h2>
+    <ol class="audit-list">
+      <li>
+        <div><strong>Upstream keyword patch (<code>eval_llada.py:479</code>).</strong> Commit <code>ba936d2</code> passes <code>gamma=self.gamma</code> to <code>generate_attention_discounted()</code>, which expects <code>dbes_gamma</code> (<code>attention_guided_sampling.py:1261</code>). <code>run_adas_h100.sh</code> applies a one-line <code>sed</code> fix before running evaluation.</div>
+      </li>
+      <li>
+        <div><strong>Left-padding batch check (<code>check_batch_equiv.py</code>).</strong> Running LLaDA-8B-Base at <code>bs=4</code> vs. <code>bs=1</code> produced only 1 exact match out of 4 prompts (<code>logs/batch_check.log</code>). Because batching alters outputs, all eight benchmark arms ran at <code>generation_batch_size=1</code>.</div>
+      </li>
+      <li>
+        <div><strong>Exact NFE accounting.</strong> Per-sample statistics confirm identical diffusion steps between Top-k and Top-k+AD: 64.0 on HumanEval (164 problems), MBPP (500), and MATH-500 (500), and 32.0 on GSM8K (1,319).</div>
+      </li>
+      <li>
+        <div><strong>MATH-500 few-shot prompt check.</strong> Upstream <code>math500.yaml</code> hardcodes the 4-shot Minerva prefix inside <code>doc_to_text</code>, so we passed <code>--num_fewshot 0</code> to avoid duplicating shots.</div>
+      </li>
+    </ol>
+  </section>
+
+  <footer>
+    <span>Hardware: 1x H200 (7 arms) and 1x H100 (GSM8K ADAS), about $22.60 total.</span>
+    <span>Files: <code>README.md</code>, <code>run.sh</code>, <code>check_batch_equiv.py</code>, <code>results.json</code>, <code>logs/</code>.</span>
+  </footer>
 </div>
 
 <script>
-const ROWS = [
-  { name: "HumanEval (Pass@1, N=164)", nfe: 64, topk: 6.10, adas: 16.46, pTopk: 5.49, pAdas: 20.12 },
-  { name: "MBPP (Pass@1, N=500)",      nfe: 64, topk: 6.60, adas: 25.60, pTopk: 7.00, pAdas: 25.20 },
-  { name: "MATH-500 (EM, N=500)",      nfe: 64, topk: 2.40, adas: 17.80, pTopk: 3.40, pAdas: 19.20 },
-  { name: "GSM8K (EM flex, N=1,319)",  nfe: 32, topk: 23.05, adas: 39.27, pTopk: 22.67, pAdas: 42.46 }
+const BASE_ROWS = [
+  { name: "HumanEval", metric: "Pass@1", n: "164", nfe: 64, topk: 6.10, adas: 16.46, pTopk: 5.49, pAdas: 20.12 },
+  { name: "MBPP", metric: "Pass@1", n: "500", nfe: 64, topk: 6.60, adas: 25.60, pTopk: 7.00, pAdas: 25.20 },
+  { name: "MATH-500", metric: "Exact Match", n: "500", nfe: 64, topk: 2.40, adas: 17.80, pTopk: 3.40, pAdas: 19.20 }
 ];
+const GSM = {
+  flex:   { name: "GSM8K (flexible)", metric: "Exact Match", n: "1,319", nfe: 32, topk: 23.05, adas: 39.27, pTopk: 22.67, pAdas: 42.46 },
+  strict: { name: "GSM8K (strict)",   metric: "Exact Match", n: "1,319", nfe: 32, topk: 22.06, adas: 39.73, pTopk: 22.67, pAdas: 42.46 }
+};
+
+let gsmMode = "flex";
 const maxV = 50;
-document.getElementById("benches").innerHTML = ROWS.map(r => {
-  const gain = (r.adas - r.topk).toFixed(2);
-  return `<div class="bench">
-    <div class="bhdr"><strong>${r.name}</strong><span style="color:var(--good);font-weight:700;">+${gain} pp <span style="color:var(--muted);font-weight:400;">(NFE ${r.nfe}/${r.nfe})</span></span></div>
-    <div class="bar-row"><span class="lbl">Top-k</span><div class="track"><div class="fill" style="width:${r.topk/maxV*100}%;background:#64748b;color:#fff;">${r.topk.toFixed(1)}%</div><div class="ptick" style="left:${r.pTopk/maxV*100}%;" title="Paper Top-k: ${r.pTopk}%"></div></div></div>
-    <div class="bar-row"><span class="lbl">Top-k+AD</span><div class="track"><div class="fill" style="width:${r.adas/maxV*100}%;background:linear-gradient(90deg,#06b6d4,#34d399);">${r.adas.toFixed(2)}%</div><div class="ptick" style="left:${r.pAdas/maxV*100}%;" title="Paper ADAS: ${r.pAdas}%"></div></div></div>
-  </div>`;
-}).join("");
+const gridLines = [10, 20, 30, 40].map(v => `<span class="grid-tick" style="left:${v / maxV * 100}%;"></span>`).join("");
+
+document.querySelectorAll("#gsmToggle button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    gsmMode = btn.dataset.mode;
+    document.querySelectorAll("#gsmToggle button").forEach(b => b.classList.toggle("active", b === btn));
+    render();
+  });
+});
+
+function render() {
+  const rows = [...BASE_ROWS, GSM[gsmMode]];
+  document.getElementById("benches").innerHTML = rows.map(r => {
+    const gain = (r.adas - r.topk).toFixed(2);
+    return `<div class="bench">
+      <div class="bench-head">
+        <span class="bench-name">${r.name} <span style="font-weight:400;color:var(--muted);">(${r.metric}, N=${r.n})</span></span>
+        <span class="bench-meta"><span class="gain">+${gain} pp</span>NFE ${r.nfe} / ${r.nfe}</span>
+      </div>
+      <div class="bar-row">
+        <span class="lbl">Top-k</span>
+        <div class="track">
+          ${gridLines}
+          <div class="fill" style="width:${r.topk / maxV * 100}%;background:var(--topk);"></div>
+          <div class="ptick" style="left:${r.pTopk / maxV * 100}%;" title="Paper Top-k: ${r.pTopk.toFixed(2)}%"></div>
+        </div>
+        <span class="val">${r.topk.toFixed(2)}% <small>(${r.pTopk.toFixed(2)})</small></span>
+      </div>
+      <div class="bar-row">
+        <span class="lbl">Top-k+AD</span>
+        <div class="track">
+          ${gridLines}
+          <div class="fill" style="width:${r.adas / maxV * 100}%;background:var(--adas);"></div>
+          <div class="ptick" style="left:${r.pAdas / maxV * 100}%;" title="Paper Top-k+AD: ${r.pAdas.toFixed(2)}%"></div>
+        </div>
+        <span class="val"><strong>${r.adas.toFixed(2)}%</strong> <small>(${r.pAdas.toFixed(2)})</small></span>
+      </div>
+    </div>`;
+  }).join("");
+}
+render();
 </script>
 </body>
 </html>

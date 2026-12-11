@@ -3,146 +3,430 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Random Soft Prompts (2605.11936) — Interactive Explainer</title>
+<title>Random Soft Prompts (2605.11936): interactive explainer</title>
 <style>
   :root {
-    --bg: #0e0b1a; --panel: #17132b; --border: #2e2652; --ink: #f3f0ff; --muted: #a59ec9;
-    --accent: #c084fc; --pink: #f472b6; --good: #34d399; --bad: #fb7185; --amber: #fbbf24;
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --ink: #1b1b19;
+    --muted: #5d5b55;
+    --rule: #e2dfd7;
+    --subtle: #f3f1eb;
+    --base: #94a3b8;
+    --rsp: #0f766e;
+    --paper: #6d28d9;
+    --bad: #b91c1c;
+    --good: #15803d;
+    --noise-bg: #fef3c7;
+    --noise-bd: #d97706;
+    --noise-ink: #92400e;
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    background: radial-gradient(1100px 550px at 85% -15%, #3b0764 0%, var(--bg) 55%);
-    color: var(--ink); line-height: 1.45;
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.58;
+    font-size: 15px;
   }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 20px 26px; }
-  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 16px; }
-  h1 { margin: 0; font-size: 1.42rem; letter-spacing: -0.02em; }
-  .sub { color: var(--muted); font-size: 0.89rem; margin-top: 4px; }
-  .badge { padding: 5px 12px; border-radius: 999px; font-size: 0.77rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; background: rgba(52,211,153,0.14); color: var(--good); border: 1px solid rgba(52,211,153,0.4); }
-  .controls { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; align-items: center; }
-  .seg { display: inline-flex; background: #0a0814; border: 1px solid var(--border); border-radius: 10px; padding: 3px; }
-  .seg button { border: 0; background: transparent; color: var(--muted); padding: 7px 14px; border-radius: 7px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
-  .seg button.active { background: #7e22ce; color: #fff; }
-  .grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 16px; }
-  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
-  .card { background: linear-gradient(180deg, var(--panel) 0%, #120e22 100%); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
-  .kicker { font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; }
-  .card h2 { margin: 3px 0 10px; font-size: 1.02rem; }
-  .bar-group { margin: 12px 0; }
-  .bar-hdr { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 5px; }
-  .track { position: relative; height: 32px; background: #0a0814; border: 1px solid var(--border); border-radius: 9px; overflow: hidden; }
-  .fill { height: 100%; display: flex; align-items: center; padding-left: 10px; font-weight: 800; font-size: 0.86rem; color: #090612; transition: width 0.35s ease; }
-  .seed-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-  .seed-chip { background: #0c0918; border: 1px solid var(--border); border-radius: 8px; padding: 5px 9px; font-size: 0.78rem; }
-  .prompt-viz { background: #0a0814; border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; line-height: 1.55; margin: 10px 0; }
-  .tok-sys { color: #94a3b8; }
-  .tok-q { color: #e2e8f0; }
-  .tok-noise { display: inline-block; padding: 1px 6px; border-radius: 5px; background: rgba(244,114,182,0.22); border: 1px solid rgba(244,114,182,0.55); color: #fbcfe8; font-weight: 700; }
-  .trunc-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-  .tbox { background: #0b0816; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
-  .tbox .k { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-  .tbox .v { font-size: 1.28rem; font-weight: 800; margin-top: 2px; }
-  .tbox .s { font-size: 0.77rem; color: var(--muted); }
-  .footer { margin-top: 14px; font-size: 0.78rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .page { max-width: 960px; margin: 0 auto; padding: 32px 22px 46px; }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 24px;
+  }
+  .meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; }
+  h1 {
+    margin: 0 0 8px;
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: 1.68rem;
+    font-weight: 600;
+    line-height: 1.24;
+    letter-spacing: -0.01em;
+    max-width: 34ch;
+  }
+  .lead { margin: 0; color: var(--muted); max-width: 66ch; font-size: 0.94rem; }
+  .stamp {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 3px;
+    border: 1px solid #b7dfc5;
+    background: #f0faf3;
+    color: var(--good);
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85em;
+    background: var(--subtle);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  h2 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: 1.18rem;
+    font-weight: 600;
+    margin: 0 0 10px;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .control-label { font-size: 0.8rem; color: var(--muted); margin-right: 4px; }
+  .seg {
+    display: inline-flex;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .seg button {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    padding: 6px 12px;
+    font-size: 0.83rem;
+    cursor: pointer;
+    border-right: 1px solid var(--rule);
+  }
+  .seg button:last-child { border-right: 0; }
+  .seg button.active {
+    background: var(--ink);
+    color: #fff;
+  }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 20px 22px;
+    margin-bottom: 22px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 22px;
+    align-items: start;
+  }
+  @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+  .bar-group { margin: 13px 0; }
+  .bar-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .track {
+    position: relative;
+    height: 24px;
+    background: var(--subtle);
+    border-radius: 2px;
+  }
+  .grid-tick {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: #e5e2da;
+    pointer-events: none;
+  }
+  .fill {
+    position: relative;
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.25s ease;
+  }
+  .seed-mark {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.75);
+    pointer-events: none;
+  }
+  .seed-mark.hi {
+    top: -3px;
+    bottom: -3px;
+    width: 3px;
+    background: var(--noise-bd);
+  }
+  .axis-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.74rem;
+    color: var(--muted);
+    margin-top: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .seed-strip {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+  }
+  .seed-strip-lbl { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; }
+  .seed-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .seed-btn {
+    border: 1px solid var(--rule);
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 3px;
+    padding: 4px 8px;
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+  .seed-btn.active {
+    border-color: var(--noise-bd);
+    background: var(--noise-bg);
+    color: var(--noise-ink);
+    font-weight: 600;
+  }
+  .prompt-viz {
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 12px 14px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    line-height: 1.6;
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+  .tok-sys { color: #64748b; }
+  .tok-q { color: var(--ink); }
+  .tok-noise {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 2px;
+    background: var(--noise-bg);
+    border: 1px solid var(--noise-bd);
+    color: var(--noise-ink);
+    font-weight: 600;
+    margin: 2px 0;
+  }
+  .prose { margin: 0 0 14px; font-size: 0.9rem; color: #2f2e2b; }
+  .trunc-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+  }
+  .metric-k { font-size: 0.78rem; color: var(--muted); }
+  .metric-v {
+    font-size: 1.3rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    margin: 2px 0;
+  }
+  .metric-s { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .trunc-bar {
+    height: 8px;
+    background: var(--subtle);
+    border-radius: 2px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+  .trunc-fill { height: 100%; border-radius: 2px; transition: width 0.25s ease; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    font-variant-numeric: tabular-nums;
+    margin-top: 8px;
+  }
+  th, td {
+    text-align: right;
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+  th:first-child, td:first-child,
+  th:nth-child(2), td:nth-child(2) { text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: 0.78rem; }
+  tr.selected-row { background: #f6f4ed; }
+  .note {
+    margin: 14px 0 0;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+  .note a { color: var(--ink); }
+  footer {
+    margin-top: 26px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    font-size: 0.8rem;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="page">
   <header>
     <div>
-      <div class="kicker">NeurIPS 2026 Clean-Room Reproduction &amp; Explainer · arXiv 2605.11936</div>
-      <h1>How 20 Vectors of Pure Gaussian Noise Boost Greedy Math Accuracy by +18 Points</h1>
-      <div class="sub">Base <code>Qwen2.5-Math-{1.5B, 7B}</code> wrapped in a mismatched ChatML template: random embedding injection breaks 3,072-token rambling loops.</div>
+      <div class="meta">arXiv:2605.11936 / NeurIPS 2026 clean-room reproduction and explainer</div>
+      <h1>Why 20 random noise vectors raise greedy math accuracy by up to 18 points</h1>
+      <p class="lead">
+        When a base <code>Qwen2.5-Math</code> model receives a mismatched ChatML prompt, greedy decoding often gets stuck in repetition until the 3,072-token limit. Appending 20 random Gaussian embeddings breaks those loops and lets the model finish.
+      </p>
     </div>
-    <span class="badge">✓ Verified · 4/4 Cells × 5 Seeds</span>
+    <span class="stamp">Verified (4 cells, 5 seeds each)</span>
   </header>
 
   <div class="controls">
-    <div class="seg" id="modelSeg">
-      <button data-model="1.5B">Qwen2.5-Math-1.5B</button>
-      <button data-model="7B" class="active">Qwen2.5-Math-7B</button>
+    <div>
+      <span class="control-label">Model</span>
+      <div class="seg" id="modelSeg" role="group" aria-label="Model size">
+        <button data-model="1.5B">Qwen2.5-Math-1.5B</button>
+        <button data-model="7B" class="active">Qwen2.5-Math-7B</button>
+      </div>
     </div>
-    <div class="seg" id="benchSeg">
-      <button data-bench="math500" class="active">MATH-500 (N=500)</button>
-      <button data-bench="gsm8k">GSM8K (N=1,319)</button>
+    <div>
+      <span class="control-label">Benchmark</span>
+      <div class="seg" id="benchSeg" role="group" aria-label="Benchmark">
+        <button data-bench="math500" class="active">MATH-500 (N=500)</button>
+        <button data-bench="gsm8k">GSM8K (N=1,319)</button>
+      </div>
     </div>
-    <button id="rerollBtn" style="margin-left:auto;background:#1e1638;color:#f5d0fe;border:1px solid #6b21a8;border-radius:9px;padding:7px 13px;font-weight:700;font-size:0.82rem;cursor:pointer;">🎲 Highlight Next Random Draw (s0–s4)</button>
   </div>
 
-  <div class="grid">
-    <section class="card">
-      <div class="kicker">Measured Accuracy (Greedy Decoding, 3,072 Max Tokens)</div>
-      <h2 id="cellTitle">Qwen2.5-Math-7B · MATH-500</h2>
+  <div class="two-col">
+    <section class="panel">
+      <h2 id="cellTitle">Qwen2.5-Math-7B on MATH-500 (N=500)</h2>
 
       <div class="bar-group">
-        <div class="bar-hdr"><span>Baseline (no noise, ChatML template)</span><strong id="baseVal">52.20%</strong></div>
-        <div class="track"><div class="fill" id="baseBar" style="width:52.2%;background:#94a3b8;">52.20%</div></div>
+        <div class="bar-hdr">
+          <span>Baseline (no noise, ChatML template)</span>
+          <strong id="baseVal">52.20%</strong>
+        </div>
+        <div class="track" id="baseTrack">
+          <div class="fill" id="baseBar" style="width:52.2%;background:var(--base);"></div>
+        </div>
       </div>
 
       <div class="bar-group">
-        <div class="bar-hdr"><span>+ Random Soft Prompt (<code>L=20</code>, 5-seed mean ± SD)</span><strong id="rspVal" style="color:var(--good);">70.12 ± 0.83% (+17.92 pp)</strong></div>
-        <div class="track"><div class="fill" id="rspBar" style="width:70.12%;background:linear-gradient(90deg,#c084fc,#34d399);">70.12%</div></div>
+        <div class="bar-hdr">
+          <span>Ours: Random Soft Prompt (<code>L=20</code>, 5-seed mean ± SD)</span>
+          <strong id="rspVal" style="color:var(--good);">70.12 ± 0.83% (+17.92 pp)</strong>
+        </div>
+        <div class="track" id="rspTrack">
+          <div class="fill" id="rspBar" style="width:70.12%;background:var(--rsp);"></div>
+        </div>
       </div>
 
       <div class="bar-group">
-        <div class="bar-hdr"><span>Paper Table 2 reference (5-seed mean ± SD)</span><strong id="paperVal" style="color:var(--accent);">52.20% → 69.40 ± 1.03%</strong></div>
-        <div class="track"><div class="fill" id="paperBar" style="width:69.4%;background:#7c3aed;color:#fff;">69.40%</div></div>
+        <div class="bar-hdr">
+          <span>Paper Table 2 reference (5-seed mean ± SD)</span>
+          <strong id="paperVal" style="color:var(--paper);">52.20% to 69.40 ± 1.03%</strong>
+        </div>
+        <div class="track" id="paperTrack">
+          <div class="fill" id="paperBar" style="width:69.4%;background:var(--paper);"></div>
+        </div>
       </div>
 
-      <div style="font-size:0.77rem;color:var(--muted);margin-top:10px;">All 5 independent random Gaussian draws (zero cherry-picking):</div>
-      <div class="seed-row" id="seedRow"></div>
+      <div class="axis-ticks"><span>0%</span><span>20%</span><span>40%</span><span>60%</span><span>80%</span><span>100%</span></div>
+
+      <div class="seed-strip">
+        <div class="seed-strip-lbl">Select any of the 5 independent Gaussian draws (amber marker on bar above):</div>
+        <div class="seed-row" id="seedRow"></div>
+      </div>
     </section>
 
-    <section class="card">
-      <div class="kicker">Why Does Pure Noise Help?</div>
-      <h2>The Format-Mismatch Rambling Mechanism</h2>
-
+    <section class="panel">
+      <h2>How the format-mismatch loop breaks</h2>
       <div class="prompt-viz">
         <span class="tok-sys">&lt;|im_start|&gt;system\nPlease reason step by step, put answer in \boxed{}.&lt;|im_end|&gt;\n</span>
         <span class="tok-sys">&lt;|im_start|&gt;user\n</span><span class="tok-q">{math problem}</span>
-        <span class="tok-noise" id="noiseBadge">[RSP: 20 vectors ~ N(μ_E, σ_E²)]</span>
+        <span class="tok-noise" id="noiseBadge">[RSP s0: 20 vectors ~ N(mu_E, sigma_E^2)]</span>
         <span class="tok-sys">&lt;|im_end|&gt;\n&lt;|im_start|&gt;assistant\n</span>
       </div>
 
-      <p style="font-size:0.84rem;color:#d8d3ef;margin:8px 0;">
-        A <strong>base</strong> (non-instruct) model was never trained on ChatML tags. Under greedy decoding, it frequently falls into repetitive rambling loops and hits the <strong>3,072-token limit</strong> without ever writing a final answer. Appending 20 random embedding vectors drawn from the model's own embedding distribution <code>N(μ_E, σ_E²)</code> perturbs early attention states just enough to knock it out of degenerate loops:
+      <p class="prose">
+        A base (non-instruct) model was not trained on ChatML tags. Under greedy decoding, it frequently repeats itself until it hits the 3,072-token cap without emitting a final answer. Appending 20 random vectors drawn from the model's own embedding mean and variance <code>N(mu_E, sigma_E^2)</code> perturbs early attention states enough to break those repetition loops.
       </p>
 
-      <div class="trunc-split">
-        <div class="tbox">
-          <div class="k">Baseline 3,072-Tok Truncations</div>
-          <div class="v" id="truncBase" style="color:var(--bad);">92 / 500</div>
-          <div class="s" id="truncBasePct">18.4% of problems hit cap</div>
+      <div class="trunc-row">
+        <div>
+          <div class="metric-k">Baseline 3,072-token truncations</div>
+          <div class="metric-v" id="truncBase" style="color:var(--bad);">92 / 500</div>
+          <div class="metric-s" id="truncBasePct">18.4% hit the token cap</div>
+          <div class="trunc-bar"><div class="trunc-fill" id="truncBaseBar" style="width:18.4%;background:var(--bad);"></div></div>
         </div>
-        <div class="tbox">
-          <div class="k">With RSP (5-Seed Mean)</div>
-          <div class="v" id="truncRsp" style="color:var(--good);">19 / 500</div>
-          <div class="s" id="truncDrop">−79% fewer truncated rollouts</div>
+        <div>
+          <div class="metric-k">With RSP (5-seed mean)</div>
+          <div class="metric-v" id="truncRsp" style="color:var(--good);">19 / 500</div>
+          <div class="metric-s" id="truncDrop">-79% fewer truncated rollouts</div>
+          <div class="trunc-bar"><div class="trunc-fill" id="truncRspBar" style="width:3.8%;background:var(--good);"></div></div>
         </div>
       </div>
 
-      <div style="margin-top:10px;padding:9px 11px;background:#0a0814;border:1px solid var(--border);border-radius:9px;font-size:0.79rem;color:var(--muted);">
-        <strong style="color:#fff;">Independent vLLM artifact:</strong> Reimplemented from the paper appendix in <code>rsp_probe.py</code> (vLLM <code>prompt_embeds</code> + <code>math_verify</code>, independently matching official <a href="https://github.com/heejunkim00/RSP" style="color:#c4b5fd;">heejunkim00/RSP</a> settings) across <strong>24 runs / 21,828 rollouts</strong> (1.5B on local RTX 3080, 7B on 1×H100 for $1.08).
-      </div>
+      <p class="note">
+        <strong>Independent implementation.</strong> Written from the paper's appendix in <code>rsp_probe.py</code> using vLLM <code>0.34.0</code> <code>prompt_embeds</code> and <code>math_verify</code> across 24 runs (21,828 rollouts), matching the settings in the authors' <a href="https://github.com/heejunkim00/RSP">heejunkim00/RSP</a> repository.
+      </p>
     </section>
   </div>
 
-  <div class="footer">
-    <span>ArXiv 2605.11936 · Clean-room Open Artifact &amp; Explainer</span>
-    <span>See <code>README.md</code>, <code>rsp_probe.py</code>, <code>results.json</code>, and <code>logs/</code> in Files.</span>
-  </div>
+  <section class="panel">
+    <h2>All four cells at a glance</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Benchmark</th>
+          <th>Ours base</th>
+          <th>Ours RSP (5-seed)</th>
+          <th>Ours gain</th>
+          <th>Paper Table 2</th>
+          <th>3,072-token truncations</th>
+        </tr>
+      </thead>
+      <tbody id="summaryBody"></tbody>
+    </table>
+  </section>
+
+  <footer>
+    <span>Hardware: 1.5B on local RTX 3080 ($0); 7B on Lor 1x H100 in 12m 14s ($1.08).</span>
+    <span>Files: <code>README.md</code>, <code>rsp_probe.py</code>, <code>results.json</code>, <code>logs/</code>.</span>
+  </footer>
 </div>
 
 <script>
 const CELLS = {
-  "1.5B:math500": { base: 33.80, mean: 47.12, sd: 1.04, seeds: [48.20, 46.60, 47.80, 45.60, 47.40], pBase: 34.40, pMean: 48.80, pSd: 2.09, tBase: 209, tRsp: 68, n: 500 },
-  "1.5B:gsm8k":   { base: 40.56, mean: 51.34, sd: 1.28, seeds: [50.72, 49.43, 51.93, 52.69, 51.93], pBase: 37.45, pMean: 50.24, pSd: 2.09, tBase: 620, tRsp: 107, n: 1319 },
-  "7B:math500":   { base: 52.20, mean: 70.12, sd: 0.83, seeds: [69.40, 69.20, 70.20, 70.60, 71.20], pBase: 52.20, pMean: 69.40, pSd: 1.03, tBase: 92, tRsp: 19, n: 500 },
-  "7B:gsm8k":     { base: 60.12, mean: 77.57, sd: 0.85, seeds: [77.26, 79.00, 77.56, 76.72, 77.33], pBase: 58.30, pMean: 75.88, pSd: 0.36, tBase: 233, tRsp: 71, n: 1319 }
+  "1.5B:math500": { model: "1.5B", bench: "MATH-500", base: 33.80, mean: 47.12, sd: 1.04, seeds: [48.20, 46.60, 47.80, 45.60, 47.40], pBase: 34.40, pMean: 48.80, pSd: 2.09, tBase: 209, tRsp: 68, n: 500 },
+  "1.5B:gsm8k":   { model: "1.5B", bench: "GSM8K",    base: 40.56, mean: 51.34, sd: 1.28, seeds: [50.72, 49.43, 51.93, 52.69, 51.93], pBase: 37.45, pMean: 50.24, pSd: 2.09, tBase: 620, tRsp: 107, n: 1319 },
+  "7B:math500":   { model: "7B",   bench: "MATH-500", base: 52.20, mean: 70.12, sd: 0.83, seeds: [69.40, 69.20, 70.20, 70.60, 71.20], pBase: 52.20, pMean: 69.40, pSd: 1.03, tBase: 92, tRsp: 19, n: 500 },
+  "7B:gsm8k":     { model: "7B",   bench: "GSM8K",    base: 60.12, mean: 77.57, sd: 0.85, seeds: [77.26, 79.00, 77.56, 76.72, 77.33], pBase: 58.30, pMean: 75.88, pSd: 0.36, tBase: 233, tRsp: 71, n: 1319 }
 };
 
 let model = "7B", bench = "math500", hiSeed = 0;
+
+function addGrid(el) {
+  [20, 40, 60, 80].forEach(v => {
+    const t = document.createElement("span");
+    t.className = "grid-tick";
+    t.style.left = v + "%";
+    el.insertBefore(t, el.firstChild);
+  });
+}
+addGrid(document.getElementById("baseTrack"));
+addGrid(document.getElementById("rspTrack"));
+addGrid(document.getElementById("paperTrack"));
 
 document.querySelectorAll("#modelSeg button").forEach(b => b.addEventListener("click", () => {
   model = b.dataset.model;
@@ -154,39 +438,69 @@ document.querySelectorAll("#benchSeg button").forEach(b => b.addEventListener("c
   document.querySelectorAll("#benchSeg button").forEach(x => x.classList.toggle("active", x === b));
   render();
 }));
-document.getElementById("rerollBtn").addEventListener("click", () => {
-  hiSeed = (hiSeed + 1) % 5;
-  render();
-});
 
 function render() {
-  const c = CELLS[`${model}:${bench}`];
+  const key = `${model}:${bench}`;
+  const c = CELLS[key];
   const gain = c.mean - c.base;
-  document.getElementById("cellTitle").textContent = `Qwen2.5-Math-${model} · ${bench.toUpperCase()} (N=${c.n})`;
+
+  document.getElementById("cellTitle").textContent = `Qwen2.5-Math-${model} on ${c.bench} (N=${c.n.toLocaleString()})`;
   document.getElementById("baseVal").textContent = `${c.base.toFixed(2)}%`;
   document.getElementById("baseBar").style.width = `${c.base}%`;
-  document.getElementById("baseBar").textContent = `${c.base.toFixed(2)}%`;
 
   document.getElementById("rspVal").textContent = `${c.mean.toFixed(2)} ± ${c.sd.toFixed(2)}% (+${gain.toFixed(2)} pp)`;
   document.getElementById("rspBar").style.width = `${c.mean}%`;
-  document.getElementById("rspBar").textContent = `${c.mean.toFixed(2)}%`;
 
-  document.getElementById("paperVal").textContent = `${c.pBase.toFixed(2)}% → ${c.pMean.toFixed(2)} ± ${c.pSd.toFixed(2)}%`;
+  document.getElementById("paperVal").textContent = `${c.pBase.toFixed(2)}% to ${c.pMean.toFixed(2)} ± ${c.pSd.toFixed(2)}%`;
   document.getElementById("paperBar").style.width = `${c.pMean}%`;
-  document.getElementById("paperBar").textContent = `${c.pMean.toFixed(2)}%`;
 
-  document.getElementById("seedRow").innerHTML = c.seeds.map((v, i) => {
-    const active = i === hiSeed;
-    return `<span class="seed-chip" style="${active ? 'border-color:#f472b6;background:rgba(244,114,182,0.16);color:#fff;' : ''}">s${i}: <strong>${v.toFixed(2)}%</strong> (+${(v - c.base).toFixed(1)})</span>`;
-  }).join("");
-  document.getElementById("noiseBadge").textContent = `[RSP s${hiSeed}: 20 vectors ~ N(μ_E, σ_E²) → ${c.seeds[hiSeed].toFixed(2)}%]`;
+  const rspTrack = document.getElementById("rspTrack");
+  rspTrack.querySelectorAll(".seed-mark").forEach(n => n.remove());
+  c.seeds.forEach((v, i) => {
+    const m = document.createElement("span");
+    m.className = "seed-mark" + (i === hiSeed ? " hi" : "");
+    m.style.left = v + "%";
+    m.title = `s${i}: ${v.toFixed(2)}%`;
+    rspTrack.appendChild(m);
+  });
 
-  const basePct = (c.tBase / c.n * 100).toFixed(1);
+  const row = document.getElementById("seedRow");
+  row.innerHTML = c.seeds.map((v, i) =>
+    `<button class="seed-btn${i === hiSeed ? ' active' : ''}" data-seed="${i}">s${i}: ${v.toFixed(2)}% (+${(v - c.base).toFixed(1)})</button>`
+  ).join("");
+  row.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      hiSeed = Number(btn.dataset.seed);
+      render();
+    });
+  });
+
+  document.getElementById("noiseBadge").textContent =
+    `[RSP s${hiSeed}: 20 vectors ~ N(mu_E, sigma_E^2), accuracy ${c.seeds[hiSeed].toFixed(2)}%]`;
+
+  const basePct = c.tBase / c.n * 100;
+  const rspPct = c.tRsp / c.n * 100;
   const dropPct = Math.round((1 - c.tRsp / c.tBase) * 100);
-  document.getElementById("truncBase").textContent = `${c.tBase} / ${c.n}`;
-  document.getElementById("truncBasePct").textContent = `${basePct}% of problems hit 3,072-token cap`;
-  document.getElementById("truncRsp").textContent = `${c.tRsp} / ${c.n}`;
-  document.getElementById("truncDrop").textContent = `−${dropPct}% fewer truncated rollouts`;
+  document.getElementById("truncBase").textContent = `${c.tBase} / ${c.n.toLocaleString()}`;
+  document.getElementById("truncBasePct").textContent = `${basePct.toFixed(1)}% hit the 3,072-token cap`;
+  document.getElementById("truncBaseBar").style.width = `${basePct.toFixed(1)}%`;
+  document.getElementById("truncRsp").textContent = `${c.tRsp} / ${c.n.toLocaleString()}`;
+  document.getElementById("truncDrop").textContent = `${rspPct.toFixed(1)}% hit cap (-${dropPct}% vs. baseline)`;
+  document.getElementById("truncRspBar").style.width = `${rspPct.toFixed(1)}%`;
+
+  document.getElementById("summaryBody").innerHTML = Object.entries(CELLS).map(([k, r]) => {
+    const g = (r.mean - r.base).toFixed(2);
+    const d = Math.round((1 - r.tRsp / r.tBase) * 100);
+    return `<tr class="${k === key ? 'selected-row' : ''}">
+      <td>${r.model}</td>
+      <td>${r.bench}</td>
+      <td>${r.base.toFixed(2)}%</td>
+      <td><strong>${r.mean.toFixed(2)} ± ${r.sd.toFixed(2)}%</strong></td>
+      <td>+${g} pp</td>
+      <td>${r.pBase.toFixed(2)}% to ${r.pMean.toFixed(2)} ± ${r.pSd.toFixed(2)}%</td>
+      <td>${r.tBase} to ${r.tRsp} (-${d}%)</td>
+    </tr>`;
+  }).join("");
 }
 render();
 </script>
